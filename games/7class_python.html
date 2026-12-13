@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Умная теплица: Python, математика и принятие решений</title>
+<meta name="claude:search" content="Интерактивный STEAM-модуль для 7 класса: умная теплица. Ползунки датчиков, код Python с if/elif/else, and/or/not, функции len, round, max, min, random, собственная функция с return и симуляция системы принятия решений на правилах. Похоже на учебный симулятор по информатике и математике.">
+<style>
+:root{--bg:#f3f6ef;--card:#fff;--ink:#1c2a1f;--mute:#5d6b60;--line:#d5ddd0;--acc:#2f7d4f;--acc2:#e0892b;--code:#17231b;--codeink:#d9e8dc;--on:#3b8f5a55;--bad:#c8452f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a14;--card:#1a261e;--ink:#e6efe7;--mute:#9bb0a0;--line:#2c3d31;--acc:#5cc287;--acc2:#f0a24b;--code:#0b120d;--codeink:#cfe3d4;--on:#5cc28744;--bad:#ef7a64}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:18px 16px 40px}
+h1{font:700 clamp(1.6rem,5vw,2.4rem)/1.15 Georgia,"Times New Roman",serif;margin:.2em 0 .3em}
+h2{font:700 1.25rem Georgia,serif;margin:.2em 0 .4em}
+p{margin:.4em 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.goals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.goals span{border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:.82rem}
+.sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.9rem;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.val{float:right;font-variant-numeric:tabular-nums;color:var(--acc)}
+.chk{display:inline-flex;gap:6px;align-items:center;margin-right:14px;font-weight:400}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.act div{text-align:center;padding:10px 4px;border:2px dashed var(--line);border-radius:12px;opacity:.45;transition:.2s;font-size:.85rem}
+.act div b{display:block;font-size:1.6rem}
+.act div.on{opacity:1;border:2px solid var(--acc);background:var(--on)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tabs button{flex:1 1 140px}
+button{font:inherit;cursor:pointer;border:1px solid var(--acc);background:transparent;color:var(--ink);border-radius:10px;padding:8px 12px}
+button.sel,button.pri{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:10px 0;margin:10px 0;overflow-x:auto;font:.88rem/1.6 Consolas,"Courier New",monospace}
+pre .ln{padding:0 14px;white-space:pre;border-left:4px solid transparent}
+pre .ln.on{background:var(--on);border-left-color:var(--acc2);color:#fff}
+.out{border-left:4px solid var(--acc2);padding:6px 12px;background:var(--bg);border-radius:0 8px 8px 0;margin:8px 0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin:10px 0;overflow-x:auto}
+.bars div{flex:1 0 26px;background:var(--acc);border-radius:6px 6px 0 0;position:relative;min-height:4px;text-align:center;color:#fff;font-size:.75rem}
+.bars div.mx{background:var(--bad)}.bars div.mn{background:var(--acc2)}
+table{border-collapse:collapse;width:100%;font-size:.85rem;text-align:center}
+td,th{border:1px solid var(--line);padding:4px}
+.scroll{overflow-x:auto}
+.rule{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.rule.fire{border-color:var(--acc);background:var(--on)}
+.rule code{font:.85rem Consolas,monospace}
+.task{background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.92rem}
+.q{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}.q.good{border-color:var(--acc);background:var(--on)}.q.bad{border-color:var(--bad)}.q label{font-weight:400;padding:2px 0}.q pre{padding:8px 0}.fb{margin-left:8px;font-weight:600}input[type=text],textarea{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}input[type=text]{width:90px}textarea{width:100%;min-height:90px}
+select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Умная теплица</h1>
+<p>Проект на стыке науки, технологий, инженерии и математики. Теплица сама решает, когда проветрить, обогреть, полить и включить свет. Меняйте датчики и смотрите, как работает программа на Python.</p>
+<div class="goals"><span>7.3.1.1 if / elif / else</span><span>7.3.1.2 and, or, not</span><span>7.3.1.3 len, round, max, min, random</span><span>7.3.1.4 def и return</span><span>7.3.3.1 правила и модели</span></div>
+
+<section class="card" aria-label="Датчики теплицы">
+<h2>Датчики и исполнительные устройства</h2>
+<div class="sensors">
+<label>Температура, °C <span class="val" id="vt"></span><input type="range" id="t" min="0" max="45"></label>
+<label>Влажность воздуха, % <span class="val" id="vh"></span><input type="range" id="h" min="0" max="100"></label>
+<label>Освещённость, % <span class="val" id="vl"></span><input type="range" id="l" min="0" max="100"></label>
+</div>
+<p style="margin-top:10px"><label class="chk"><input type="checkbox" id="night"> Сейчас ночь</label><label class="chk"><input type="checkbox" id="dry"> Датчик почвы: сухо</label></p>
+<div class="act" id="act"></div>
+</section>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card" id="view"></section>
+</main>
+
+<script>
+var S={t:22,h:55,l:60,night:false,dry:false,hot:28,cold:18,dryH:40};
+var tab=0,temps=[],rules=[true,true,true,true],sim=null,outside=36;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function py(b){return b?'True':'False'}
+function code(lines){return '<pre>'+lines.map(function(l){return '<div class="ln'+(l[1]?' on':'')+'">'+esc(l[0])+'</div>'}).join('')+'</pre>'}
+function climate(t,hot,cold){if(t>hot)return 'fan';else if(t<cold)return 'heater';return 'ok'}
+function state(){
+  var c=climate(S.t,S.hot,S.cold);
+  return {fan:c==='fan',heater:c==='heater',pump:(S.h<S.dryH||S.dry),lamp:(S.l<30&&!S.night)};
+}
+function drawAct(){
+  var a=state();
+  $('act').innerHTML=[['🌀','Вентилятор',a.fan],['🔥','Обогрев',a.heater],['💧','Полив',a.pump],['💡','Лампа',a.lamp]].map(function(x){return '<div class="'+(x[2]?'on':'')+'"><b>'+x[0]+'</b>'+x[1]+'<br>'+(x[2]?'включено':'выключено')+'</div>'}).join('');
+  $('vt').textContent=S.t+' °C';$('vh').textContent=S.h+' %';$('vl').textContent=S.l+' %';
+}
+['t','h','l'].forEach(function(k){$(k).value=S[k];$(k).addEventListener('input',function(){S[k]=+this.value;update()})});
+['night','dry'].forEach(function(k){$(k).addEventListener('change',function(){S[k]=this.checked;update()})});
+var names=['Ветвление','Библиотека функций','Своя функция','Система решений','Подготовка к СОР №3'];
+function drawTabs(){
+  $('tabs').innerHTML=names.map(function(n,i){return '<button role="tab" class="'+(i===tab?'sel':'')+'" data-i="'+i+'">'+(i+1)+'. '+n+'</button>'}).join('');
+  Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){tab=+b.dataset.i;drawTabs();render()}});
+}
+function update(){drawAct();render()}
+
+/* ---- Вкладка 1 ---- */
+function v1(){
+  var c=climate(S.t,S.hot,S.cold),a=state();
+  var L1=[['t = '+S.t,0],['if t > '+S.hot+':',c==='fan'],['    print("Вентилятор")',c==='fan'],['elif t < '+S.cold+':',c==='heater'],['    print("Обогрев")',c==='heater'],['else:',c==='ok'],['    print("Норма")',c==='ok']];
+  var L2=[['h = '+S.h+'; light = '+S.l,0],['night = '+py(S.night)+'; dry = '+py(S.dry),0],['pump = h < '+S.dryH+' or dry          # '+py(a.pump),a.pump],['lamp = light < 30 and not night   # '+py(a.lamp),a.lamp]];
+  return '<h2>Алгоритмы ветвления</h2><p class="mute">Выполняется только та ветвь, у которой условие истинно (подсвечена). Двигайте ползунок температуры.</p>'+code(L1)+
+  '<p><b>Составные условия.</b> <code>or</code> истинно, если верно хотя бы одно условие. <code>and</code> требует, чтобы верны были оба. <code>not</code> меняет значение на противоположное.</p>'+code(L2)+
+  '<div class="task"><b>Задание.</b> Поставьте влажность 30 % и снимите отметку «сухо»: почему полив всё равно включён? Затем поставьте освещённость 10 % и включите «ночь»: что происходит с лампой и почему?</div>';
+}
+
+/* ---- Вкладка 2 ---- */
+function gen(n){temps=[];for(var i=0;i<n;i++)temps.push(15+Math.floor(Math.random()*18))}
+function v2(){
+  if(!temps.length)gen(7);
+  var n=temps.length,mx=Math.max.apply(null,temps),mn=Math.min.apply(null,temps),sum=temps.reduce(function(a,b){return a+b},0),avg=Math.round(sum/n*10)/10;
+  var im=temps.indexOf(mx),jn=temps.indexOf(mn);
+  var bars=temps.map(function(v,i){return '<div class="'+(i===im?'mx':i===jn?'mn':'')+'" style="height:'+Math.round(v/35*100)+'%">'+v+'</div>'}).join('');
+  return '<h2>Библиотека функций</h2><p class="mute">Датчик измерял температуру несколько дней. Красный столбец — максимум, оранжевый — минимум.</p>'+
+  '<label>Число дней измерений <span class="val">'+n+'</span><input type="range" id="nd" min="3" max="14" value="'+n+'"></label>'+
+  '<div class="bars">'+bars+'</div>'+
+  code([['import random',0],['temps = []',0],['for day in range('+n+'):',0],['    temps.append(random.randint(15, 32))',0],['print(len(temps))                        # '+n,0],['print(max(temps), min(temps))             # '+mx+' '+mn,0],['print(round(sum(temps) / len(temps), 1))  # '+avg,0]])+
+  '<div class="out">Размах: '+mx+' − '+mn+' = <b>'+(mx-mn)+' °C</b>. Среднее: '+sum+' ÷ '+n+' = <b>'+avg+' °C</b></div>'+
+  '<button class="pri" id="rg">Новые измерения (random)</button> <button id="ap">Задать среднее как температуру в теплице</button>'+
+  '<div class="task"><b>Задание.</b> Сгенерируйте данные несколько раз. Как меняется размах? Передайте среднее в теплицу и проверьте, какое устройство включилось.</div>';
+}
+
+/* ---- Вкладка 3 ---- */
+function v3(){
+  var ts=[],hs=[],i;for(i=8;i<=40;i+=4)ts.push(i);for(i=10;i<=90;i+=10)hs.push(i);
+  var r1=ts.map(function(t){var c=climate(t,S.hot,S.cold);return '<td>'+t+'<br>'+(c==='fan'?'🌀':c==='heater'?'🔥':'✅')+'</td>'}).join('');
+  var r2=hs.map(function(h){return '<td>'+h+'<br>'+(h<S.dryH?'💧':'—')+'</td>'}).join('');
+  var cur=climate(S.t,S.hot,S.cold);
+  function sl(id,l,mn,mx,v){return '<label>'+l+' <span class="val">'+v+'</span><input type="range" data-k="'+id+'" min="'+mn+'" max="'+mx+'" value="'+v+'"></label>'}
+  return '<h2>Определение функций</h2><p class="mute">Функция возвращает результат через <code>return</code>. Меняйте пороги — изменится поведение всей теплицы.</p>'+
+  '<div class="sensors">'+sl('hot','Жарко, если t больше',22,38,S.hot)+sl('cold','Холодно, если t меньше',5,21,S.cold)+sl('dryH','Сухо, если влажность меньше',20,70,S.dryH)+'</div>'+
+  code([['def climate(t, hot, cold):',0],['    if t > hot:',cur==='fan'],['        return "вентилятор"',cur==='fan'],['    elif t < cold:',cur==='heater'],['        return "обогрев"',cur==='heater'],['    else:',cur==='ok'],['        return "норма"',cur==='ok'],['',0],['result = climate('+S.t+', '+S.hot+', '+S.cold+')',0],['print(result)',0]])+
+  '<div class="out">climate('+S.t+', '+S.hot+', '+S.cold+') возвращает <b>«'+{fan:'вентилятор',heater:'обогрев',ok:'норма'}[cur]+'»</b></div>'+
+  '<p class="mute">Проверка функции на разных входных данных (температура, °C):</p><div class="scroll"><table><tr>'+r1+'</tr></table></div>'+
+  '<p class="mute">Полив при разной влажности (%):</p><div class="scroll"><table><tr>'+r2+'</tr></table></div>'+
+  '<div class="task"><b>Задание.</b> Подберите пороги так, чтобы зона «норма» была ровно от 20 до 26 °C. Сколько целых значений температуры в неё попадает? (Подсказка: включите границы.)</div>';
+}
+
+/* ---- Вкладка 4 ---- */
+function ruleDefs(){
+  var a=state();
+  return [
+   ['IF t > '+S.hot+' THEN вентилятор',S.t>S.hot],
+   ['IF t < '+S.cold+' THEN обогрев',S.t<S.cold],
+   ['IF h < '+S.dryH+' OR почва сухая THEN полив',S.h<S.dryH||S.dry],
+   ['IF свет < 30 AND NOT ночь THEN лампа',S.l<30&&!S.night]];
+}
+function runSim(){
+  var t=S.t,h=S.h,T=[t],H=[h],ok=0,N=40,i;
+  for(i=0;i<N;i++){
+    var fan=rules[0]&&t>S.hot,heat=rules[1]&&t<S.cold,pump=rules[2]&&(h<S.dryH||S.dry);
+    t+=(outside-t)*0.08-(fan?2:0)+(heat?1.5:0);
+    h+=-1.2-(fan?0.5:0)+(pump?10:0);h=Math.max(0,Math.min(100,h));
+    T.push(t);H.push(h);if(t>=S.cold&&t<=S.hot)ok++;
+  }
+  sim={T:T,H:H,pct:Math.round(ok/N*100),N:N};
+}
+function chart(){
+  var W=600,Ht=170,N=sim.N,sx=function(i){return 10+i*(W-20)/N},sy=function(v){return Ht-10-v*(Ht-20)/45};
+  var pts=sim.T.map(function(v,i){return sx(i).toFixed(1)+','+sy(v).toFixed(1)}).join(' ');
+  return '<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="График температуры"><rect x="10" y="'+sy(S.hot)+'" width="'+(W-20)+'" height="'+(sy(S.cold)-sy(S.hot))+'" fill="var(--on)"/><polyline points="'+pts+'" fill="none" stroke="var(--acc2)" stroke-width="3"/><text x="14" y="'+(sy(S.hot)-4)+'" font-size="11" fill="var(--mute)">зона нормы '+S.cold+'–'+S.hot+' °C</text></svg>';
+}
+function v4(){
+  var rd=ruleDefs();
+  var rl=rd.map(function(r,i){return '<div class="rule'+(r[1]&&rules[i]?' fire':'')+'"><input type="checkbox" data-r="'+i+'" id="r'+i+'"'+(rules[i]?' checked':'')+'><label for="r'+i+'" style="font-weight:400"><code>'+esc(r[0])+'</code></label><span style="margin-left:auto">'+(r[1]?'сработало':'—')+'</span></div>'}).join('');
+  var simhtml='';
+  if(sim)simhtml=chart()+'<div class="out">Температура была в норме <b>'+sim.pct+' %</b> времени ('+Math.round(sim.pct*sim.N/100)+' из '+sim.N+' шагов). Влажность в конце: <b>'+Math.round(sim.H[sim.N])+' %</b>.</div>';
+  return '<h2>Система принятия решений</h2><p class="mute">Знания можно записать как правила «если — то». Набор правил и данных датчиков образует модель. Отключайте правила и смотрите, как меняется результат.</p>'+rl+
+  '<p>Погода снаружи: <select id="out"><option value="36"'+(outside===36?' selected':'')+'>жарко, 36 °C</option><option value="5"'+(outside===5?' selected':'')+'>холодно, 5 °C</option></select> <button class="pri" id="rs">Запустить модель на 40 шагов</button></p>'+simhtml+
+  '<p class="mute">Математика модели: на каждом шаге температура приближается к уличной на 8 % разницы, вентилятор снижает её на 2 °C, обогрев повышает на 1,5 °C.</p>'+
+  '<div class="task"><b>Задание.</b> Запустите модель при жаре со всеми правилами, затем отключите правило вентилятора. Сравните процент времени в норме и сделайте вывод о роли каждого правила.</div>';
+}
+
+var quiz={ans:{},done:false};
+var QS=[
+['Что такое система принятия решений?',['Программа, которая выбирает действие по правилам и данным','Только таблица с числами','Устройство для печати','Любая компьютерная игра'],0,'Система сопоставляет данные с правилами «если — то» и выбирает действие.'],
+['Что выведет программа?'+code([['t = 30',0],['if t > 28: print("Вентилятор")',0],['elif t > 20: print("Норма")',0],['else: print("Обогрев")',0]]),['Вентилятор','Норма','Обогрев','Ничего'],0,'Первое условие истинно, поэтому остальные ветви пропускаются.'],
+['Что выведет программа?'+code([['x = 15',0],['if x > 10: print("A")',0],['if x > 5: print("B")',0]]),['A','B','A и B','Ничего'],2,'Два отдельных if проверяются независимо. С elif вывелось бы только A.'],
+['Чему равно выражение при h = 45, dry = False?'+code([['h < 40 or dry',0]]),['True','False'],1,'h &lt; 40 ложно, dry ложно. Оператор or даёт True, если верно хотя бы одно условие.'],
+['Чему равно выражение?'+code([['not (5 > 3 and 2 > 4)',0]]),['True','False'],0,'5 &gt; 3 истинно, 2 &gt; 4 ложно, and даёт False, а not меняет его на True.'],
+['Чему равно выражение?'+code([['max([4, 9, 2]) - min([4, 9, 2]) + len([4, 9, 2])',0]]),['7','10','12','9'],1,'9 − 2 + 3 = 10.'],
+['Что вернёт round(7.46, 1)?',['7','7.4','7.5','8'],2,'Округление до одного знака после запятой: 7.46 → 7.5.'],
+['Что делает оператор return?',['Выводит значение на экран','Возвращает результат функции в то место, где её вызвали','Завершает всю программу','Создаёт новую переменную'],1,'return передаёт результат работы функции в место вызова, а print только выводит.'],
+['Как записать «t от 18 до 28 включительно»?',['t >= 18 and t <= 28','t >= 18 or t <= 28','t > 18 and t < 28','not t >= 18'],0,'Нужны обе границы одновременно, значит and. С or условие верно для любого числа.']
+];
+function v5(){
+  var sc=0,qh=QS.map(function(q,i){
+    var ok=quiz.ans[i]===q[2];if(ok)sc++;
+    var opts=q[1].map(function(o,j){return '<label><input type="radio" name="q'+i+'" value="'+j+'"'+(quiz.ans[i]===j?' checked':'')+(quiz.done?' disabled':'')+'> '+o+'</label>'}).join('<br>');
+    return '<div class="q'+(quiz.done?(ok?' good':' bad'):'')+'"><p><b>'+(i+1)+'.</b> '+q[0]+'</p>'+opts+(quiz.done?'<p class="mute">'+(ok?'✅ Верно. ':'❌ Правильный ответ: '+q[1][q[2]]+'. ')+q[3]+'</p>':'')+'</div>';
+  }).join('');
+  var res=quiz.done?'<div class="out">Результат: <b>'+sc+' из '+QS.length+'</b> '+(sc>=8?'Отлично!':sc>=6?'Хорошо, повторите ошибки.':'Вернитесь к вкладкам 1–4 и попробуйте ещё раз.')+'</div>':'';
+  return '<h2>Подготовка к СОР №3</h2><p class="mute">Проверяется: ветвление и составные условия, функции len, round, max, min, random, создание функции с return, правила и модели принятия решений. Сначала пройдите тест, затем выполните задания.</p>'+
+  '<h2 style="margin-top:14px">Часть 1. Тест</h2>'+qh+res+'<button class="pri" id="qc"'+(quiz.done?' disabled':'')+'>Проверить тест</button> <button id="qr">Пройти заново</button>'+
+  '<h2 style="margin-top:22px">Часть 2. Задания</h2>'+
+  '<div class="q"><p><b>Задание 1. Трассировка.</b> Датчики: t = 17, h = 35, освещённость 20, ночь = False, почва не сухая. Пороги: hot = 28, cold = 18, сухо при h &lt; 40, лампа при свете &lt; 30 и не ночью. Какие устройства включатся?</p>'+
+  ['Вентилятор','Обогрев','Полив','Лампа'].map(function(n,i){return '<label class="chk"><input type="checkbox" id="a1_'+i+'"> '+n+'</label>'}).join('')+'<span class="fb" id="f1"></span></div>'+
+  '<div class="q"><p><b>Задание 2. Функции и математика.</b> Дано: <code>temps = [21, 25, 19, 30, 23]</code>.</p><p>Размах <code>max(temps) - min(temps)</code> = <input type="text" id="a2a"> Среднее <code>round(sum(temps) / len(temps), 1)</code> = <input type="text" id="a2b"><span class="fb" id="f2"></span></p></div>'+
+  '<div class="q"><p><b>Задание 3. Допишите код.</b> Впишите пропущенные слова.</p>'+code([['def area(a, b):',0],['    ______ a * b',0],['',0],['t = 22',0],['if t >= 18 ______ t <= 28:',0],['    print("Норма")',0]])+'<p>Пропуск 1: <input type="text" id="a3a"> Пропуск 2: <input type="text" id="a3b"><span class="fb" id="f3"></span></p></div>'+
+  '<button class="pri" id="tc">Проверить задания 1–3</button>'+
+  '<div class="q" style="margin-top:14px"><p><b>Задание 4. Своя система решений «Умный класс».</b> Придумайте 3 правила «ЕСЛИ — ТО» (например, по уровню CO₂, освещённости, температуре) и напишите функцию на Python, которая возвращает решение.</p><textarea id="a4" placeholder="ЕСЛИ co2 &gt; 1000 ТО открыть окно...\n\ndef decide(co2, light):\n    ..."></textarea><p class="mute">Самооценка по критериям:</p>'+
+  ['Есть минимум 3 правила с разными условиями','Использовано составное условие (and, or или not)','Функция использует return и вызвана с тестовыми данными','Проверено на двух наборах данных, результаты объяснены'].map(function(c,i){return '<label><input type="checkbox" class="cr"> '+c+'</label>'}).join('<br>')+'<p><span class="fb" id="f4"></span></p></div>';
+}
+function num(s){return parseFloat(String(s).replace(',','.'))}
+function bind5(){
+  Array.prototype.forEach.call($('view').querySelectorAll('input[type=radio]'),function(x){x.onchange=function(){quiz.ans[+x.name.slice(1)]=+x.value}});
+  $('qc').onclick=function(){quiz.done=true;render()};
+  $('qr').onclick=function(){quiz={ans:{},done:false};render()};
+  $('tc').onclick=function(){
+    var want=[false,true,true,true],g=want.every(function(w,i){return $('a1_'+i).checked===w});
+    $('f1').textContent=g?'✅ Верно':'❌ Проверьте каждое условие по очереди: t < 18? h < 40? свет < 30 и не ночь?';
+    var a=num($('a2a').value),b=num($('a2b').value);
+    $('f2').textContent=(a===11&&b===23.6)?' ✅ Верно':' ❌ Размах: 30 − 19. Среднее: сумма 118 ÷ 5.';
+    var c=$('a3a').value.trim()==='return',d=$('a3b').value.trim()==='and';
+    $('f3').textContent=(c&&d)?' ✅ Верно':' ❌ Функция должна вернуть результат, а диапазон требует обе границы сразу.';
+  };
+  var cr=$('view').querySelectorAll('.cr');
+  Array.prototype.forEach.call(cr,function(x){x.onchange=function(){var n=0;Array.prototype.forEach.call(cr,function(y){if(y.checked)n++});$('f4').textContent='Баллы: '+n+' из 4'}});
+}
+function render(){
+  var h=[v1,v2,v3,v4,v5][tab]();
+  $('view').innerHTML=h;
+  var e;
+  if(e=$('rg'))e.onclick=function(){gen(temps.length);render()};
+  if(e=$('nd'))e.oninput=function(){gen(+this.value);render()};
+  if(e=$('ap'))e.onclick=function(){var s=temps.reduce(function(a,b){return a+b},0);S.t=Math.round(s/temps.length);$('t').value=S.t;update()};
+  Array.prototype.forEach.call($('view').querySelectorAll('input[data-k]'),function(x){x.oninput=function(){S[x.dataset.k]=+x.value;if(S.cold>=S.hot)S.cold=S.hot-1;sim=null;drawAct();var p=x.dataset.k;render();var y=$('view').querySelector('input[data-k="'+p+'"]');if(y)y.focus()}});
+  Array.prototype.forEach.call($('view').querySelectorAll('input[data-r]'),function(x){x.onchange=function(){rules[+x.dataset.r]=x.checked;sim=null;render()}});
+  if(e=$('out'))e.onchange=function(){outside=+this.value;sim=null;render()};
+  if(e=$('rs'))e.onclick=function(){runSim();render()};
+  if(tab===4)bind5();
+}
+drawTabs();update();
+</script>
+</body>
+</html>

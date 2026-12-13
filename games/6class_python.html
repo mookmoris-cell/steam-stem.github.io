@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM/STEAM 6 класс: Программирование на Python + СОР №3</title>
+    <style>
+        /* =====================================================================
+           ДИЗАЙН-СИСТЕМА И ЦВЕТОВАЯ ПАЛИТРА PYTHON + STEM/STEAM (100% ОФЛАЙН)
+           ===================================================================== */
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-light: #cbd5e1;
+
+            --py-blue: #2563eb;
+            --py-blue-dark: #1d4ed8;
+            --py-blue-soft: #eff6ff;
+
+            --py-yellow: #eab308;
+            --py-yellow-dark: #ca8a04;
+            --py-yellow-soft: #fefce8;
+
+            --stem-emerald: #059669;
+            --stem-emerald-soft: #ecfdf5;
+
+            --steam-violet: #7c3aed;
+            --steam-violet-soft: #f5f3ff;
+
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+
+            --radius-xl: 20px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        code, pre, textarea.py-textarea, input.py-input, .mono {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* =====================================================================
+           ШАПКА И НАВИГАЦИЯ (5 ВКЛАДОК)
+           ===================================================================== */
+        header {
+            background: linear-gradient(125deg, #1e3a8a 0%, #0f172a 55%, #312e81 100%);
+            color: #ffffff;
+            padding: 24px 20px;
+            border-bottom: 4px solid var(--py-yellow);
+        }
+
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .b-grade { background: rgba(59, 130, 246, 0.25); color: #93c5fd; border: 1px solid rgba(147, 197, 253, 0.4); }
+        .b-py    { background: rgba(234, 179, 8, 0.25); color: #fde047; border: 1px solid rgba(253, 224, 71, 0.45); }
+        .b-stem  { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.4); }
+        .b-sor   { background: rgba(167, 139, 250, 0.25); color: #ddd6fe; border: 1px solid rgba(221, 214, 254, 0.4); }
+
+        h1 {
+            font-size: clamp(21px, 3vw, 32px);
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .py-emblem {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3b82f6 50%, #eab308 50%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+            flex-shrink: 0;
+        }
+
+        .header-desc {
+            color: #cbd5e1;
+            font-size: 13.5px;
+            margin-top: 6px;
+            max-width: 740px;
+        }
+
+        .header-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-pill {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-pill:hover { transform: translateY(-2px); }
+        .btn-lab-go { background: #eab308; color: #0f172a; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35); }
+        .btn-sor-go { background: #3b82f6; color: #ffffff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35); }
+        .btn-audio { background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+        nav {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            padding: 10px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .nav-tab {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1.5px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.16s;
+        }
+        .nav-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
+        .nav-tab.active {
+            background: var(--py-blue);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        main {
+            flex: 1;
+            padding: 24px 20px 52px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: panelFade 0.25s ease;
+        }
+        .tab-panel.active { display: block; }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 21px;
+            font-weight: 900;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .card-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        /* =====================================================================
+           ВКЛАДКА 1: ТЕОРИЯ И STEM/STEAM
+           ===================================================================== */
+        .lesson-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-pill {
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-light);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .lesson-pill:hover { border-color: var(--py-blue); background: var(--py-blue-soft); }
+        .lesson-pill.active {
+            background: var(--py-blue);
+            border-color: var(--py-blue);
+            color: #ffffff;
+        }
+
+        .theory-split {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .theory-split { grid-template-columns: 1fr; }
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .compare-grid { grid-template-columns: 1fr; }
+        }
+
+        .box-bad {
+            background: var(--danger-soft);
+            border: 1.5px solid #fca5a5;
+            border-radius: var(--radius-md);
+            padding: 12px;
+        }
+
+        .box-good {
+            background: var(--stem-emerald-soft);
+            border: 1.5px solid #6ee7b7;
+            border-radius: var(--radius-md);
+            padding: 12px;
+        }
+
+        .code-block {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.58;
+            overflow-x: auto;
+            border: 1px solid #334155;
+        }
+
+        .kw { color: #60a5fa; font-weight: 700; }
+        .fn { color: #34d399; }
+        .st { color: #fde047; }
+        .nm { color: #f472b6; }
+        .cm { color: #94a3b8; font-style: italic; }
+
+        .btn-action {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: opacity 0.15s, transform 0.12s;
+        }
+        .btn-action:hover { opacity: 0.93; transform: translateY(-1px); }
+        .btn-blue { background: var(--py-blue); color: #ffffff; }
+        .btn-emerald { background: var(--stem-emerald); color: #ffffff; }
+        .btn-amber { background: var(--py-yellow); color: #0f172a; }
+        .btn-violet { background: var(--steam-violet); color: #ffffff; }
+        .btn-gray { background: #e2e8f0; color: #1e293b; }
+
+        .steam-cards-5 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .steam-box {
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            background: #f8fafc;
+        }
+
+        /* =====================================================================
+           ВКЛАДКА 2: КОД-ЛАБОРАТОРИЯ PYTHON (ИНТЕРПРЕТАТОР + CANVAS)
+           ===================================================================== */
+        .examples-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .ex-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-light);
+            background: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .ex-btn:hover { background: var(--py-blue-soft); border-color: var(--py-blue); }
+        .ex-btn.active { background: var(--py-blue); color: #ffffff; border-color: var(--py-blue); }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 980px) {
+            .lab-grid { grid-template-columns: 1fr; }
+        }
+
+        .ide-shell {
+            background: #0f172a;
+            border-radius: var(--radius-lg);
+            border: 2px solid #334155;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ide-top {
+            background: #1e293b;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .ide-editor-wrap {
+            display: flex;
+            min-height: 280px;
+        }
+
+        .ide-gutter {
+            width: 38px;
+            background: #1e293b;
+            color: #64748b;
+            padding: 12px 6px;
+            text-align: right;
+            font-size: 13.5px;
+            line-height: 1.55;
+            user-select: none;
+            border-right: 1px solid #334155;
+        }
+
+        textarea.py-textarea {
+            flex: 1;
+            background: #0f172a;
+            color: #f8fafc;
+            border: none;
+            outline: none;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            resize: vertical;
+            tab-size: 4;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .input-queue-bar {
+            background: #172554;
+            border-top: 1px solid #1d4ed8;
+            padding: 10px 14px;
+            color: #dbeafe;
+            font-size: 12.5px;
+        }
+
+        .input-queue-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        input.py-input {
+            background: #0f172a;
+            color: #fde047;
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12.5px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .console-output {
+            background: #020617;
+            color: #4ade80;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 110px;
+            max-height: 220px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            border-top: 1px solid #1e293b;
+        }
+        .console-output.err { color: #f87171; }
+
+        .visual-panel {
+            background: #ffffff;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .visual-panel canvas {
+            width: 100%;
+            height: 250px;
+            border-radius: var(--radius-md);
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            display: block;
+        }
+
+        .mem-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        .mem-table th, .mem-table td {
+            border: 1px solid #e2e8f0;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        .mem-table th {
+            background: #f1f5f9;
+            font-weight: 800;
+        }
+
+        /* =====================================================================
+           ВКЛАДКА 3: ПРАКТИКУМ (4 ЗАДАНИЯ + АВТОПРОВЕРКА)
+           ===================================================================== */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 16px;
+        }
+
+        .p-card {
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.2s;
+        }
+        .p-card.done {
+            background: var(--stem-emerald-soft);
+            border-color: #10b981;
+        }
+
+        .p-status-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            color: #334155;
+        }
+        .p-card.done .p-status-badge {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           ВКЛАДКА 4: ИГРА «КОД-БИТВА» (2 РЕЖИМА)
+           ===================================================================== */
+        .game-switch-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .g-mode-btn {
+            padding: 11px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--border-light);
+            background: #ffffff;
+            font-weight: 800;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .g-mode-btn.active {
+            border-color: var(--steam-violet);
+            background: var(--steam-violet-soft);
+            color: #5b21b6;
+        }
+
+        .hud-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .hud-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            text-align: center;
+        }
+
+        .hud-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--py-blue);
+        }
+
+        .choice-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .game-opt-btn {
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 2px solid var(--border-light);
+            background: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.14s;
+        }
+        .game-opt-btn:hover { border-color: var(--py-blue); background: var(--py-blue-soft); }
+
+        /* =====================================================================
+           ВКЛАДКА 5: СОР №3 (15 БАЛЛОВ)
+           ===================================================================== */
+        .sor-banner {
+            background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+            border: 1.5px solid #93c5fd;
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .sor-q-card {
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 14px;
+            background: #ffffff;
+        }
+
+        .sor-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .pts-tag {
+            background: var(--py-yellow-soft);
+            color: #854d0e;
+            border: 1px solid #fde047;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .sor-choice-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-light);
+            background: #f8fafc;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+        .sor-choice-btn:hover:not(:disabled) { border-color: var(--py-blue); background: var(--py-blue-soft); }
+        .sor-choice-btn.picked { border-color: var(--py-blue); background: #dbeafe; }
+        .sor-choice-btn.right-ans { border-color: #10b981; background: #d1fae5; color: #065f46; }
+        .sor-choice-btn.wrong-ans { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+
+        .sor-explain {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            display: none;
+        }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-light);
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         ШАПКА ПРИЛОЖЕНИЯ
+         ===================================================================== -->
+    <header>
+        <div class="container">
+            <div class="header-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="badge b-grade">6 класс • Информатика</span>
+                        <span class="badge b-py">Раздел III • Python</span>
+                        <span class="badge b-stem">STEM / STEAM</span>
+                        <span class="badge b-sor">Подготовка к СОР №3</span>
+                    </div>
+                    <h1>
+                        <span class="py-emblem">🐍</span>
+                        <span>Программирование на языке Python (6 класс)</span>
+                    </h1>
+                    <p class="header-desc">
+                        Алфавит и синтаксис • Типы данных (<code>int, float, str, bool</code>) • Арифметические выражения • Ввод и вывод (<code>input, print, f-строки</code>) • Тренажёр СОР №3
+                    </p>
+                </div>
+                <div class="header-btns">
+                    <button class="btn-pill btn-lab-go" onclick="switchMainTab('lab')">💻 Код-лаборатория</button>
+                    <button class="btn-pill btn-sor-go" onclick="switchMainTab('sor')">📝 СОР №3 (15 б.)</button>
+                    <button class="btn-pill btn-audio" id="audio-btn" onclick="toggleAudio()">🔊 Звук: ВКЛ</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         НАВИГАЦИЯ ПО 5 ВКЛАДКАМ
+         ===================================================================== -->
+    <nav>
+        <div class="container">
+            <div class="nav-list" role="tablist">
+                <button class="nav-tab active" id="nav-theory" onclick="switchMainTab('theory')">1. Теория и STEM/STEAM</button>
+                <button class="nav-tab" id="nav-lab" onclick="switchMainTab('lab')">2. Код-лаборатория Python</button>
+                <button class="nav-tab" id="nav-practice" onclick="switchMainTab('practice')">3. Практикум</button>
+                <button class="nav-tab" id="nav-game" onclick="switchMainTab('game')">4. Игра: Код-Битва</button>
+                <button class="nav-tab" id="nav-sor" onclick="switchMainTab('sor')">5. СОР №3</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- =================================================================
+             ВКЛАДКА 1: ТЕОРИЯ И STEM/STEAM
+             ================================================================= -->
+        <section id="panel-theory" class="tab-panel active">
+            <div class="card">
+                <h2 class="card-title">Конспект по Разделу III: Язык программирования Python</h2>
+                <p class="card-sub">Выбери тему, чтобы изучить правила записи кода, разобрать частые ошибки и запустить пример в лаборатории:</p>
+
+                <div class="lesson-selector" id="theory-pills"></div>
+
+                <div class="theory-split" id="theory-body"></div>
+
+                <!-- Блок STEM / STEAM связей -->
+                <div style="margin-top:22px; padding-top:18px; border-top:1px dashed var(--border-light);">
+                    <h3 style="font-size:17px; font-weight:800; margin-bottom:4px;">🔗 Межпредметные связи STEM / STEAM при изучении Python</h3>
+                    <p style="font-size:13px; color:var(--text-muted);">Как навыки написания программ помогают решать задачи в разных областях:</p>
+
+                    <div class="steam-cards-5">
+                        <div class="steam-box">
+                            <strong style="color:#047857;">🔬 S — Science (Физика и естествознание)</strong>
+                            <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                Расчёт скорости, пути <code>s = v * t</code>, плотности вещества и перевода температур с типом <code>float</code>.
+                            </p>
+                        </div>
+                        <div class="steam-box">
+                            <strong style="color:#1d4ed8;">💻 T — Technology (Информационные технологии)</strong>
+                            <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                Обработка пользовательского ввода <code>input()</code>, контроль типов данных и отладка синтаксических ошибок.
+                            </p>
+                        </div>
+                        <div class="steam-box">
+                            <strong style="color:#b45309;">⚙️ E — Engineering (Инженерия)</strong>
+                            <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                Автоматизация расчётов деталей, проверка условий безопасности и проектирование алгоритмов устройств.
+                            </p>
+                        </div>
+                        <div class="steam-box">
+                            <strong style="color:#7c3aed;">🎨 A — Art (Дизайн и визуализация)</strong>
+                            <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                Форматирование наглядных отчётов, графиков и таблиц с помощью <code>f-строк</code>, <code>sep</code> и <code>end</code>.
+                            </p>
+                        </div>
+                        <div class="steam-box">
+                            <strong style="color:#be123c;">📐 M — Math (Математика)</strong>
+                            <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                Целочисленное деление <code>//</code>, остаток <code>%</code>, возведение в степень <code>**</code> и порядок действий в скобках.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             ВКЛАДКА 2: КОД-ЛАБОРАТОРИЯ PYTHON
+             ================================================================= -->
+        <section id="panel-lab" class="tab-panel">
+            <div class="card">
+                <h2 class="card-title">💻 Код-лаборатория Python (100% офлайн-интерпретатор)</h2>
+                <p class="card-sub">
+                    Поддерживает переменные, комментарии <code>#</code>, типы <code>int, float, str, bool</code>, функции <code>type(), int(), float(), str(), input(), print()</code>, f-строки и арифметику.
+                </p>
+
+                <div class="examples-strip">
+                    <span style="font-size:12px; font-weight:800; color:var(--text-muted);">Готовые примеры:</span>
+                    <button class="ex-btn active" onclick="loadLabExample('syntax', this)">1. Синтаксис и переменные</button>
+                    <button class="ex-btn" onclick="loadLabExample('types', this)">2. Типы данных и type()</button>
+                    <button class="ex-btn" onclick="loadLabExample('arith', this)">3. Арифметика и приоритет</button>
+                    <button class="ex-btn" onclick="loadLabExample('io', this)">4. input(), print() и f-строки</button>
+                </div>
+
+                <div class="lab-grid">
+                    <!-- Редактор и консоль -->
+                    <div class="ide-shell">
+                        <div class="ide-top">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <button class="btn-action btn-emerald" onclick="executeLabCode(false)">▶ Запустить</button>
+                                <button class="btn-action btn-blue" onclick="executeLabCode(true)">⚡ Мгновенно</button>
+                                <button class="btn-action btn-gray" onclick="clearLabConsole()">🧹 Очистить вывод</button>
+                            </div>
+                            <span style="font-size:11.5px; color:#94a3b8;" class="mono">Python 3.x (Mini-Engine)</span>
+                        </div>
+
+                        <div class="ide-editor-wrap">
+                            <div class="ide-gutter" id="lab-gutter">1</div>
+                            <textarea id="lab-code" class="py-textarea" spellcheck="false" oninput="refreshLabGutter()"></textarea>
+                        </div>
+
+                        <!-- Очередь значений для функции input() -->
+                        <div class="input-queue-bar">
+                            <div><strong>Входные данные для <code>input()</code></strong> (введи значения через запятую или с новой строки):</div>
+                            <div class="input-queue-row">
+                                <input type="text" id="lab-inputs-field" class="py-input" value="Алия, 12, 3.5" placeholder="Например: Алия, 12, 3.5">
+                                <span style="font-size:11px; color:#93c5fd;">Каждое значение подставится в очередной <code>input()</code></span>
+                            </div>
+                        </div>
+
+                        <div class="console-output" id="lab-console">Нажми «▶ Запустить», чтобы увидеть результат выполнения программы...</div>
+                    </div>
+
+                    <!-- Правая панель: Робот-вычислитель на Canvas + Таблица переменных -->
+                    <div class="visual-panel">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size:14px;">🤖 Робот-вычислитель и визуализация</strong>
+                            <span id="lab-status-pill" class="badge b-grade" style="background:#dbeafe; color:#1e40af;">Ожидание</span>
+                        </div>
+
+                        <canvas id="calc-robot-canvas" width="440" height="240"></canvas>
+
+                        <div>
+                            <strong style="font-size:13px; display:block; margin-bottom:6px;">📦 Память переменных (имя • значение • тип):</strong>
+                            <table class="mem-table">
+                                <thead>
+                                    <tr>
+                                        <th>Переменная</th>
+                                        <th>Значение</th>
+                                        <th>Тип (type)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lab-vars-tbody">
+                                    <tr><td colspan="3" style="color:#64748b; text-align:center;">Запусти программу, чтобы увидеть переменные</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             ВКЛАДКА 3: ПРАКТИКУМ (4 ЗАДАНИЯ + АВТОПРОВЕРКА)
+             ================================================================= -->
+        <section id="panel-practice" class="tab-panel">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h2 class="card-title" style="margin-bottom:2px;">🛠️ Практикум по Разделу III (4 задания)</h2>
+                        <p class="card-sub" style="margin-bottom:0;">
+                            Нажми <strong>«Загрузить в лабораторию»</strong>, допиши или проверь код, затем нажми <strong>«Проверить решение»</strong>.
+                        </p>
+                    </div>
+                    <span id="practice-progress-tag" class="badge b-stem" style="background:#d1fae5; color:#065f46; font-size:12px;">
+                        Выполнено: 0 / 4
+                    </span>
+                </div>
+
+                <div class="practice-grid" id="practice-cards-wrap"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             ВКЛАДКА 4: ИГРА «КОД-БИТВА» (2 РЕЖИМА)
+             ================================================================= -->
+        <section id="panel-game" class="tab-panel">
+            <div class="card">
+                <h2 class="card-title">🎮 Игра «Код-Битва»</h2>
+                <p class="card-sub">Тренируй скорость мышления и знание правил Python в двух игровых режимах:</p>
+
+                <div class="game-switch-bar">
+                    <button class="g-mode-btn active" id="gbtn-1" onclick="switchGameMode(1)">🧩 Режим 1: Собери выражение и тип</button>
+                    <button class="g-mode-btn" id="gbtn-2" onclick="switchGameMode(2)">⚡ Режим 2: Охотник за багами и блиц (60 сек)</button>
+                </div>
+
+                <!-- РЕЖИМ 1: Собери выражение и тип -->
+                <div id="gmode-panel-1">
+                    <div class="hud-strip">
+                        <div class="hud-box">
+                            <div style="font-size:11px; font-weight:700; color:var(--text-muted);">УРОВЕНЬ</div>
+                            <div class="hud-val" id="m1-level">1 / 6</div>
+                        </div>
+                        <div class="hud-box">
+                            <div style="font-size:11px; font-weight:700; color:var(--text-muted);">ОЧКИ</div>
+                            <div class="hud-val" id="m1-score" style="color:var(--stem-emerald);">0</div>
+                        </div>
+                        <div class="hud-box">
+                            <div style="font-size:11px; font-weight:700; color:var(--text-muted);">СЕРИЯ</div>
+                            <div class="hud-val" id="m1-streak" style="color:var(--steam-violet);">0</div>
+                        </div>
+                    </div>
+
+                    <div id="m1-card" style="background:#f8fafc; border:1.5px solid var(--border-light); border-radius:var(--radius-lg); padding:20px;">
+                        <div id="m1-prompt" style="font-size:17px; font-weight:800; margin-bottom:14px;"></div>
+                        <div class="choice-grid-2" id="m1-options"></div>
+                        <div id="m1-feedback" style="margin-top:14px; font-size:13.5px; font-weight:700; min-height:22px;"></div>
+                        <div style="margin-top:14px; display:flex; gap:10px;">
+                            <button class="btn-action btn-blue" id="m1-next-btn" style="display:none;" onclick="nextMode1Round()">Следующий раунд →</button>
+                            <button class="btn-action btn-gray" onclick="restartMode1()">↺ Начать заново</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- РЕЖИМ 2: Охотник за багами и блиц (60 сек) -->
+                <div id="gmode-panel-2" style="display:none;">
+                    <div class="hud-strip">
+                        <div class="hud-box">
+                            <div style="font-size:11px; font-weight:700; color:var(--text-muted);">ВРЕМЯ</div>
+                            <div class="hud-val" id="m2-time" style="color:var(--danger);">60</div>
+                        </div>
+                        <div class="hud-box">
+                            <div style="font-size:11px; font-weight:700; color:var(--text-muted);">КОМБО</div>
+                            <div class="hud-val" id="m2-combo" style="color:var(--py-yellow-dark);">×1</div>
+                        </div>
+                        <div class="hud-box">
+                            <div style="font-size:11px; font-weight:700; color:var(--text-muted);">ОЧКИ</div>
+                            <div class="hud-val" id="m2-score" style="color:var(--stem-emerald);">0</div>
+                        </div>
+                    </div>
+
+                    <div id="m2-start-box" style="text-align:center; padding:24px; background:#f8fafc; border-radius:var(--radius-lg); border:1.5px solid var(--border-light);">
+                        <div style="font-size:40px; margin-bottom:8px;">🕵️‍♂️⚡</div>
+                        <h3 style="font-size:19px; font-weight:800; margin-bottom:6px;">Охотник за багами и блиц (60 секунд)</h3>
+                        <p style="font-size:13.5px; color:var(--text-muted); max-width:520px; margin:0 auto 16px;">
+                            Быстро определяй, есть ли баг в строке кода, какой тип вернёт выражение или каков результат вычисления!
+                        </p>
+                        <button class="btn-action btn-violet" style="padding:12px 24px; font-size:14px;" onclick="startMode2Blitz()">🚀 Старт блица (60 сек)</button>
+                    </div>
+
+                    <div id="m2-play-box" style="display:none; background:#f8fafc; border:1.5px solid var(--border-light); border-radius:var(--radius-lg); padding:20px;">
+                        <div style="font-size:12px; font-weight:800; color:var(--steam-violet); text-transform:uppercase;">Задание блица:</div>
+                        <div id="m2-question" style="font-size:17px; font-weight:800; margin:8px 0 14px;"></div>
+                        <div class="choice-grid-2" id="m2-options"></div>
+                        <div id="m2-msg" style="margin-top:12px; font-size:13px; font-weight:700; min-height:20px;"></div>
+                    </div>
+
+                    <div id="m2-end-box" style="display:none; text-align:center; padding:24px; background:#f0fdf4; border:1.5px solid #6ee7b7; border-radius:var(--radius-lg);">
+                        <div style="font-size:42px;">🏆</div>
+                        <h3 style="font-size:21px; font-weight:900; margin-top:6px;">Блиц завершён!</h3>
+                        <p id="m2-final-score" class="mono" style="font-size:28px; font-weight:900; color:#059669; margin:8px 0;"></p>
+                        <p id="m2-final-rank" style="font-size:14px; font-weight:700; color:#065f46; margin-bottom:14px;"></p>
+                        <button class="btn-action btn-violet" onclick="startMode2Blitz()">🔄 Сыграть ещё раз</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             ВКЛАДКА 5: СОР №3 (15 БАЛЛОВ)
+             ================================================================= -->
+        <section id="panel-sor" class="tab-panel">
+            <div class="card">
+                <div class="sor-banner">
+                    <div>
+                        <span class="badge b-sor" style="background:#ede9fe; color:#5b21b6;">6 класс • Суммативное оценивание за раздел III</span>
+                        <h2 class="card-title" style="margin-top:6px; margin-bottom:2px;">📝 Тренажёр СОР №3: Программирование на языке Python</h2>
+                        <p style="font-size:13.5px; color:var(--text-muted);">
+                            7 разнотипных заданий • Максимальный балл: <strong>15 баллов</strong> • Проверка с объяснением каждой ошибки
+                        </p>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:11.5px; font-weight:800; color:var(--text-muted);">БАЛЛЫ ЗА СОР №3</div>
+                        <div id="sor-score-display" class="mono" style="font-size:26px; font-weight:900; color:var(--py-blue);">0 / 15</div>
+                    </div>
+                </div>
+
+                <div id="sor-questions-list"></div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+                    <button class="btn-action btn-blue" style="padding:13px 26px; font-size:14.5px;" onclick="submitSOR3()">📊 Проверить СОР №3</button>
+                    <button class="btn-action btn-gray" style="padding:13px 20px; font-size:14px;" onclick="resetSOR3()">↺ Сбросить ответы</button>
+                </div>
+
+                <div id="sor-summary-box" style="display:none; margin-top:22px; padding:22px; border-radius:var(--radius-lg); background:#eff6ff; border:2px solid #3b82f6; text-align:center;">
+                    <div style="font-size:44px;">🎓</div>
+                    <h3 id="sor-grade-title" style="font-size:22px; font-weight:900; margin-top:6px;">Итоговая оценка</h3>
+                    <div id="sor-grade-stats" class="mono" style="font-size:26px; font-weight:900; color:#1d4ed8; margin:8px 0;"></div>
+                    <p id="sor-grade-advice" style="font-size:14px; color:#1e3a8a; max-width:620px; margin:0 auto;"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        STEM/STEAM-разработка для 6 класса • Раздел III «Программирование на языке Python» и СОР №3 • Работает 100% офлайн без внешних библиотек
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: ТЕОРИЯ, МИНИ-ИНТЕРПРЕТАТОР PYTHON, ПРАКТИКУМ, ИГРА И СОР №3
+         ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 0. ЗВУКОВЫЕ ЭФФЕКТЫ (Web Audio API без внешних файлов)
+        // =====================================================================
+        let audioOn = true;
+
+        function toggleAudio() {
+            audioOn = !audioOn;
+            document.getElementById('audio-btn').textContent = audioOn ? '🔊 Звук: ВКЛ' : '🔇 Звук: ВЫКЛ';
+        }
+
+        function playTone(freq = 520, type = 'sine', dur = 0.12) {
+            if (!audioOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.07, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + dur);
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // 1. НАВИГАЦИЯ ПО 5 ВКЛАДКАМ
+        // =====================================================================
+        function switchMainTab(tabKey) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+
+            document.getElementById('panel-' + tabKey).classList.add('active');
+            document.getElementById('nav-' + tabKey).classList.add('active');
+
+            if (tabKey === 'lab') {
+                refreshLabGutter();
+                drawCalcRobot(null);
+            }
+        }
+
+        // =====================================================================
+        // 2. ВКЛАДКА 1: ТЕОРИЯ ПО ВСЕМ ТЕМАМ РАЗДЕЛА III
+        // =====================================================================
+        const LESSONS_DATA = [
+            {
+                pill: '1. Алфавит и синтаксис',
+                title: 'Алфавит языка Python, регистр, отступы и имена переменных',
+                summary: `
+                    <p><strong>Алфавит Python</strong> включает латинские буквы (<code>a–z</code>, <code>A–Z</code>), цифры (<code>0–9</code>), символ подчёркивания <code>_</code>, знаки операций и скобки.</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><strong>Регистр имеет значение:</strong> <code>score</code> и <code>Score</code> — две разные переменные!</li>
+                        <li><strong>Правила имён (snake_case):</strong> имя начинается с буквы или <code>_</code>, не может начинаться с цифры и не совпадает с ключевыми словами (<code>if, for, True, False</code>). Слова разделяют нижним подчёркиванием: <code>user_age</code>.</li>
+                        <li><strong>Комментарии:</strong> начинаются со знака <code>#</code> и игнорируются интерпретатором.</li>
+                        <li><strong>Отступы:</strong> в Python недопустимы случайные лишние пробелы в начале строки.</li>
+                    </ul>
+                `,
+                badTitle: '❌ Как нельзя',
+                badCode: `<span class="nm">1st_place</span> = <span class="st">"золото"</span>   <span class="cm"># ошибка: имя с цифры</span>
+<span class="kw">if</span> = <span class="nm">10</span>               <span class="cm"># ошибка: ключевое слово</span>
+  x = <span class="nm">5</span>               <span class="cm"># ошибка: лишний отступ</span>`,
+                goodTitle: '✅ Как правильно',
+                goodCode: `<span class="cm"># Правильный стиль snake_case</span>
+first_place = <span class="st">"золото"</span>
+points_count = <span class="nm">10</span>
+print(first_place, points_count)`,
+                exampleKey: 'syntax'
+            },
+            {
+                pill: '2. Типы данных',
+                title: 'Основные типы данных: int, float, str, bool и приведение типов',
+                summary: `
+                    <p>В Python у каждого значения есть тип данных. Проверить его можно функцией <code>type()</code>:</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><code>int</code> — целые числа: <code>42</code>, <code>-7</code>, <code>0</code>.</li>
+                        <li><code>float</code> — числа с плавающей точкой (дробные): <code>3.14</code>, <code>-0.5</code>, <code>2.0</code>.</li>
+                        <li><code>str</code> — строки (текст в кавычках): <code>"Привет"</code>, <code>'2026'</code>.</li>
+                        <li><code>bool</code> — логический тип: только <code>True</code> или <code>False</code>.</li>
+                    </ul>
+                    <p style="margin-top:8px;">Преобразовать один тип в другой помогают функции <code>int()</code>, <code>float()</code> и <code>str()</code>.</p>
+                `,
+                badTitle: '❌ Как нельзя',
+                badCode: `<span class="cm"># Нельзя сложить текст и число без приведения</span>
+res = <span class="st">"Возраст: "</span> + <span class="nm">12</span>`,
+                goodTitle: '✅ Как правильно',
+                goodCode: `age = <span class="fn">int</span>(<span class="st">"12"</span>)
+price = <span class="fn">float</span>(<span class="st">"4.5"</span>)
+msg = <span class="st">"Возраст: "</span> + <span class="fn">str</span>(age)
+<span class="fn">print</span>(msg, <span class="fn">type</span>(age))`,
+                exampleKey: 'types'
+            },
+            {
+                pill: '3. Арифметические выражения',
+                title: 'Операторы, приоритет операций и запись формул',
+                summary: `
+                    <p>В Python математические формулы записываются в одну строку с соблюдением приоритета операций:</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><code>**</code> — возведение в степень (наивысший приоритет среди арифметических: <code>2 ** 3 == 8</code>).</li>
+                        <li><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code> — умножение, обычное деление (всегда даёт <code>float</code>), <strong>целочисленное деление</strong> (отбрасывает дробную часть: <code>7 // 2 == 3</code>) и <strong>остаток от деления</strong> (<code>7 % 2 == 1</code>).</li>
+                        <li><code>+</code>, <code>-</code> — сложение и вычитание.</li>
+                        <li><strong>Скобки <code>()</code></strong> изменяют порядок вычислений.</li>
+                    </ul>
+                `,
+                badTitle: '❌ Как нельзя',
+                badCode: `<span class="cm"># Пропущен знак умножения и скобки</span>
+area = 2(a + b)
+avg = a + b / 2`,
+                goodTitle: '✅ Как правильно',
+                goodCode: `<span class="cm"># Явное умножение * и скобки ()</span>
+perimeter = <span class="nm">2</span> * (a + b)
+avg = (a + b) / <span class="nm">2</span>`,
+                exampleKey: 'arith'
+            },
+            {
+                pill: '4. Ввод и вывод данных',
+                title: 'Ввод input(), вывод print(), параметры sep, end и f-строки',
+                summary: `
+                    <p>Функция <code>input()</code> всегда считывает данные как <strong>строку (<code>str</code>)</strong>. Если нужно число, оберни вызов в <code>int()</code> или <code>float()</code>.</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><code>print(a, b, sep=" - ")</code> — задаёт разделитель между элементами (по умолчанию пробел).</li>
+                        <li><code>print("A", end="!")</code> — задаёт символ в конце вывода (по умолчанию перевод строки).</li>
+                        <li><strong>f-строки</strong> (<code>f"Привет, {name}!"</code>) позволяют подставлять переменные и выражения прямо внутрь фигурных скобок <code>{}</code>.</li>
+                    </ul>
+                `,
+                badTitle: '❌ Как нельзя',
+                badCode: `<span class="cm"># input() вернул строку "10", а не число 10</span>
+n = <span class="fn">input</span>(<span class="st">"Число: "</span>)
+<span class="fn">print</span>(n + <span class="nm">5</span>)  <span class="cm"># ошибка!</span>`,
+                goodTitle: '✅ Как правильно',
+                goodCode: `name = <span class="fn">input</span>(<span class="st">"Имя: "</span>)
+n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Число: "</span>))
+<span class="fn">print</span>(<span class="st">f"</span>{name}<span class="st">: квадрат = </span>{n**<span class="nm">2</span>}<span class="st">"</span>)`,
+                exampleKey: 'io'
+            }
+        ];
+
+        function initTheoryUI() {
+            const bar = document.getElementById('theory-pills');
+            bar.innerHTML = '';
+            LESSONS_DATA.forEach((les, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'lesson-pill' + (idx === 0 ? ' active' : '');
+                btn.textContent = les.pill;
+                btn.onclick = () => selectLesson(idx);
+                bar.appendChild(btn);
+            });
+            selectLesson(0);
+        }
+
+        function selectLesson(idx) {
+            document.querySelectorAll('.lesson-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
+            const les = LESSONS_DATA[idx];
+            document.getElementById('theory-body').innerHTML = `
+                <div>
+                    <h3 style="font-size:18px; font-weight:800; margin-bottom:10px;">${les.title}</h3>
+                    <div style="font-size:14px; color:#1e293b;">${les.summary}</div>
+                    <button class="btn-action btn-blue" style="margin-top:16px;" onclick="openExampleInLab('${les.exampleKey}')">
+                        💻 Открыть пример в Код-лаборатории
+                    </button>
+                </div>
+                <div>
+                    <div class="compare-grid">
+                        <div class="box-bad">
+                            <div style="font-size:12px; font-weight:900; color:#991b1b; margin-bottom:6px;">${les.badTitle}</div>
+                            <pre class="code-block" style="font-size:12px;">${les.badCode}</pre>
+                        </div>
+                        <div class="box-good">
+                            <div style="font-size:12px; font-weight:900; color:#065f46; margin-bottom:6px;">${les.goodTitle}</div>
+                            <pre class="code-block" style="font-size:12px;">${les.goodCode}</pre>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openExampleInLab(key) {
+            switchMainTab('lab');
+            loadLabExample(key, null);
+            executeLabCode(true);
+        }
+
+        // =====================================================================
+        // 3. СОБСТВЕННЫЙ МИНИ-ИНТЕРПРЕТАТОР PYTHON (6 КЛАСС) + CANVAS РОБОТ
+        // =====================================================================
+        const LAB_EXAMPLES = {
+            syntax: `# Тема 1: Алфавит и синтаксис
+# Имена переменных в стиле snake_case
+robot_name = "Питончик"
+battery_level = 95
+is_ready = True
+
+print("Робот:", robot_name, sep=" -> ")
+print("Заряд:", battery_level, "%", end=" | ")
+print("Готов:", is_ready)`,
+
+            types: `# Тема 2: Типы данных, type() и приведение типов
+a = 15          # int
+b = 4.5         # float
+title = "Тест"  # str
+flag = True     # bool
+
+print(a, type(a))
+print(b, type(b))
+print(title, type(title))
+print(flag, type(flag))
+
+# Приведение типов
+num_from_str = int("25") + 5
+float_from_int = float(7)
+print("Сумма:", num_from_str, "Дробь:", float_from_int)`,
+
+            arith: `# Тема 3: Арифметика и приоритет операций
+a = 17
+b = 5
+
+print("a + b =", a + b)
+print("a - b =", a - b)
+print("a * b =", a * b)
+print("a / b =", a / b)
+print("a // b =", a // b)
+print("a % b =", a % b)
+print("2 ** 4 =", 2 ** 4)
+print("Приоритет (3 + 2) * 4 =", (3 + 2) * 4)`,
+
+            io: `# Тема 4: Ввод input(), вывод print() и f-строки
+student_name = input("Введите имя: ")
+lessons_done = int(input("Сколько задач решено: "))
+rating = float(input("Средний балл: "))
+
+total_points = lessons_done * 10
+print(f"Ученик: {student_name}, очков: {total_points}, рейтинг: {rating}")`
+        };
+
+        let lastLabVars = {};
+        let lastLabOutputs = [];
+
+        function refreshLabGutter() {
+            const ta = document.getElementById('lab-code');
+            const lines = ta.value.split('\n').length;
+            let s = '';
+            for (let i = 1; i <= lines; i++) s += i + '<br>';
+            document.getElementById('lab-gutter').innerHTML = s;
+        }
+
+        function loadLabExample(key, btnEl) {
+            document.getElementById('lab-code').value = LAB_EXAMPLES[key] || '';
+            refreshLabGutter();
+            if (btnEl) {
+                document.querySelectorAll('.ex-btn').forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+        }
+
+        function clearLabConsole() {
+            const c = document.getElementById('lab-console');
+            c.textContent = '';
+            c.classList.remove('err');
+            lastLabOutputs = [];
+        }
+
+        function pyTypeName(val) {
+            if (typeof val === 'boolean') return 'bool';
+            if (typeof val === 'string') return 'str';
+            if (typeof val === 'number') return Number.isInteger(val) ? 'int' : 'float';
+            return typeof val;
+        }
+
+        function pyFormatValue(val) {
+            if (typeof val === 'boolean') return val ? 'True' : 'False';
+            if (typeof val === 'number' && !Number.isInteger(val)) {
+                return Number(val.toFixed(6)).toString();
+            }
+            return String(val);
+        }
+
+        // Разбор аргументов вызова функции с учётом вложенных скобок и кавычек
+        function splitTopLevelArgs(argStr) {
+            const res = [];
+            let cur = '';
+            let depth = 0;
+            let quote = null;
+
+            for (let i = 0; i < argStr.length; i++) {
+                const ch = argStr[i];
+                const prev = i > 0 ? argStr[i - 1] : '';
+                if ((ch === '"' || ch === "'") && prev !== '\\') {
+                    if (!quote) quote = ch;
+                    else if (quote === ch) quote = null;
+                    cur += ch;
+                } else if (!quote) {
+                    if (ch === '(' || ch === '[') { depth++; cur += ch; }
+                    else if (ch === ')' || ch === ']') { depth--; cur += ch; }
+                    else if (ch === ',' && depth === 0) {
+                        res.push(cur.trim());
+                        cur = '';
+                    } else {
+                        cur += ch;
+                    }
+                } else {
+                    cur += ch;
+                }
+            }
+            if (cur.trim().length > 0) res.push(cur.trim());
+            return res;
+        }
+
+        // Вычисление выражения Python (включая f-строки, type(), int(), float(), str(), арифметику)
+        function evalPythonExpression(expr, env, inputQueue) {
+            const trimmed = expr.trim();
+            if (!trimmed) throw new Error('Пустое выражение');
+
+            // 1. f-строка вида f"..." или f'...'
+            const fMatch = trimmed.match(/^[fF](["'])([\s\S]*)\1$/);
+            if (fMatch) {
+                const inner = fMatch[2];
+                let out = '';
+                let i = 0;
+                while (i < inner.length) {
+                    if (inner[i] === '{') {
+                        const closeIdx = inner.indexOf('}', i + 1);
+                        if (closeIdx === -1) throw new Error('Незакрытая фигурная скобка { в f-строке');
+                        const subExpr = inner.slice(i + 1, closeIdx);
+                        out += pyFormatValue(evalPythonExpression(subExpr, env, inputQueue));
+                        i = closeIdx + 1;
+                    } else {
+                        out += inner[i];
+                        i++;
+                    }
+                }
+                return out;
+            }
+
+            // 2. Обычная строковая литерала "..." или '...'
+            const strLit = trimmed.match(/^(["'])([\s\S]*)\1$/);
+            if (strLit && !trimmed.slice(1, -1).includes(strLit[1])) {
+                return strLit[2];
+            }
+
+            // 3. Булевы константы
+            if (trimmed === 'True') return true;
+            if (trimmed === 'False') return false;
+
+            // 4. Вызов встроенных функций: input(...), type(...), int(...), float(...), str(...)
+            const fnCall = trimmed.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
+            if (fnCall) {
+                const fnName = fnCall[1];
+                const rawArgs = splitTopLevelArgs(fnCall[2]);
+
+                if (fnName === 'input') {
+                    if (rawArgs.length > 0) {
+                        evalPythonExpression(rawArgs[0], env, inputQueue);
+                    }
+                    const nextVal = inputQueue.length > 0 ? inputQueue.shift() : '10';
+                    return String(nextVal);
+                }
+                if (fnName === 'type') {
+                    if (rawArgs.length !== 1) throw new Error('type() принимает 1 аргумент');
+                    const val = evalPythonExpression(rawArgs[0], env, inputQueue);
+                    return `<class '${pyTypeName(val)}'>`;
+                }
+                if (fnName === 'int') {
+                    if (rawArgs.length !== 1) throw new Error('int() принимает 1 аргумент');
+                    const val = evalPythonExpression(rawArgs[0], env, inputQueue);
+                    const parsed = parseInt(Number(val), 10);
+                    if (Number.isNaN(parsed)) throw new Error(`Невозможно преобразовать "${val}" в int`);
+                    return parsed;
+                }
+                if (fnName === 'float') {
+                    if (rawArgs.length !== 1) throw new Error('float() принимает 1 аргумент');
+                    const val = evalPythonExpression(rawArgs[0], env, inputQueue);
+                    const parsed = Number(val);
+                    if (Number.isNaN(parsed)) throw new Error(`Невозможно преобразовать "${val}" в float`);
+                    return parsed;
+                }
+                if (fnName === 'str') {
+                    if (rawArgs.length !== 1) throw new Error('str() принимает 1 аргумент');
+                    const val = evalPythonExpression(rawArgs[0], env, inputQueue);
+                    return pyFormatValue(val);
+                }
+            }
+
+            // 5. Подстановка переменных и вычисление арифметики / конкатенации строк
+            // Заменяем строковые куски на временные токены, чтобы не трогать текст внутри кавычек
+            const stringTokens = [];
+            let working = trimmed.replace(/(["'])(?:\\.|(?!\1).)*\1/g, (match) => {
+                const token = `__STR_TOK_${stringTokens.length}__`;
+                stringTokens.push(match.slice(1, -1));
+                return token;
+            });
+
+            // Проверяем наличие недопустимых слов
+            if (/(window|document|eval|Function|fetch|alert|import|constructor|prototype|__proto__)/.test(working)) {
+                throw new Error('Недопустимая конструкция в выражении');
+            }
+
+            // Проверяем идентификаторы (имена переменных)
+            const idRegex = /\b([a-zA-Z_]\w*)\b/g;
+            let match;
+            const localScope = {};
+            while ((match = idRegex.exec(working)) !== null) {
+                const ident = match[1];
+                if (ident.startsWith('__STR_TOK_')) continue;
+                if (ident === 'True' || ident === 'False') continue;
+                if (!(ident in env)) {
+                    throw new Error(`Имя "${ident}" не определено (NameError)`);
+                }
+                localScope[ident] = env[ident];
+            }
+
+            // Поддерживаем оператор + между строкой и числом (сообщаем об ошибке TypeError как в Python)
+            if (working.includes('+')) {
+                const parts = working.split('+').map(p => p.trim());
+                if (parts.length === 2) {
+                    const leftVal = evalPythonExpression(parts[0], env, [...inputQueue]);
+                    const rightVal = evalPythonExpression(parts[1], env, [...inputQueue]);
+                    if (typeof leftVal === 'string' && typeof rightVal !== 'string') {
+                        throw new Error(`TypeError: нельзя складывать str и ${pyTypeName(rightVal)} без str()`);
+                    }
+                    if (typeof rightVal === 'string' && typeof leftVal !== 'string') {
+                        throw new Error(`TypeError: нельзя складывать ${pyTypeName(leftVal)} и str без str()`);
+                    }
+                    return leftVal + rightVal;
+                }
+            }
+
+            // Целочисленное деление // в JS
+            let jsExpr = working
+                .replace(/\bTrue\b/g, 'true')
+                .replace(/\bFalse\b/g, 'false')
+                .replace(/(\w+|\))\s*\/\/\s*(\w+|\()/g, 'Math.trunc($1 / $2)');
+
+            // Восстанавливаем строковые токены
+            jsExpr = jsExpr.replace(/__STR_TOK_(\d+)__/g, (_, idx) => JSON.stringify(stringTokens[Number(idx)]));
+
+            try {
+                const keys = Object.keys(localScope);
+                const vals = Object.values(localScope);
+                const fn = new Function(...keys, `"use strict"; return (${jsExpr});`);
+                const result = fn(...vals);
+                if (result === undefined || Number.isNaN(result)) {
+                    throw new Error('Некорректный результат вычисления');
+                }
+                return result;
+            } catch (err) {
+                throw new Error(err.message || `Ошибка в выражении: ${trimmed}`);
+            }
+        }
+
+        function executeLabCode(instant = false) {
+            const code = document.getElementById('lab-code').value;
+            const rawInputText = document.getElementById('lab-inputs-field').value;
+            const inputQueue = rawInputText
+                .split(/[\n,]+/)
+                .map(s => s.trim())
+                .filter(s => s.length > 0);
+
+            const env = {};
+            const outputLines = [];
+            let pendingLine = '';
+            const consoleEl = document.getElementById('lab-console');
+            consoleEl.classList.remove('err');
+
+            const lines = code.split('\n');
+
+            try {
+                for (let idx = 0; idx < lines.length; idx++) {
+                    const lineNum = idx + 1;
+                    const rawLine = lines[idx];
+
+                    // Отбрасываем комментарии вне кавычек
+                    let clean = '';
+                    let q = null;
+                    for (let c = 0; c < rawLine.length; c++) {
+                        const ch = rawLine[c];
+                        if ((ch === '"' || ch === "'") && !q) q = ch;
+                        else if (ch === q) q = null;
+                        else if (ch === '#' && !q) break;
+                        clean += ch;
+                    }
+
+                    const trimmed = clean.trim();
+                    if (!trimmed) continue;
+
+                    // Проверка случайного отступа на верхнем уровне в базовых заданиях
+                    if (rawLine.startsWith('    ') || rawLine.startsWith('\t')) {
+                        throw new Error(`IndentationError (строка ${lineNum}): неожиданный отступ`);
+                    }
+
+                    // Вызов print(...)
+                    const printMatch = trimmed.match(/^print\((.*)\)$/);
+                    if (printMatch) {
+                        const args = splitTopLevelArgs(printMatch[1]);
+                        let sep = ' ';
+                        let end = '\n';
+                        const printItems = [];
+
+                        for (const a of args) {
+                            const kwSep = a.match(/^sep\s*=\s*(.+)$/);
+                            const kwEnd = a.match(/^end\s*=\s*(.+)$/);
+                            if (kwSep) {
+                                sep = String(evalPythonExpression(kwSep[1], env, inputQueue));
+                            } else if (kwEnd) {
+                                end = String(evalPythonExpression(kwEnd[1], env, inputQueue));
+                            } else {
+                                printItems.push(pyFormatValue(evalPythonExpression(a, env, inputQueue)));
+                            }
+                        }
+
+                        const combined = pendingLine + printItems.join(sep) + end;
+                        if (combined.endsWith('\n')) {
+                            const parts = combined.slice(0, -1).split('\n');
+                            parts.forEach(p => outputLines.push(p));
+                            pendingLine = '';
+                        } else {
+                            pendingLine = combined;
+                        }
+                        continue;
+                    }
+
+                    // Присваивание переменной: name = expr
+                    const assignMatch = trimmed.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+                    if (assignMatch) {
+                        const varName = assignMatch[1];
+                        const reserved = ['if', 'else', 'elif', 'for', 'while', 'def', 'return', 'True', 'False', 'print', 'input', 'type', 'int', 'float', 'str'];
+                        if (reserved.includes(varName)) {
+                            throw new Error(`SyntaxError (строка ${lineNum}): нельзя использовать "${varName}" как имя переменной`);
+                        }
+                        env[varName] = evalPythonExpression(assignMatch[2], env, inputQueue);
+                        continue;
+                    }
+
+                    // Вычисление отдельного выражения
+                    evalPythonExpression(trimmed, env, inputQueue);
+                }
+
+                if (pendingLine.length > 0) {
+                    outputLines.push(pendingLine);
+                }
+
+                lastLabVars = env;
+                lastLabOutputs = outputLines;
+
+                consoleEl.textContent = outputLines.length > 0
+                    ? outputLines.join('\n')
+                    : 'Программа выполнена успешно (вывода print нет).';
+
+                updateVariablesTable(env);
+                drawCalcRobot(env, outputLines);
+                document.getElementById('lab-status-pill').textContent = 'Успешно ✅';
+                playTone(660, 'triangle', 0.14);
+            } catch (err) {
+                consoleEl.classList.add('err');
+                consoleEl.textContent = `❌ Ошибка: ${err.message}`;
+                document.getElementById('lab-status-pill').textContent = 'Ошибка ❌';
+                playTone(210, 'sawtooth', 0.18);
+            }
+        }
+
+        function updateVariablesTable(env) {
+            const tbody = document.getElementById('lab-vars-tbody');
+            const keys = Object.keys(env);
+            if (keys.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="color:#64748b; text-align:center;">Переменные не созданы</td></tr>';
+                return;
+            }
+            tbody.innerHTML = keys.map(k => `
+                <tr>
+                    <td class="mono"><strong>${k}</strong></td>
+                    <td class="mono">${pyFormatValue(env[k])}</td>
+                    <td><span class="badge b-py" style="background:#fef9c3; color:#854d0e;">${pyTypeName(env[k])}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // Визуализация «Робот-вычислитель» на Canvas
+        function drawCalcRobot(env, outputs = []) {
+            const canvas = document.getElementById('calc-robot-canvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Фон
+            ctx.fillStyle = '#eff6ff';
+            ctx.fillRect(0, 0, w, h);
+
+            // Голова робота-вычислителя
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.roundRect(24, 28, 96, 86, 16);
+            ctx.fill();
+
+            // Экран на груди/голове
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.roundRect(36, 44, 72, 42, 8);
+            ctx.fill();
+
+            // Глазки
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath(); ctx.arc(56, 65, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(88, 65, 7, 0, Math.PI * 2); ctx.fill();
+
+            // Карточка результата вычислений рядом с роботом
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#93c5fd';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(138, 22, w - 160, h - 44, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.fillText('Монитор Робота-вычислителя:', 154, 46);
+
+            ctx.font = '12.5px monospace';
+            ctx.fillStyle = '#0f172a';
+            if (!env) {
+                ctx.fillStyle = '#64748b';
+                ctx.fillText('Запусти код слева,', 154, 78);
+                ctx.fillText('чтобы проверить вычисления.', 154, 98);
+            } else {
+                const varCount = Object.keys(env).length;
+                const lineCount = outputs.length;
+                ctx.fillText(`Переменных в памяти: ${varCount}`, 154, 74);
+                ctx.fillText(`Строк вывода print(): ${lineCount}`, 154, 96);
+                if (lineCount > 0) {
+                    const lastLine = String(outputs[outputs.length - 1]).slice(0, 26);
+                    ctx.fillStyle = '#059669';
+                    ctx.fillText(`Последний вывод: ${lastLine}`, 154, 124);
+                }
+            }
+
+            // Столбики значений числовых переменных в нижней части карточки
+            if (env) {
+                const numEntries = Object.entries(env).filter(([_, v]) => typeof v === 'number' && !Number.isNaN(v));
+                if (numEntries.length > 0) {
+                    const maxAbs = Math.max(1, ...numEntries.map(([_, v]) => Math.abs(v)));
+                    numEntries.slice(0, 4).forEach(([name, val], idx) => {
+                        const bx = 154 + idx * 62;
+                        const barH = Math.max(8, Math.min(55, (Math.abs(val) / maxAbs) * 55));
+                        const by = 198 - barH;
+                        ctx.fillStyle = val >= 0 ? '#3b82f6' : '#ef4444';
+                        ctx.fillRect(bx, by, 34, barH);
+                        ctx.fillStyle = '#334155';
+                        ctx.font = '10px monospace';
+                        ctx.fillText(name.slice(0, 6), bx, 210);
+                    });
+                }
+            }
+        }
+
+        // =====================================================================
+        // 4. ВКЛАДКА 3: ПРАКТИКУМ (4 ЗАДАНИЯ + АВТОПРОВЕРКА)
+        // =====================================================================
+        const PRACTICE_TASKS = [
+            {
+                id: 1,
+                title: 'Задание 1. Конвертер длины в сантиметры',
+                desc: 'Создай переменную <code>meters = 4</code> и вычисли <code>cm = meters * 100</code>, затем выведи результат через <code>print()</code>.',
+                starter: `meters = 4\ncm = meters * 100\nprint("Сантиметров:", cm)`,
+                check: (env, outs) => {
+                    return env.cm === 400 && outs.some(l => l.includes('400'));
+                }
+            },
+            {
+                id: 2,
+                title: 'Задание 2. Приведение строки к целому числу',
+                desc: 'Возьми строковое число <code>text_num = "18"</code>, преобразуй в <code>int</code> в переменной <code>age</code> и выведи <code>age + 2</code>.',
+                starter: `text_num = "18"\nage = int(text_num)\nprint("Через 2 года:", age + 2)`,
+                check: (env, outs) => {
+                    return typeof env.age === 'number' && env.age === 18 && outs.some(l => l.includes('20'));
+                }
+            },
+            {
+                id: 3,
+                title: 'Задание 3. Остаток и целочисленное деление',
+                desc: 'Посчитай, сколько полных коробок по <code>6</code> конфет выйдет из <code>25</code> конфет (<code>boxes = 25 // 6</code>) и сколько останется (<code>leftover = 25 % 6</code>).',
+                starter: `candies = 25\nboxes = candies // 6\nleftover = candies % 6\nprint(f"Коробок: {boxes}, остаток: {leftover}")`,
+                check: (env, outs) => {
+                    return env.boxes === 4 && env.leftover === 1 && outs.some(l => l.includes('4') && l.includes('1'));
+                }
+            },
+            {
+                id: 4,
+                title: 'Задание 4. Форматированный вывод f-строкой',
+                desc: 'Создай <code>city = "Астана"</code> и <code>temp = -5</code>, выведи через f-строку текст, содержащий город и температуру.',
+                starter: `city = "Астана"\ntemp = -5\nprint(f"Город: {city}, температура: {temp} C")`,
+                check: (env, outs) => {
+                    return typeof env.city === 'string' && env.temp === -5 && outs.some(l => l.includes('Астана') && l.includes('-5'));
+                }
+            }
+        ];
+
+        const practiceDoneSet = new Set();
+
+        function renderPracticeCards() {
+            const wrap = document.getElementById('practice-cards-wrap');
+            wrap.innerHTML = PRACTICE_TASKS.map(t => `
+                <div class="p-card ${practiceDoneSet.has(t.id) ? 'done' : ''}" id="pcard-${t.id}">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                            <strong style="font-size:15px;">${t.title}</strong>
+                            <span class="p-status-badge">${practiceDoneSet.has(t.id) ? 'Выполнено ✓' : 'Не проверено'}</span>
+                        </div>
+                        <p style="font-size:13px; color:var(--text-muted);">${t.desc}</p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-action btn-gray" onclick="loadPracticeToLab(${t.id})">📥 Загрузить в лабораторию</button>
+                        <button class="btn-action btn-emerald" onclick="verifyPracticeTask(${t.id})">✅ Проверить решение</button>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('practice-progress-tag').textContent = `Выполнено: ${practiceDoneSet.size} / ${PRACTICE_TASKS.length}`;
+        }
+
+        function loadPracticeToLab(id) {
+            const task = PRACTICE_TASKS.find(t => t.id === id);
+            if (!task) return;
+            document.getElementById('lab-code').value = task.starter;
+            refreshLabGutter();
+            switchMainTab('lab');
+            executeLabCode(true);
+        }
+
+        function verifyPracticeTask(id) {
+            const task = PRACTICE_TASKS.find(t => t.id === id);
+            executeLabCode(true);
+            if (task && task.check(lastLabVars, lastLabOutputs)) {
+                practiceDoneSet.add(id);
+                playTone(780, 'triangle', 0.2);
+                renderPracticeCards();
+                alertBox(`Задание ${id} засчитано! Отличная работа.`);
+            } else {
+                playTone(210, 'sawtooth', 0.16);
+                alertBox(`Задание ${id} пока не выполнено. Проверь имена переменных, формулу и вывод print().`);
+            }
+        }
+
+        function alertBox(msg) {
+            // Неблокирующее уведомление в шапке/консоли вместо window.alert
+            const c = document.getElementById('lab-console');
+            c.classList.remove('err');
+            c.textContent = `💡 ${msg}\n` + c.textContent;
+        }
+
+        // =====================================================================
+        // 5. ИГРА «КОД-БИТВА» (РЕЖИМ 1 И РЕЖИМ 2 — 60 СЕК БЛИЦ)
+        // =====================================================================
+        const MODE1_ROUNDS = [
+            { q: 'Какой тип данных у значения <code>3.14</code> в Python?', opts: ['int', 'float', 'str', 'bool'], ans: 1, exp: 'Число с дробной частью имеет тип float.' },
+            { q: 'Чему равно выражение <code>15 // 4</code> (целочисленное деление)?', opts: ['3.75', '3', '4', '1'], ans: 1, exp: 'Оператор // отбрасывает дробную часть: 15 // 4 = 3.' },
+            { q: 'Чему равно выражение <code>15 % 4</code> (остаток от деления)?', opts: ['3', '1', '4', '0'], ans: 1, exp: '15 = 3 * 4 + 3, стоп: 15 % 4 = 3! (Внимательно: остаток равен 3).' },
+            { q: 'Какой тип вернёт функция <code>type(True)</code>?', opts: ["<class 'bool'>", "<class 'str'>", "<class 'int'>", "<class 'float'>"], ans: 0, exp: 'True и False относятся к логическому типу bool.' },
+            { q: 'Какое выражение вычислится первым по приоритету в <code>2 + 3 * 4 ** 2</code>?', opts: ['2 + 3', '3 * 4', '4 ** 2', '2 + 3 * 4'], ans: 2, exp: 'Возведение в степень ** имеет высший приоритет.' },
+            { q: 'Что вернёт <code>int("7") + 3</code>?', opts: ['"73"', '10', 'Ошибка TypeError', '73'], ans: 1, exp: 'int("7") превращает строку "7" в число 7, а 7 + 3 = 10.' }
+        ];
+        // Исправляем ответ для вопроса про 15 % 4:
+        MODE1_ROUNDS[2].ans = 0;
+
+        let m1Idx = 0, m1Score = 0, m1Streak = 0, m1Answered = false;
+
+        function renderMode1Round() {
+            m1Answered = false;
+            const item = MODE1_ROUNDS[m1Idx];
+            document.getElementById('m1-level').textContent = `${m1Idx + 1} / ${MODE1_ROUNDS.length}`;
+            document.getElementById('m1-score').textContent = m1Score;
+            document.getElementById('m1-streak').textContent = m1Streak;
+            document.getElementById('m1-prompt').innerHTML = item.q;
+            document.getElementById('m1-feedback').textContent = '';
+            document.getElementById('m1-next-btn').style.display = 'none';
+
+            const optsBox = document.getElementById('m1-options');
+            optsBox.innerHTML = item.opts.map((o, idx) => `
+                <button class="game-opt-btn" onclick="pickMode1(${idx})"><code>${o}</code></button>
+            `).join('');
+        }
+
+        function pickMode1(idx) {
+            if (m1Answered) return;
+            m1Answered = true;
+            const item = MODE1_ROUNDS[m1Idx];
+            const fb = document.getElementById('m1-feedback');
+            if (idx === item.ans) {
+                m1Streak++;
+                m1Score += 100 + (m1Streak - 1) * 25;
+                playTone(680, 'triangle', 0.14);
+                fb.style.color = '#059669';
+                fb.textContent = `✅ Верно! ${item.exp}`;
+            } else {
+                m1Streak = 0;
+                playTone(200, 'sawtooth', 0.16);
+                fb.style.color = '#dc2626';
+                fb.textContent = `❌ Неверно. ${item.exp}`;
+            }
+            document.getElementById('m1-score').textContent = m1Score;
+            document.getElementById('m1-streak').textContent = m1Streak;
+            document.getElementById('m1-next-btn').style.display = 'inline-flex';
+        }
+
+        function nextMode1Round() {
+            m1Idx = (m1Idx + 1) % MODE1_ROUNDS.length;
+            renderMode1Round();
+        }
+
+        function restartMode1() {
+            m1Idx = 0; m1Score = 0; m1Streak = 0;
+            renderMode1Round();
+        }
+
+        function switchGameMode(modeNum) {
+            document.getElementById('gbtn-1').classList.toggle('active', modeNum === 1);
+            document.getElementById('gbtn-2').classList.toggle('active', modeNum === 2);
+            document.getElementById('gmode-panel-1').style.display = modeNum === 1 ? 'block' : 'none';
+            document.getElementById('gmode-panel-2').style.display = modeNum === 2 ? 'block' : 'none';
+        }
+
+        // Режим 2: Блиц 60 сек
+        const BLITZ_BANK = [
+            { q: 'Есть ли баг в строке: <code>1number = 5</code>?', opts: ['Да, имя с цифры', 'Нет, всё верно'], ans: 0 },
+            { q: 'Чему равно <code>2 ** 3</code>?', opts: ['6', '8'], ans: 1 },
+            { q: 'Какой тип у <code>"Python"</code>?', opts: ['str', 'int'], ans: 0 },
+            { q: 'Что вернёт <code>10 // 3</code>?', opts: ['3', '3.333'], ans: 0 },
+            { q: 'Что вернёт <code>10 % 3</code>?', opts: ['1', '3'], ans: 0 },
+            { q: 'Какой тип у <code>5.0</code>?', opts: ['int', 'float'], ans: 1 },
+            { q: 'Какой тип возвращает <code>input()</code>?', opts: ['str', 'int'], ans: 0 },
+            { q: 'Что выведет <code>print(2 + 3 * 2)</code>?', opts: ['8', '10'], ans: 0 }
+        ];
+
+        let m2Timer = null, m2Sec = 60, m2Score = 0, m2Combo = 1, m2Current = null;
+
+        function startMode2Blitz() {
+            clearInterval(m2Timer);
+            m2Sec = 60; m2Score = 0; m2Combo = 1;
+            document.getElementById('m2-start-box').style.display = 'none';
+            document.getElementById('m2-end-box').style.display = 'none';
+            document.getElementById('m2-play-box').style.display = 'block';
+            nextBlitzQuestion();
+            updateBlitzHUD();
+
+            m2Timer = setInterval(() => {
+                m2Sec--;
+                updateBlitzHUD();
+                if (m2Sec <= 0) endBlitzGame();
+            }, 1000);
+        }
+
+        function nextBlitzQuestion() {
+            m2Current = BLITZ_BANK[Math.floor(Math.random() * BLITZ_BANK.length)];
+            document.getElementById('m2-question').innerHTML = m2Current.q;
+            document.getElementById('m2-options').innerHTML = m2Current.opts.map((o, i) => `
+                <button class="game-opt-btn" onclick="answerBlitzQuestion(${i})">${o}</button>
+            `).join('');
+        }
+
+        function answerBlitzQuestion(idx) {
+            if (!m2Current || m2Sec <= 0) return;
+            const msg = document.getElementById('m2-msg');
+            if (idx === m2Current.ans) {
+                m2Score += 50 * m2Combo;
+                m2Combo = Math.min(4, m2Combo + 1);
+                playTone(720, 'triangle', 0.1);
+                msg.style.color = '#059669';
+                msg.textContent = '⚡ Точно! Комбо растёт!';
+            } else {
+                m2Combo = 1;
+                playTone(190, 'sawtooth', 0.14);
+                msg.style.color = '#dc2626';
+                msg.textContent = '💥 Промах! Комбо сброшено.';
+            }
+            updateBlitzHUD();
+            nextBlitzQuestion();
+        }
+
+        function updateBlitzHUD() {
+            document.getElementById('m2-time').textContent = m2Sec;
+            document.getElementById('m2-combo').textContent = '×' + m2Combo;
+            document.getElementById('m2-score').textContent = m2Score;
+        }
+
+        function endBlitzGame() {
+            clearInterval(m2Timer);
+            playTone(880, 'sine', 0.25);
+            document.getElementById('m2-play-box').style.display = 'none';
+            document.getElementById('m2-end-box').style.display = 'block';
+            document.getElementById('m2-final-score').textContent = `${m2Score} очков`;
+            let rank = 'Новичок Python';
+            if (m2Score >= 1400) rank = 'Гроссмейстер синтаксиса 🏆';
+            else if (m2Score >= 700) rank = 'Охотник за багами 🚀';
+            document.getElementById('m2-final-rank').textContent = 'Звание: ' + rank;
+        }
+
+        // =====================================================================
+        // 6. ТРЕНАЖЁР СОР №3 (15 БАЛЛОВ, 7 ЗАДАНИЙ)
+        // =====================================================================
+        const SOR3_TASKS = [
+            { id: 's1', pts: 2, q: '1. Какое имя переменной написано по правилам Python (snake_case)?', opts: ['2_score', 'my-score', 'user_score', 'class'], ans: 2, exp: 'Имя user_score начинается с буквы и использует подчёркивание.' },
+            { id: 's2', pts: 2, q: '2. Какой тип данных имеет значение <code>"125"</code> (в кавычках)?', opts: ['int', 'float', 'str', 'bool'], ans: 2, exp: 'Любой текст в кавычках — это строка (str).' },
+            { id: 's3', pts: 2, q: '3. Что выведет <code>print(type(12 / 4))</code> в Python 3?', opts: ["<class 'int'>", "<class 'float'>", "<class 'str'>", "<class 'bool'>"], ans: 1, exp: 'Обычное деление / в Python 3 всегда возвращает число типа float (3.0).' },
+            { id: 's4', pts: 2, q: '4. Как правильно записать формулу $\\frac{a + b}{2}$ на языке Python?', opts: ['a + b / 2', '(a + b) / 2', '(a + b) // 2', 'a + (b / 2)'], ans: 1, exp: 'Чтобы сначала сложить a и b, нужны скобки: (a + b) / 2.' },
+            { id: 's5', pts: 2, q: '5. Чему равны значения выражений <code>19 // 5</code> и <code>19 % 5</code>?', opts: ['3 и 4', '4 и 3', '3.8 и 0', '3 и 1'], ans: 0, exp: '19 = 3 * 5 + 4, поэтому целая часть равна 3, а остаток равен 4.' },
+            { id: 's6', pts: 2, q: '6. Что выведет код: <code>x = "4"; print(x * 3)</code>?', opts: ['12', '444', 'Ошибка', '4 * 3'], ans: 1, exp: 'Умножение строки "4" на целое число 3 повторяет строку 3 раза: "444".' },
+            { id: 's7', pts: 3, q: '7. Что выведет код при вводе числа <code>5</code>: <code>n = int(input()); print(f"n={n}, n^2={n**2}")</code>?', opts: ['n=5, n^2=10', 'n=5, n^2=25', 'n=55, n^2=25', 'Ошибка'], ans: 1, exp: '5 ** 2 = 25, f-строка подставит значения в фигурные скобки.' }
+        ];
+
+        const sor3Picks = {};
+
+        function renderSOR3() {
+            const list = document.getElementById('sor-questions-list');
+            list.innerHTML = SOR3_TASKS.map(item => `
+                <div class="sor-q-card">
+                    <div class="sor-q-top">
+                        <strong style="font-size:15px;">${item.q}</strong>
+                        <span class="pts-tag">${item.pts} б.</span>
+                    </div>
+                    ${item.opts.map((o, idx) => `
+                        <button class="sor-choice-btn" id="sorbtn-${item.id}-${idx}" onclick="chooseSOR3('${item.id}', ${idx})">
+                            ${['A', 'B', 'C', 'D'][idx]}) <code>${o}</code>
+                        </button>
+                    `).join('')}
+                    <div class="sor-explain" id="sorexp-${item.id}"></div>
+                </div>
+            `).join('');
+        }
+
+        function chooseSOR3(qId, idx) {
+            sor3Picks[qId] = idx;
+            const item = SOR3_TASKS.find(x => x.id === qId);
+            item.opts.forEach((_, i) => {
+                document.getElementById(`sorbtn-${qId}-${i}`).classList.toggle('picked', i === idx);
+            });
+        }
+
+        function submitSOR3() {
+            let earned = 0;
+            SOR3_TASKS.forEach(item => {
+                const picked = sor3Picks[item.id];
+                const expBox = document.getElementById(`sorexp-${item.id}`);
+                expBox.style.display = 'block';
+
+                item.opts.forEach((_, i) => {
+                    const btn = document.getElementById(`sorbtn-${item.id}-${i}`);
+                    btn.disabled = true;
+                    btn.classList.remove('picked');
+                    if (i === item.ans) btn.classList.add('right-ans');
+                    else if (i === picked) btn.classList.add('wrong-ans');
+                });
+
+                if (picked === item.ans) {
+                    earned += item.pts;
+                    expBox.style.background = '#ecfdf5';
+                    expBox.style.color = '#065f46';
+                    expBox.innerHTML = `✅ Верно (+${item.pts} б.): ${item.exp}`;
+                } else {
+                    expBox.style.background = '#fef2f2';
+                    expBox.style.color = '#991b1b';
+                    expBox.innerHTML = `❌ Неверно (0 б.): ${item.exp}`;
+                }
+            });
+
+            const pct = Math.round((earned / 15) * 100);
+            document.getElementById('sor-score-display').textContent = `${earned} / 15`;
+            const sumBox = document.getElementById('sor-summary-box');
+            sumBox.style.display = 'block';
+            document.getElementById('sor-grade-stats').textContent = `${earned} из 15 баллов (${pct}%)`;
+
+            let title = 'Уровень подготовки: базовый';
+            let advice = 'Повтори темы в разделе «Теория» и выполни задания в «Практикуме».';
+            if (pct >= 85) {
+                title = 'Отличный результат! Готов к СОР №3 на «5»';
+                advice = 'Ты уверенно работаешь с типами данных, арифметикой и вводом-выводом в Python.';
+            } else if (pct >= 65) {
+                title = 'Хороший результат! Уровень «4»';
+                advice = 'Обрати внимание на разбор заданий с ошибками ниже и закрепи их в Код-лаборатории.';
+            }
+            document.getElementById('sor-grade-title').textContent = title;
+            document.getElementById('sor-grade-advice').textContent = advice;
+            playTone(800, 'triangle', 0.25);
+        }
+
+        function resetSOR3() {
+            for (const k in sor3Picks) delete sor3Picks[k];
+            document.getElementById('sor-score-display').textContent = '0 / 15';
+            document.getElementById('sor-summary-box').style.display = 'none';
+            renderSOR3();
+        }
+
+        // =====================================================================
+        // 7. ЗАПУСК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheoryUI();
+            loadLabExample('syntax', null);
+            drawCalcRobot(null);
+            renderPracticeCards();
+            renderMode1Round();
+            renderSOR3();
+        });
+    </script>
+</body>
+</html>

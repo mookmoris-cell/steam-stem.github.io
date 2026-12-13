@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM/STEAM 5 класс: Python и библиотека Turtle + СОР №3</title>
+    <style>
+        /* ============================================================
+           БАЗОВЫЕ ПЕРЕМЕННЫЕ И СТИЛИ (100% АВТОНОМНО, БЕЗ ВНЕШНИХ CDN)
+           ============================================================ */
+        :root {
+            --bg-body: #f0f9ff;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --primary: #059669;       /* Изумрудный Turtle */
+            --primary-dark: #047857;
+            --primary-light: #d1fae5;
+            --sky: #0284c7;           /* Python синий */
+            --sky-light: #e0f2fe;
+            --amber: #f59e0b;         /* Python жёлтый */
+            --amber-light: #fef3c7;
+            --rose: #e11d48;
+            --violet: #7c3aed;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        code, pre, textarea.code-editor, .mono {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ============================================================
+           ШАПКА И НАВИГАЦИЯ
+           ============================================================ */
+        header {
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 22px 20px;
+            border-bottom: 3px solid #10b981;
+        }
+
+        .header-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .badge-grade { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.4); }
+        .badge-py { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.4); }
+        .badge-sor { background: rgba(56, 189, 248, 0.25); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.4); }
+
+        h1 {
+            font-size: clamp(20px, 2.8vw, 31px);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .turtle-avatar {
+            width: 46px;
+            height: 46px;
+            background: #10b981;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+            flex-shrink: 0;
+        }
+
+        .header-sub {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            margin-top: 6px;
+            max-width: 720px;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-top {
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+        .btn-top:hover { transform: translateY(-2px); }
+        .btn-top-lab { background: #10b981; color: #022c22; }
+        .btn-top-sor { background: #f59e0b; color: #0f172a; }
+        .btn-sound { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+
+        nav {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 10px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .tab-btn:hover { background: #e2e8f0; color: var(--text-main); }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+        }
+
+        main {
+            flex: 1;
+            padding: 24px 20px 50px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeSlide 0.28s ease;
+        }
+        .section.active { display: block; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .sec-title {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .sec-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        /* ============================================================
+           РАЗДЕЛ 1: ТЕОРИЯ И КОНСПЕКТ (6 ТЕМ ПРОГРАММЫ)
+           ============================================================ */
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .topic-pill {
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .topic-pill:hover { border-color: var(--primary); background: var(--primary-light); }
+        .topic-pill.active {
+            background: var(--sky);
+            border-color: var(--sky);
+            color: #ffffff;
+        }
+
+        .theory-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .theory-grid { grid-template-columns: 1fr; }
+        }
+
+        .code-sample-box {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            overflow-x: auto;
+            position: relative;
+            border: 1px solid #334155;
+        }
+
+        .kw { color: #38bdf8; font-weight: 700; }
+        .fn { color: #34d399; }
+        .str { color: #fbbf24; }
+        .num { color: #f472b6; }
+        .cmt { color: #94a3b8; font-style: italic; }
+
+        .btn-try-code {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-try-code:hover { background: var(--primary-dark); }
+
+        .info-callout {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+            font-size: 13.5px;
+            margin-top: 14px;
+        }
+
+        .steam-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .steam-chip {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-size: 12.5px;
+        }
+
+        /* ============================================================
+           РАЗДЕЛ 2: КОД-ЛАБОРАТОРИЯ (МИНИ-PYTHON TURTLE)
+           ============================================================ */
+        .presets-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .preset-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .preset-btn:hover { background: var(--sky-light); border-color: var(--sky); }
+        .preset-btn.active { background: var(--sky); color: #fff; border-color: var(--sky); }
+
+        .lab-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 960px) {
+            .lab-workspace { grid-template-columns: 1fr; }
+        }
+
+        .editor-box {
+            background: #0f172a;
+            border-radius: var(--radius-md);
+            border: 2px solid #334155;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .editor-toolbar {
+            background: #1e293b;
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .run-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .btn-run {
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: none;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-play { background: #10b981; color: #022c22; }
+        .btn-play:hover { background: #34d399; }
+        .btn-step { background: #38bdf8; color: #082f49; }
+        .btn-step:hover { background: #7dd3fc; }
+        .btn-reset { background: #475569; color: #f8fafc; }
+        .btn-reset:hover { background: #64748b; }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .editor-area-wrap {
+            display: flex;
+            flex: 1;
+            min-height: 330px;
+            position: relative;
+        }
+
+        .line-numbers {
+            width: 38px;
+            background: #1e293b;
+            color: #64748b;
+            padding: 14px 6px;
+            text-align: right;
+            font-size: 14px;
+            line-height: 1.55;
+            user-select: none;
+            border-right: 1px solid #334155;
+        }
+
+        textarea.code-editor {
+            flex: 1;
+            background: #0f172a;
+            color: #f8fafc;
+            border: none;
+            outline: none;
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.55;
+            resize: vertical;
+            tab-size: 4;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .quick-cmds {
+            background: #1e293b;
+            padding: 8px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-top: 1px solid #334155;
+        }
+
+        .snip-btn {
+            background: #334155;
+            color: #e2e8f0;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11.5px;
+            cursor: pointer;
+        }
+        .snip-btn:hover { background: #475569; color: #fff; }
+
+        .console-bar {
+            background: #020617;
+            color: #34d399;
+            padding: 8px 14px;
+            font-size: 12.5px;
+            border-top: 1px solid #1e293b;
+            min-height: 36px;
+        }
+        .console-bar.error { color: #f87171; }
+
+        /* Холст Turtle */
+        .turtle-stage {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            border: 2px solid #94a3b8;
+            position: relative;
+            min-height: 410px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .turtle-stage canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            flex: 1;
+        }
+
+        .stage-hud {
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            padding: 8px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .hud-badge {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            padding: 3px 9px;
+            border-radius: 999px;
+            color: var(--text-main);
+        }
+
+        /* Практические задания в лаборатории */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .lab-task-card {
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .lab-task-card.solved {
+            background: #ecfdf5;
+            border-color: #10b981;
+        }
+
+        /* ============================================================
+           РАЗДЕЛ 3: ИГРА «ЧЕРЕПАШКА-РОБОТ»
+           ============================================================ */
+        .game-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .game-layout { grid-template-columns: 1fr; }
+        }
+
+        .game-board-wrap {
+            background: #0f172a;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            border: 2px solid #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-board-wrap canvas {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            background: #1e293b;
+        }
+
+        .game-controls-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+        }
+
+        .cmd-pad {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .cmd-chip-btn {
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+        .cmd-chip-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+
+        .program-queue {
+            min-height: 110px;
+            max-height: 190px;
+            overflow-y: auto;
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 12.5px;
+            margin-bottom: 12px;
+        }
+
+        .queue-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        /* ============================================================
+           РАЗДЕЛ 4: ТРЕНАЖЁР СОР №3
+           ============================================================ */
+        .sor-header-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+            border: 1.5px solid #93c5fd;
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sor-task {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 16px;
+            background: #ffffff;
+        }
+
+        .sor-task-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .points-pill {
+            background: var(--amber-light);
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .sor-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+        .sor-opt:hover:not(:disabled) { border-color: var(--sky); background: var(--sky-light); }
+        .sor-opt.selected { border-color: var(--sky); background: #bae6fd; }
+        .sor-opt.correct { border-color: #10b981; background: #d1fae5; color: #065f46; }
+        .sor-opt.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+
+        .match-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .match-row select, .sor-input {
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 13.5px;
+            background: #fff;
+            width: 100%;
+        }
+
+        .sor-feedback {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            display: none;
+        }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         ШАПКА ОБРАЗОВАТЕЛЬНОГО МОДУЛЯ
+         ============================================================ -->
+    <header>
+        <div class="container">
+            <div class="header-wrap">
+                <div>
+                    <div class="badges">
+                        <span class="badge badge-grade">5 класс • Информатика</span>
+                        <span class="badge badge-py">Python • Turtle</span>
+                        <span class="badge badge-sor">STEM / STEAM + СОР №3</span>
+                    </div>
+                    <h1>
+                        <span class="turtle-avatar">🐢</span>
+                        <span>Программирование на Python: библиотека Turtle</span>
+                    </h1>
+                    <p class="header-sub">
+                        Алгоритмы и умные системы • Движение и скорость • Цвет, толщина и форма • Цикл <code>for</code> • Ветвления <code>if / else</code> • Подготовка к СОР №3
+                    </p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-top btn-top-lab" onclick="switchTab('lab')">💻 Открыть Python Turtle</button>
+                    <button class="btn-top btn-top-sor" onclick="switchTab('sor')">📝 Тренажёр СОР №3</button>
+                    <button class="btn-top btn-sound" id="sound-toggle-btn" onclick="toggleSound()">🔊 Звук: ВКЛ</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         НАВИГАЦИЯ ПО 4 РАЗДЕЛАМ
+         ============================================================ -->
+    <nav>
+        <div class="container">
+            <div class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-theory" onclick="switchTab('theory')">📚 1. Теория и Конспект (6 тем)</button>
+                <button class="tab-btn" id="tab-lab" onclick="switchTab('lab')">💻 2. Код-лаборатория: Мини-Python Turtle</button>
+                <button class="tab-btn" id="tab-game" onclick="switchTab('game')">🎮 3. Игра: Черепашка-робот</button>
+                <button class="tab-btn" id="tab-sor" onclick="switchTab('sor')">🏆 4. Тренажёр СОР №3 (15 баллов)</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ============================================================
+             РАЗДЕЛ 1: ТЕОРИЯ И КОНСПЕКТ ПО ВСЕМ 6 ТЕМАМ
+             ============================================================ -->
+        <section id="sec-theory" class="section active">
+            <div class="card">
+                <h2 class="sec-title">Интерактивный конспект по программе 5 класса</h2>
+                <p class="sec-desc">Нажми на любую из 6 тем раздела, чтобы изучить команды, разобрать пример кода и сразу запустить его в лаборатории:</p>
+
+                <div class="topic-pills" id="topic-pills-bar">
+                    <!-- Генерируется из JS -->
+                </div>
+
+                <div class="theory-grid" id="theory-content-area">
+                    <!-- Контент выбранной темы -->
+                </div>
+
+                <!-- Связь со STEM / STEAM -->
+                <div class="steam-strip">
+                    <div class="steam-chip">
+                        <strong>🔬 S — Science (Наука)</strong>
+                        <p style="color:var(--text-muted); margin-top:4px;">Моделирование траекторий движения, симметрии снежинок и природных фракталов.</p>
+                    </div>
+                    <div class="steam-chip">
+                        <strong>💻 T — Technology (Технологии)</strong>
+                        <p style="color:var(--text-muted); margin-top:4px;">Алгоритмизация и программирование на реальном языке Python для управления роботами.</p>
+                    </div>
+                    <div class="steam-chip">
+                        <strong>⚙️ E — Engineering (Инженерия)</strong>
+                        <p style="color:var(--text-muted); margin-top:4px;">Проектирование маршрутов умных роботов-пылесосов и станков с ЧПУ по координатам.</p>
+                    </div>
+                    <div class="steam-chip">
+                        <strong>🎨 A — Art (Искусство)</strong>
+                        <p style="color:var(--text-muted); margin-top:4px;">Генеративная графика, национальные орнаменты, подбор палитры и заливка фигур.</p>
+                    </div>
+                    <div class="steam-chip">
+                        <strong>📐 M — Math (Математика)</strong>
+                        <p style="color:var(--text-muted); margin-top:4px;">Декартовы координаты (X, Y), градусная мера углов поворота (360° / n) и чётность чисел.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             РАЗДЕЛ 2: КОД-ЛАБОРАТОРИЯ (МИНИ-PYTHON TURTLE)
+             ============================================================ -->
+        <section id="sec-lab" class="section">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+                    <div>
+                        <h2 class="sec-title" style="margin-bottom:2px;">💻 Встроенная среда Python Turtle</h2>
+                        <p style="font-size:13.5px; color:var(--text-muted);">
+                            Пиши настоящий код на Python с циклами <code>for</code> и условиями <code>if / else</code> — Черепашка выполнит его прямо на холсте!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Готовые примеры-пресеты по темам -->
+                <div class="presets-bar">
+                    <span style="font-size:12px; font-weight:800; color:var(--text-muted);">Примеры по темам:</span>
+                    <button class="preset-btn active" onclick="loadPreset('linear', this)">1. Движение и скорость</button>
+                    <button class="preset-btn" onclick="loadPreset('house', this)">2. Цвет и заливка (Домик)</button>
+                    <button class="preset-btn" onclick="loadPreset('polygon', this)">3. Цикл for (Шестиугольник)</button>
+                    <button class="preset-btn" onclick="loadPreset('star', this)">4. Звезда (Цикл for)</button>
+                    <button class="preset-btn" onclick="loadPreset('ifelse', this)">5. Ветвления if / else</button>
+                </div>
+
+                <div class="lab-workspace">
+                    <!-- ЛЕВАЯ ЧАСТЬ: РЕДАКТОР КОДА -->
+                    <div class="editor-box">
+                        <div class="editor-toolbar">
+                            <div class="run-controls">
+                                <button class="btn-run btn-play" onclick="runTurtleCode(false)">▶ Запустить</button>
+                                <button class="btn-run btn-step" onclick="stepTurtleCode()">⏭ Пошагово</button>
+                                <button class="btn-run btn-reset" onclick="resetTurtleLab()">↺ Сброс</button>
+                            </div>
+                            <div class="speed-control">
+                                <label for="lab-speed-slider">Скорость:</label>
+                                <input type="range" id="lab-speed-slider" min="1" max="10" value="6" style="width:85px;">
+                            </div>
+                        </div>
+
+                        <div class="editor-area-wrap">
+                            <div class="line-numbers" id="line-numbers">1</div>
+                            <textarea id="python-code-input" class="code-editor" spellcheck="false" oninput="updateLineNumbers()"></textarea>
+                        </div>
+
+                        <!-- Панель быстрой вставки команд -->
+                        <div class="quick-cmds">
+                            <button class="snip-btn" onclick="insertSnippet('t.forward(80)')">forward(80)</button>
+                            <button class="snip-btn" onclick="insertSnippet('t.right(90)')">right(90)</button>
+                            <button class="snip-btn" onclick="insertSnippet('t.left(90)')">left(90)</button>
+                            <button class="snip-btn" onclick="insertSnippet('t.pencolor(\'red\')')">pencolor('red')</button>
+                            <button class="snip-btn" onclick="insertSnippet('t.pensize(4)')">pensize(4)</button>
+                            <button class="snip-btn" onclick="insertSnippet('t.begin_fill()\n\nt.end_fill()')">begin/end_fill()</button>
+                            <button class="snip-btn" onclick="insertSnippet('for i in range(4):\n    t.forward(80)\n    t.right(90)')">цикл for</button>
+                            <button class="snip-btn" onclick="insertSnippet('if i % 2 == 0:\n    t.pencolor(\'blue\')\nelse:\n    t.pencolor(\'orange\')')">условие if/else</button>
+                        </div>
+
+                        <div class="console-bar" id="lab-console">Готово к запуску. Нажми «▶ Запустить».</div>
+                    </div>
+
+                    <!-- ПРАВАЯ ЧАСТЬ: ХОЛСТ ЧЕРЕПАШКИ -->
+                    <div class="turtle-stage" id="turtle-stage-box">
+                        <canvas id="turtle-canvas"></canvas>
+                        <div class="stage-hud">
+                            <div>
+                                <span class="hud-badge">X: <span id="hud-x" class="mono">0</span></span>
+                                <span class="hud-badge">Y: <span id="hud-y" class="mono">0</span></span>
+                                <span class="hud-badge">Угол: <span id="hud-ang" class="mono">0°</span></span>
+                            </div>
+                            <div>
+                                <span class="hud-badge">Перо: <span id="hud-pen">Опущено ✏️</span></span>
+                                <span class="hud-badge">Шаг: <span id="hud-step" class="mono">0 / 0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- БЛОК АВТОПРОВЕРКИ ПРАКТИЧЕСКИХ ЗАДАНИЙ -->
+                <div style="margin-top:22px; padding-top:18px; border-top:1px dashed var(--border);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size:17px; font-weight:800;">🎯 Практические задания для 5 класса (Автопроверка)</h3>
+                        <span id="lab-tasks-counter" class="badge badge-grade" style="background:#d1fae5; color:#065f46;">Выполнено: 0 из 4</span>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+                        Напиши программу в редакторе выше, запусти её и нажми «Проверить» на карточке задания:
+                    </p>
+
+                    <div class="tasks-grid">
+                        <div class="lab-task-card" id="ptask-1">
+                            <div>
+                                <strong>Задание 1. Квадрат со стороной 100</strong>
+                                <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                    Нарисуй замкнутый квадрат (4 стороны по 100 шагов и повороты на 90°).
+                                </p>
+                            </div>
+                            <button class="btn-try-code" style="width:100%; justify-content:center;" onclick="checkPracticeTask(1)">✅ Проверить Задание 1</button>
+                        </div>
+
+                        <div class="lab-task-card" id="ptask-2">
+                            <div>
+                                <strong>Задание 2. Закрашенный треугольник</strong>
+                                <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                    Используй <code>fillcolor(...)</code>, <code>begin_fill()</code> и <code>end_fill()</code>, чтобы закрасить 3-угольную фигуру (угол 120°).
+                                </p>
+                            </div>
+                            <button class="btn-try-code" style="width:100%; justify-content:center;" onclick="checkPracticeTask(2)">✅ Проверить Задание 2</button>
+                        </div>
+
+                        <div class="lab-task-card" id="ptask-3">
+                            <div>
+                                <strong>Задание 3. Шестиугольник через цикл for</strong>
+                                <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                    Построй правильный 6-угольник с помощью <code>for i in range(6):</code> и поворота на <code>60°</code>.
+                                </p>
+                            </div>
+                            <button class="btn-try-code" style="width:100%; justify-content:center;" onclick="checkPracticeTask(3)">✅ Проверить Задание 3</button>
+                        </div>
+
+                        <div class="lab-task-card" id="ptask-4">
+                            <div>
+                                <strong>Задание 4. Разноцветный узор с if / else</strong>
+                                <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                                    Используй цикл <code>for</code> и ветвление <code>if</code>, чтобы нарисовать линии минимум 2 разными цветами пера.
+                                </p>
+                            </div>
+                            <button class="btn-try-code" style="width:100%; justify-content:center;" onclick="checkPracticeTask(4)">✅ Проверить Задание 4</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             РАЗДЕЛ 3: ИГРА «ЧЕРЕПАШКА-РОБОТ»
+             ============================================================ -->
+        <section id="sec-game" class="section">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <h2 class="sec-title" style="margin-bottom:2px;">🎮 Игра: Черепашка-робот (5 уровней)</h2>
+                        <p style="font-size:13.5px; color:var(--text-muted);">
+                            Составь алгоритм для Черепашки-робота, чтобы собрать все звёзды ⭐ и обойти препятствия 🧱!
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;" id="game-level-pills">
+                        <!-- Кнопки уровней -->
+                    </div>
+                </div>
+
+                <div class="game-layout">
+                    <!-- Игровое поле -->
+                    <div class="game-board-wrap">
+                        <canvas id="robot-game-canvas" width="480" height="480"></canvas>
+                        <div id="game-level-hint" style="color:#e2e8f0; font-size:13px; margin-top:12px; text-align:center;">
+                            Уровень 1: Доведи Черепашку до звёзд с помощью линейных команд!
+                        </div>
+                    </div>
+
+                    <!-- Панель составления алгоритма -->
+                    <div class="game-controls-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size:14px;">Команды алгоритма:</strong>
+                            <span id="game-cmd-limit" class="badge badge-py" style="background:#fef3c7; color:#92400e;">Команд: 0 / 8</span>
+                        </div>
+
+                        <div class="cmd-pad">
+                            <button class="cmd-chip-btn" onclick="addGameCmd('forward')">⬆️ forward(1)</button>
+                            <button class="cmd-chip-btn" onclick="addGameCmd('left')">↪️ left(90)</button>
+                            <button class="cmd-chip-btn" onclick="addGameCmd('right')">↩️ right(90)</button>
+                            <button class="cmd-chip-btn" onclick="addGameCmd('repeat4')">🔁 for i in range(4): +1</button>
+                            <button class="cmd-chip-btn" onclick="addGameCmd('repeat3_turn')">🔁 for 3: +1, right(90)</button>
+                            <button class="cmd-chip-btn" onclick="addGameCmd('if_blue')">🔀 if синяя: right(90)</button>
+                        </div>
+
+                        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Твоя программа на Python:</div>
+                        <div class="program-queue" id="game-program-queue">
+                            <div style="color:#64748b;">Нажимай на кнопки выше, чтобы добавить команды...</div>
+                        </div>
+
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn-run btn-play" style="flex:1; justify-content:center;" onclick="runRobotGame()">▶ Запустить</button>
+                            <button class="btn-run btn-reset" onclick="clearRobotQueue()">🗑️ Очистить</button>
+                        </div>
+
+                        <div id="game-status-box" style="margin-top:12px; padding:10px; border-radius:10px; background:#e0f2fe; color:#0369a1; font-size:13px; font-weight:700;">
+                            Собери все звёзды ⭐ на поле!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             РАЗДЕЛ 4: ТРЕНАЖЁР СОР №3 (15 БАЛЛОВ)
+             ============================================================ -->
+        <section id="sec-sor" class="section">
+            <div class="card">
+                <div class="sor-header-box">
+                    <div>
+                        <span class="badge badge-sor" style="background:#dbeafe; color:#1e40af;">5 класс • Информатика • Раздел 3</span>
+                        <h2 class="sec-title" style="margin-top:6px; margin-bottom:2px;">📝 Тренажёр СОР №3: Программирование на Python (Turtle)</h2>
+                        <p style="font-size:13.5px; color:var(--text-muted);">
+                            Время выполнения: 20 минут • Максимальный балл: <strong>15 баллов</strong> • Автоматическая проверка по дескрипторам
+                        </p>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:12px; font-weight:700; color:var(--text-muted);">ТВОЙ РЕЗУЛЬТАТ</div>
+                        <div id="sor-live-score" class="mono" style="font-size:24px; font-weight:900; color:var(--sky);">0 / 15 б.</div>
+                    </div>
+                </div>
+
+                <div id="sor-tasks-container">
+                    <!-- Задания СОР №3 генерируются из JS -->
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+                    <button class="btn-run btn-play" style="padding:14px 28px; font-size:15px;" onclick="gradeSOR()">📊 Завершить СОР №3 и подсчитать баллы</button>
+                    <button class="btn-run btn-reset" style="padding:14px 22px; font-size:14px;" onclick="resetSOR()">↺ Пройти заново</button>
+                </div>
+
+                <!-- Итоговый протокол СОР -->
+                <div id="sor-result-panel" style="display:none; margin-top:22px; padding:22px; border-radius:16px; background:#f0fdf4; border:2px solid #10b981; text-align:center;">
+                    <div style="font-size:44px; margin-bottom:6px;">🏅</div>
+                    <h3 id="sor-result-heading" style="font-size:22px; font-weight:800;">Итоги СОР №3</h3>
+                    <p id="sor-result-percent" class="mono" style="font-size:28px; font-weight:900; color:#059669; margin:8px 0;">15 / 15 баллов (100%)</p>
+                    <p id="sor-result-comment" style="font-size:14px; color:#065f46; max-width:580px; margin:0 auto;"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Образовательный модуль STEM / STEAM для 5 класса • Тема: «Основы программирования на языке Python с использованием библиотеки turtle» и подготовка к СОР №3 • Работает 100% автономно
+    </footer>
+
+    <!-- ============================================================
+         JAVASCRIPT: ТЕОРИЯ, ИНТЕРПРЕТАТОР TURTLE, ИГРА И СОР №3
+         ============================================================ -->
+    <script>
+        // ============================================================
+        // 0. ЗВУКОВОЙ МОДУЛЬ (Web Audio API без внешних файлов)
+        // ============================================================
+        let soundEnabled = true;
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ВЫКЛ';
+        }
+
+        function playBeep(freq = 520, type = 'sine', duration = 0.12) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.07, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        // ============================================================
+        // 1. НАВИГАЦИЯ ПО ВКЛАДКАМ
+        // ============================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById('sec-' + tabId).classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            if (tabId === 'lab') {
+                requestAnimationFrame(() => {
+                    resizeTurtleCanvas();
+                    redrawTurtleStage();
+                });
+            } else if (tabId === 'game') {
+                requestAnimationFrame(() => drawRobotGame());
+            }
+        }
+
+        // ============================================================
+        // 2. КОНТЕНТ РАЗДЕЛА 1: ТЕОРИЯ ПО ВСЕМ 6 ТЕМАМ
+        // ============================================================
+        const THEORY_TOPICS = [
+            {
+                id: 'algo',
+                pill: '1. Алгоритмы и умные системы',
+                title: 'Алгоритмы и умные системы в жизни и робототехнике',
+                text: `
+                    <p><strong>Алгоритм</strong> — это точная и понятная последовательность действий, приводящая исполнителя к нужному результату.</p>
+                    <p style="margin-top:8px;">В <strong>умных системах</strong> (умный дом, робот-пылесос, беспилотный автомобиль) программа управляет датчиками и двигателями с помощью трёх базовых конструкций:</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><strong>Линейный алгоритм</strong> — команды выполняются строго одна за другой (вперёд → поворот → вперёд).</li>
+                        <li><strong>Циклический алгоритм (повторы)</strong> — группа команд повторяется несколько раз (например, уборка вдоль 4 стен комнаты).</li>
+                        <li><strong>Разветвляющийся алгоритм (ветвления)</strong> — выбор действия по условию (если впереди стена — повернуть).</li>
+                    </ul>
+                    <div class="info-callout">
+                        💡 <strong>Исполнитель Черепашка (Turtle)</strong> — это виртуальный робот на экране, который понимает команды языка Python и оставляет за собой цветной след!
+                    </div>
+                `,
+                code: `<span class="cmt"># Линейный маршрут робота-исследователя</span>
+<span class="kw">import</span> turtle
+t = turtle.Turtle()
+t.shape(<span class="str">'turtle'</span>)
+
+t.forward(<span class="num">100</span>)  <span class="cmt"># Шаг 1: вперёд</span>
+t.left(<span class="num">90</span>)      <span class="cmt"># Шаг 2: поворот налево</span>
+t.forward(<span class="num">80</span>)   <span class="cmt"># Шаг 3: вперёд к цели</span>`,
+                preset: 'linear'
+            },
+            {
+                id: 'intro',
+                pill: '2. Среда Python и Turtle',
+                title: 'Знакомство со средой Python и библиотекой turtle',
+                text: `
+                    <p><strong>Python</strong> — современный текстовый язык программирования. Чтобы рисовать графику, мы подключаем встроенный модуль (библиотеку) <code>turtle</code>.</p>
+                    <p style="margin-top:8px;"><strong>Обязательные первые строки любой программы с Черепашкой:</strong></p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><code>import turtle</code> — подключение библиотеки графики.</li>
+                        <li><code>t = turtle.Turtle()</code> — создание объекта-Черепашки с именем <code>t</code>.</li>
+                        <li>Центр экрана имеет координаты <code>(0, 0)</code>. В начале работы Черепашка стоит в центре и смотрит <strong>вправо (угол 0°)</strong>.</li>
+                    </ul>
+                    <div class="info-callout">
+                        ⚠️ <strong>Важно в Python:</strong> команды чувствительны к регистру букв! Пиши <code>turtle.Turtle()</code> с заглавной буквы <strong>T</strong> во втором слове.
+                    </div>
+                `,
+                code: `<span class="kw">import</span> turtle
+
+<span class="cmt"># Создаём исполнителя Черепашку</span>
+t = turtle.Turtle()
+t.shape(<span class="str">'turtle'</span>)
+t.pencolor(<span class="str">'green'</span>)
+t.forward(<span class="num">120</span>)`,
+                preset: 'linear'
+            },
+            {
+                id: 'move',
+                pill: '3. Движение и скорость',
+                title: 'Управление движением, пером и скоростью Черепашки',
+                text: `
+                    <p>Основные команды перемещения и управления пером:</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><code>t.forward(100)</code> или <code>t.fd(100)</code> — пройти вперёд на 100 пикселей.</li>
+                        <li><code>t.backward(50)</code> или <code>t.bk(50)</code> — отойти назад на 50 пикселей.</li>
+                        <li><code>t.right(90)</code> / <code>t.left(90)</code> — повернуться направо / налево на указанный угол в градусах.</li>
+                        <li><code>t.penup()</code> — поднять перо (перемещаться без следа).</li>
+                        <li><code>t.pendown()</code> — опустить перо (снова рисовать линию).</li>
+                        <li><code>t.goto(x, y)</code> — перейти в точку с координатами <code>(x, y)</code>.</li>
+                        <li><code>t.speed(1..10)</code> — скорость анимации (<code>1</code> — медленно, <code>10</code> — быстро).</li>
+                    </ul>
+                `,
+                code: `<span class="kw">import</span> turtle
+t = turtle.Turtle()
+t.speed(<span class="num">4</span>)
+
+<span class="cmt"># Пунктирная линия с помощью penup и pendown</span>
+t.forward(<span class="num">50</span>)
+t.penup()       <span class="cmt"># Подняли перо</span>
+t.forward(<span class="num">30</span>)
+t.pendown()     <span class="cmt"># Опустили перо</span>
+t.forward(<span class="num">50</span>)`,
+                preset: 'linear'
+            },
+            {
+                id: 'style',
+                pill: '4. Цвет, толщина, форма',
+                title: 'Настройка цвета, толщины линии, формы и заливки фигур',
+                text: `
+                    <p>Чтобы рисунки были выразительными, в Python Turtle используют команды оформления:</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li><code>t.pencolor('red')</code> — задать цвет линии (<code>'red'</code>, <code>'blue'</code>, <code>'green'</code>, <code>'orange'</code>, <code>'purple'</code>).</li>
+                        <li><code>t.pensize(5)</code> — установить толщину линии в пикселях.</li>
+                        <li><code>t.shape('turtle')</code> — изменить вид курсора (<code>'turtle'</code>, <code>'arrow'</code>, <code>'circle'</code>, <code>'square'</code>).</li>
+                        <li><code>t.fillcolor('yellow')</code> — выбрать цвет заливки внутри фигуры.</li>
+                        <li><code>t.begin_fill()</code> ... <code>t.end_fill()</code> — включить и завершить закрашивание замкнутой фигуры.</li>
+                    </ul>
+                `,
+                code: `<span class="kw">import</span> turtle
+t = turtle.Turtle()
+t.pensize(<span class="num">4</span>)
+t.pencolor(<span class="str">'brown'</span>)
+t.fillcolor(<span class="str">'gold'</span>)
+
+t.begin_fill()
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">4</span>):
+    t.forward(<span class="num">90</span>)
+    t.left(<span class="num">90</span>)
+t.end_fill()`,
+                preset: 'house'
+            },
+            {
+                id: 'loop',
+                pill: '5. Повторы (цикл for)',
+                title: 'Цикл for и формула правильных многоугольников',
+                text: `
+                    <p>Чтобы не писать одинаковые команды много раз, используют цикл <code>for i in range(n):</code>, где <code>n</code> — количество повторений.</p>
+                    <p style="margin-top:8px;"><strong>Главное правило геометрии для Черепашки:</strong> чтобы нарисовать замкнутый правильный <code>n</code>-угольник, сумма всех поворотов должна быть равна <strong>360°</strong>!</p>
+                    <div class="info-callout">
+                        📐 <strong>Формула угла поворота:</strong> <code>угол = 360 / количество_сторон</code><br>
+                        • Треугольник (3 стороны): <code>360 / 3 = 120°</code><br>
+                        • Квадрат (4 стороны): <code>360 / 4 = 90°</code><br>
+                        • Шестиугольник (6 сторон): <code>360 / 6 = 60°</code><br>
+                        • Звезда (5 лучей): <code>720 / 5 = 144°</code>
+                    </div>
+                `,
+                code: `<span class="kw">import</span> turtle
+t = turtle.Turtle()
+t.pensize(<span class="num">3</span>)
+t.pencolor(<span class="str">'blue'</span>)
+
+<span class="cmt"># Рисуем правильный шестиугольник</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">6</span>):
+    t.forward(<span class="num">70</span>)
+    t.left(<span class="num">60</span>)`,
+                preset: 'polygon'
+            },
+            {
+                id: 'if',
+                pill: '6. Ветвления (if) и СОР №3',
+                title: 'Ветвления if / elif / else в графических программах',
+                text: `
+                    <p>Оператор ветвления <code>if</code> позволяет программе принимать решения в зависимости от условия.</p>
+                    <p style="margin-top:8px;">В комбинации с циклом <code>for i in range(...)</code> переменная <code>i</code> принимает значения <code>0, 1, 2, 3...</code>. Проверить, является ли шаг <strong>чётным</strong>, можно с помощью остатка от деления на 2: <code>i % 2 == 0</code>.</p>
+                    <ul style="margin:8px 0 0 20px;">
+                        <li>Если условие после <code>if</code> истинно (<code>True</code>) — выполняется блок с отступом в 4 пробела.</li>
+                        <li>Иначе (<code>else:</code>) — выполняется альтернативный блок команд.</li>
+                    </ul>
+                    <div class="info-callout">
+                        📝 <strong>На заметку к СОР №3:</strong> обязательно ставь двоеточие <code>:</code> в конце строк с <code>for</code>, <code>if</code>, <code>else</code> и соблюдай отступ (4 пробела)!
+                    </div>
+                `,
+                code: `<span class="kw">import</span> turtle
+t = turtle.Turtle()
+t.pensize(<span class="num">4</span>)
+
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">8</span>):
+    <span class="kw">if</span> i % <span class="num">2</span> == <span class="num">0</span>:
+        t.pencolor(<span class="str">'red'</span>)
+    <span class="kw">else</span>:
+        t.pencolor(<span class="str">'blue'</span>)
+    t.forward(<span class="num">70</span>)
+    t.left(<span class="num">45</span>)`,
+                preset: 'ifelse'
+            }
+        ];
+
+        function initTheorySection() {
+            const pillsBar = document.getElementById('topic-pills-bar');
+            pillsBar.innerHTML = '';
+            THEORY_TOPICS.forEach((topic, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'topic-pill' + (idx === 0 ? ' active' : '');
+                btn.textContent = topic.pill;
+                btn.onclick = () => selectTheoryTopic(idx);
+                pillsBar.appendChild(btn);
+            });
+            selectTheoryTopic(0);
+        }
+
+        function selectTheoryTopic(index) {
+            document.querySelectorAll('.topic-pill').forEach((p, i) => {
+                p.classList.toggle('active', i === index);
+            });
+            const topic = THEORY_TOPICS[index];
+            const area = document.getElementById('theory-content-area');
+            area.innerHTML = `
+                <div>
+                    <h3 style="font-size:18px; font-weight:800; margin-bottom:10px; color:#0f172a;">${topic.title}</h3>
+                    <div style="font-size:14px; color:#1e293b;">${topic.text}</div>
+                </div>
+                <div>
+                    <div style="font-size:12px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">ПРИМЕР КОДА НА PYTHON:</div>
+                    <pre class="code-sample-box">${topic.code}</pre>
+                    <button class="btn-try-code" onclick="openPresetInLab('${topic.preset}')">
+                        🚀 Запустить этот пример в Лаборатории →
+                    </button>
+                </div>
+            `;
+        }
+
+        function openPresetInLab(presetName) {
+            switchTab('lab');
+            loadPreset(presetName, null);
+            runTurtleCode(false);
+        }
+
+        // ============================================================
+        // 3. ВСТРОЕННЫЙ ИНТЕРПРЕТАТОР PYTHON TURTLE (HTML5 CANVAS)
+        // ============================================================
+        const CODE_PRESETS = {
+            linear: `# Тема: Движение и скорость
+import turtle
+t = turtle.Turtle()
+t.shape('turtle')
+t.speed(5)
+t.pensize(3)
+t.pencolor('green')
+
+t.forward(100)
+t.left(90)
+t.forward(70)
+t.penup()
+t.forward(30)
+t.pendown()
+t.pencolor('blue')
+t.forward(60)`,
+
+            house: `# Тема: Цвет, толщина и заливка (Домик)
+import turtle
+t = turtle.Turtle()
+t.shape('turtle')
+t.pensize(3)
+
+# Стены дома
+t.pencolor('brown')
+t.fillcolor('gold')
+t.begin_fill()
+for i in range(4):
+    t.forward(100)
+    t.left(90)
+t.end_fill()
+
+# Переход на крышу
+t.left(90)
+t.forward(100)
+t.right(90)
+
+# Треугольная крыша
+t.pencolor('darkred')
+t.fillcolor('tomato')
+t.begin_fill()
+for i in range(3):
+    t.forward(100)
+    t.left(120)
+t.end_fill()`,
+
+            polygon: `# Тема: Повторы (цикл for) — Шестиугольник
+import turtle
+t = turtle.Turtle()
+t.shape('turtle')
+t.pensize(4)
+t.pencolor('blue')
+t.fillcolor('lightblue')
+
+t.begin_fill()
+for i in range(6):
+    t.forward(75)
+    t.left(60)
+t.end_fill()`,
+
+            star: `# Тема: Цикл for — Пятиконечная звезда
+import turtle
+t = turtle.Turtle()
+t.shape('turtle')
+t.pensize(3)
+t.pencolor('orange')
+t.fillcolor('yellow')
+
+t.begin_fill()
+for i in range(5):
+    t.forward(140)
+    t.right(144)
+t.end_fill()`,
+
+            ifelse: `# Тема: Ветвления (if / else) в цикле
+import turtle
+t = turtle.Turtle()
+t.shape('turtle')
+t.pensize(4)
+
+for i in range(8):
+    if i % 2 == 0:
+        t.pencolor('red')
+    else:
+        t.pencolor('blue')
+    t.forward(75)
+    t.left(45)`
+        };
+
+        const turtleCanvas = document.getElementById('turtle-canvas');
+        const turtleStageBox = document.getElementById('turtle-stage-box');
+        const tCtx = turtleCanvas.getContext('2d');
+
+        let compiledActions = [];
+        let currentActionIdx = 0;
+        let animTimer = null;
+
+        // Текущее состояние Черепашки
+        let turtleState = {
+            x: 0,
+            y: 0,
+            angle: 0, // в градусах (0 = вправо, 90 = вверх)
+            penDown: true,
+            penColor: '#0f172a',
+            fillColor: '#38bdf8',
+            penSize: 2,
+            shape: 'turtle',
+            filling: false,
+            fillPoints: [],
+            segments: [],   // {x1, y1, x2, y2, color, size}
+            polygons: []    // {points: [{x,y}], color}
+        };
+
+        function resetTurtleState() {
+            turtleState = {
+                x: 0,
+                y: 0,
+                angle: 0,
+                penDown: true,
+                penColor: '#0f172a',
+                fillColor: '#38bdf8',
+                penSize: 2,
+                shape: 'turtle',
+                filling: false,
+                fillPoints: [],
+                segments: [],
+                polygons: []
+            };
+        }
+
+        function updateLineNumbers() {
+            const ta = document.getElementById('python-code-input');
+            const linesCount = ta.value.split('\n').length;
+            const lnDiv = document.getElementById('line-numbers');
+            let html = '';
+            for (let i = 1; i <= linesCount; i++) html += i + '<br>';
+            lnDiv.innerHTML = html;
+        }
+
+        function loadPreset(key, btnEl) {
+            document.getElementById('python-code-input').value = CODE_PRESETS[key] || '';
+            updateLineNumbers();
+            if (btnEl) {
+                document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                btnEl.classList.add('active');
+            }
+            resetTurtleLab();
+        }
+
+        function insertSnippet(snippet) {
+            const ta = document.getElementById('python-code-input');
+            const start = ta.selectionStart;
+            const end = ta.selectionEnd;
+            const val = ta.value;
+            const prefix = (start > 0 && val[start - 1] !== '\n') ? '\n' : '';
+            ta.value = val.substring(0, start) + prefix + snippet + '\n' + val.substring(end);
+            updateLineNumbers();
+            ta.focus();
+        }
+
+        // Безопасный вычислитель арифметических и логических выражений с переменными
+        function evalPyExpr(expr, vars) {
+            let cleaned = expr.trim();
+            // Заменяем строковые кавычки и переменные
+            const tokens = cleaned.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
+            // Проверяем отсутствие опасных конструкций
+            if (/(window|document|eval|Function|fetch|alert|constructor|prototype|__)/.test(cleaned)) {
+                throw new Error('Недопустимое выражение в коде');
+            }
+            // Подставляем значения переменных
+            const argNames = Object.keys(vars);
+            const argValues = Object.values(vars);
+            // Заменяем Python операторы and / or / not / True / False / //
+            let jsExpr = cleaned
+                .replace(/\band\b/g, '&&')
+                .replace(/\bor\b/g, '||')
+                .replace(/\bnot\b/g, '!')
+                .replace(/\bTrue\b/g, 'true')
+                .replace(/\bFalse\b/g, 'false')
+                .replace(/(\d+|\))\s*\/\/\s*(\d+|\()/g, 'Math.floor($1/$2)');
+
+            try {
+                const fn = new Function(...argNames, `return (${jsExpr});`);
+                return fn(...argValues);
+            } catch (e) {
+                throw new Error('Ошибка в выражении: ' + expr);
+            }
+        }
+
+        // Парсер и компилятор подмножества Python + Turtle в список элементарных команд
+        function compilePythonTurtle(code) {
+            const rawLines = code.split('\n');
+            const lines = [];
+
+            rawLines.forEach((raw, idx) => {
+                // Удаляем комментарии (вне строк)
+                let noComment = '';
+                let inQuote = null;
+                for (let c = 0; c < raw.length; c++) {
+                    const ch = raw[c];
+                    if ((ch === '"' || ch === "'") && !inQuote) inQuote = ch;
+                    else if (ch === inQuote) inQuote = null;
+                    else if (ch === '#' && !inQuote) break;
+                    noComment += ch;
+                }
+                if (noComment.trim().length === 0) return;
+                const indent = noComment.match(/^\s*/)[0].length;
+                lines.push({ lineNum: idx + 1, indent, text: noComment.trim() });
+            });
+
+            const actions = [];
+            const vars = {};
+            let stepGuard = 0;
+
+            function execBlock(startIndex, expectedIndent) {
+                let i = startIndex;
+                while (i < lines.length) {
+                    if (++stepGuard > 2500) {
+                        throw new Error('Слишком много шагов (возможен бесконечный цикл)');
+                    }
+                    const line = lines[i];
+                    if (line.indent < expectedIndent) break;
+                    if (line.indent > expectedIndent) {
+                        throw new Error(`Строка ${line.lineNum}: неожиданный отступ`);
+                    }
+
+                    const txt = line.text;
+
+                    // Игнорируем import и создание объекта Turtle
+                    if (txt.startsWith('import ') || txt.startsWith('from ') || /=\s*turtle\.(Turtle|Screen)\(\)/.test(txt) || txt === 'turtle.done()' || txt === 't.done()') {
+                        i++;
+                        continue;
+                    }
+
+                    // Цикл for var in range(...):
+                    const forMatch = txt.match(/^for\s+([A-Za-z_]\w*)\s+in\s+range\((.+)\)\s*:$/);
+                    if (forMatch) {
+                        const iterVar = forMatch[1];
+                        const argsRaw = forMatch[2].split(',').map(s => Number(evalPyExpr(s, vars)));
+                        let rStart = 0, rEnd = 0, rStep = 1;
+                        if (argsRaw.length === 1) { rEnd = argsRaw[0]; }
+                        else if (argsRaw.length === 2) { rStart = argsRaw[0]; rEnd = argsRaw[1]; }
+                        else if (argsRaw.length === 3) { rStart = argsRaw[0]; rEnd = argsRaw[1]; rStep = argsRaw[2]; }
+
+                        // Находим конец тела цикла
+                        let nextIdx = i + 1;
+                        if (nextIdx >= lines.length || lines[nextIdx].indent <= expectedIndent) {
+                            throw new Error(`Строка ${line.lineNum}: после двоеточия нужен блок с отступом`);
+                        }
+                        const bodyIndent = lines[nextIdx].indent;
+                        while (nextIdx < lines.length && lines[nextIdx].indent >= bodyIndent) {
+                            nextIdx++;
+                        }
+
+                        if (rStep > 0) {
+                            for (let val = rStart; val < rEnd; val += rStep) {
+                                vars[iterVar] = val;
+                                execBlock(i + 1, bodyIndent);
+                            }
+                        }
+                        i = nextIdx;
+                        continue;
+                    }
+
+                    // Ветвления if / elif / else
+                    const ifMatch = txt.match(/^if\s+(.+)\s*:$/);
+                    if (ifMatch) {
+                        const branches = [];
+                        let curIdx = i;
+
+                        // Собираем цепочку if -> elif -> else
+                        while (curIdx < lines.length && lines[curIdx].indent === expectedIndent) {
+                            const hText = lines[curIdx].text;
+                            let cond = null;
+                            if (curIdx === i && hText.startsWith('if ')) {
+                                cond = hText.slice(3, -1).trim();
+                            } else if (hText.startsWith('elif ') && hText.endsWith(':')) {
+                                cond = hText.slice(5, -1).trim();
+                            } else if (hText === 'else:') {
+                                cond = 'True';
+                            } else {
+                                break;
+                            }
+
+                            let bStart = curIdx + 1;
+                            if (bStart >= lines.length || lines[bStart].indent <= expectedIndent) {
+                                throw new Error(`Строка ${lines[curIdx].lineNum}: пустой блок условия`);
+                            }
+                            const bIndent = lines[bStart].indent;
+                            let bEnd = bStart;
+                            while (bEnd < lines.length && lines[bEnd].indent >= bIndent) {
+                                bEnd++;
+                            }
+                            branches.push({ cond, bStart, bIndent });
+                            curIdx = bEnd;
+                            if (cond === 'True') break;
+                        }
+
+                        for (const br of branches) {
+                            if (evalPyExpr(br.cond, vars)) {
+                                execBlock(br.bStart, br.bIndent);
+                                break;
+                            }
+                        }
+                        i = curIdx;
+                        continue;
+                    }
+
+                    // Присваивание переменных: x = 50
+                    const assignMatch = txt.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+                    if (assignMatch && !txt.includes('==')) {
+                        vars[assignMatch[1]] = evalPyExpr(assignMatch[2], vars);
+                        i++;
+                        continue;
+                    }
+
+                    // Команды Turtle: t.cmd(args) или turtle.cmd(args)
+                    const cmdMatch = txt.match(/^(?:[A-Za-z_]\w*\.)?([A-Za-z_]\w*)\((.*)\)$/);
+                    if (cmdMatch) {
+                        const cmd = cmdMatch[1];
+                        const rawArgStr = cmdMatch[2].trim();
+                        const args = rawArgStr === '' ? [] : rawArgStr.split(',').map(a => evalPyExpr(a, vars));
+                        actions.push({ cmd, args, line: line.lineNum });
+                        i++;
+                        continue;
+                    }
+
+                    throw new Error(`Строка ${line.lineNum}: непонятная команда «${txt}»`);
+                }
+            }
+
+            execBlock(0, 0);
+            return actions;
+        }
+
+        // Выполнение одного скомпилированного действия Черепашки
+        function applyTurtleAction(act) {
+            const { cmd, args } = act;
+            const s = turtleState;
+
+            if (cmd === 'forward' || cmd === 'fd') {
+                const dist = Number(args[0]) || 0;
+                const rad = (s.angle * Math.PI) / 180;
+                const nx = s.x + dist * Math.cos(rad);
+                const ny = s.y + dist * Math.sin(rad);
+                if (s.penDown) {
+                    s.segments.push({ x1: s.x, y1: s.y, x2: nx, y2: ny, color: s.penColor, size: s.penSize });
+                }
+                if (s.filling) {
+                    s.fillPoints.push({ x: nx, y: ny });
+                }
+                s.x = nx;
+                s.y = ny;
+            } else if (cmd === 'backward' || cmd === 'bk' || cmd === 'back') {
+                applyTurtleAction({ cmd: 'forward', args: [-(Number(args[0]) || 0)] });
+            } else if (cmd === 'left' || cmd === 'lt') {
+                s.angle = (s.angle + (Number(args[0]) || 0)) % 360;
+            } else if (cmd === 'right' || cmd === 'rt') {
+                s.angle = (s.angle - (Number(args[0]) || 0) + 360) % 360;
+            } else if (cmd === 'penup' || cmd === 'pu' || cmd === 'up') {
+                s.penDown = false;
+            } else if (cmd === 'pendown' || cmd === 'pd' || cmd === 'down') {
+                s.penDown = true;
+            } else if (cmd === 'pencolor') {
+                if (args[0]) s.penColor = String(args[0]);
+            } else if (cmd === 'fillcolor') {
+                if (args[0]) s.fillColor = String(args[0]);
+            } else if (cmd === 'color') {
+                if (args[0]) s.penColor = String(args[0]);
+                if (args[1]) s.fillColor = String(args[1]);
+                else if (args[0]) s.fillColor = String(args[0]);
+            } else if (cmd === 'pensize' || cmd === 'width') {
+                s.penSize = Math.max(1, Number(args[0]) || 2);
+            } else if (cmd === 'shape') {
+                if (args[0]) s.shape = String(args[0]);
+            } else if (cmd === 'begin_fill') {
+                s.filling = true;
+                s.fillPoints = [{ x: s.x, y: s.y }];
+            } else if (cmd === 'end_fill') {
+                if (s.filling && s.fillPoints.length >= 3) {
+                    s.polygons.push({ points: [...s.fillPoints], color: s.fillColor });
+                }
+                s.filling = false;
+                s.fillPoints = [];
+            } else if (cmd === 'goto' || cmd === 'setpos' || cmd === 'setposition') {
+                const nx = Number(args[0]) || 0;
+                const ny = Number(args[1]) || 0;
+                if (s.penDown) {
+                    s.segments.push({ x1: s.x, y1: s.y, x2: nx, y2: ny, color: s.penColor, size: s.penSize });
+                }
+                if (s.filling) s.fillPoints.push({ x: nx, y: ny });
+                s.x = nx;
+                s.y = ny;
+            } else if (cmd === 'setx') {
+                applyTurtleAction({ cmd: 'goto', args: [Number(args[0]) || 0, s.y] });
+            } else if (cmd === 'sety') {
+                applyTurtleAction({ cmd: 'goto', args: [s.x, Number(args[0]) || 0] });
+            } else if (cmd === 'home') {
+                applyTurtleAction({ cmd: 'goto', args: [0, 0] });
+                s.angle = 0;
+            } else if (cmd === 'circle') {
+                const r = Number(args[0]) || 40;
+                const steps = 24;
+                const stepLen = (2 * Math.PI * r) / steps;
+                const stepAng = 360 / steps;
+                for (let k = 0; k < steps; k++) {
+                    applyTurtleAction({ cmd: 'forward', args: [stepLen] });
+                    applyTurtleAction({ cmd: 'left', args: [stepAng] });
+                }
+            } else if (cmd === 'clear') {
+                s.segments = [];
+                s.polygons = [];
+            }
+        }
+
+        function resizeTurtleCanvas() {
+            const rect = turtleStageBox.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 40) {
+                turtleCanvas.width = rect.width;
+                turtleCanvas.height = rect.height - 38;
+            }
+        }
+
+        // Отрисовка координатной сетки, следов и самой Черепашки
+        function redrawTurtleStage() {
+            const w = turtleCanvas.width;
+            const h = turtleCanvas.height;
+            if (!w || !h) return;
+
+            tCtx.clearRect(0, 0, w, h);
+            const cx = w / 2;
+            const cy = h / 2;
+
+            // Сетка с шагом 25 пикселей
+            tCtx.strokeStyle = '#e2e8f0';
+            tCtx.lineWidth = 1;
+            for (let gx = cx % 25; gx < w; gx += 25) {
+                tCtx.beginPath(); tCtx.moveTo(gx, 0); tCtx.lineTo(gx, h); tCtx.stroke();
+            }
+            for (let gy = cy % 25; gy < h; gy += 25) {
+                tCtx.beginPath(); tCtx.moveTo(0, gy); tCtx.lineTo(w, gy); tCtx.stroke();
+            }
+
+            // Главные оси X и Y
+            tCtx.strokeStyle = '#94a3b8';
+            tCtx.lineWidth = 1.5;
+            tCtx.beginPath(); tCtx.moveTo(0, cy); tCtx.lineTo(w, cy); tCtx.stroke();
+            tCtx.beginPath(); tCtx.moveTo(cx, 0); tCtx.lineTo(cx, h); tCtx.stroke();
+
+            tCtx.fillStyle = '#64748b';
+            tCtx.font = 'bold 11px sans-serif';
+            tCtx.fillText('X', w - 14, cy - 6);
+            tCtx.fillText('Y', cx + 6, 14);
+            tCtx.fillText('(0,0)', cx + 4, cy + 13);
+
+            // 1. Закрашенные полигоны (begin_fill / end_fill)
+            turtleState.polygons.forEach(poly => {
+                if (poly.points.length < 3) return;
+                tCtx.beginPath();
+                tCtx.moveTo(cx + poly.points[0].x, cy - poly.points[0].y);
+                for (let i = 1; i < poly.points.length; i++) {
+                    tCtx.lineTo(cx + poly.points[i].x, cy - poly.points[i].y);
+                }
+                tCtx.closePath();
+                tCtx.fillStyle = poly.color;
+                tCtx.globalAlpha = 0.78;
+                tCtx.fill();
+                tCtx.globalAlpha = 1;
+            });
+
+            // 2. Линии пера
+            turtleState.segments.forEach(seg => {
+                tCtx.beginPath();
+                tCtx.moveTo(cx + seg.x1, cy - seg.y1);
+                tCtx.lineTo(cx + seg.x2, cy - seg.y2);
+                tCtx.strokeStyle = seg.color;
+                tCtx.lineWidth = seg.size;
+                tCtx.lineCap = 'round';
+                tCtx.stroke();
+            });
+
+            // 3. Рисуем саму Черепашку
+            const tx = cx + turtleState.x;
+            const ty = cy - turtleState.y;
+            const rad = (-turtleState.angle * Math.PI) / 180;
+
+            tCtx.save();
+            tCtx.translate(tx, ty);
+            tCtx.rotate(rad);
+
+            if (turtleState.shape === 'turtle') {
+                // Лапки и голова
+                tCtx.fillStyle = '#059669';
+                tCtx.beginPath(); tCtx.arc(11, 0, 4.5, 0, Math.PI * 2); tCtx.fill(); // голова
+                tCtx.beginPath(); tCtx.arc(5, -9, 3, 0, Math.PI * 2); tCtx.fill();
+                tCtx.beginPath(); tCtx.arc(5, 9, 3, 0, Math.PI * 2); tCtx.fill();
+                tCtx.beginPath(); tCtx.arc(-6, -8, 3, 0, Math.PI * 2); tCtx.fill();
+                tCtx.beginPath(); tCtx.arc(-6, 8, 3, 0, Math.PI * 2); tCtx.fill();
+                // Панцирь
+                tCtx.fillStyle = '#10b981';
+                tCtx.strokeStyle = '#064e3b';
+                tCtx.lineWidth = 2;
+                tCtx.beginPath(); tCtx.arc(0, 0, 9, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+            } else {
+                // Классическая стрелка
+                tCtx.fillStyle = turtleState.penColor;
+                tCtx.beginPath();
+                tCtx.moveTo(12, 0);
+                tCtx.lineTo(-8, -7);
+                tCtx.lineTo(-4, 0);
+                tCtx.lineTo(-8, 7);
+                tCtx.closePath();
+                tCtx.fill();
+            }
+            tCtx.restore();
+
+            // Обновляем HUD под холстом
+            document.getElementById('hud-x').textContent = Math.round(turtleState.x);
+            document.getElementById('hud-y').textContent = Math.round(turtleState.y);
+            document.getElementById('hud-ang').textContent = Math.round((turtleState.angle + 360) % 360) + '°';
+            document.getElementById('hud-pen').textContent = turtleState.penDown ? 'Опущено ✏️' : 'Поднято ⬆️';
+            document.getElementById('hud-step').textContent = `${currentActionIdx} / ${compiledActions.length}`;
+        }
+
+        function setLabConsole(msg, isError = false) {
+            const bar = document.getElementById('lab-console');
+            bar.textContent = msg;
+            bar.classList.toggle('error', isError);
+        }
+
+        function runTurtleCode(instant = false) {
+            clearInterval(animTimer);
+            const code = document.getElementById('python-code-input').value;
+            try {
+                compiledActions = compilePythonTurtle(code);
+                resetTurtleState();
+                currentActionIdx = 0;
+                resizeTurtleCanvas();
+                redrawTurtleStage();
+
+                if (compiledActions.length === 0) {
+                    setLabConsole('Программа выполнена (команд рисования не найдено).');
+                    return;
+                }
+
+                setLabConsole(`Выполняется программа (${compiledActions.length} шагов)...`);
+                const speedVal = parseInt(document.getElementById('lab-speed-slider').value, 10) || 6;
+                const delay = instant ? 0 : Math.max(15, 260 - speedVal * 24);
+
+                animTimer = setInterval(() => {
+                    if (currentActionIdx < compiledActions.length) {
+                        applyTurtleAction(compiledActions[currentActionIdx]);
+                        currentActionIdx++;
+                        redrawTurtleStage();
+                    } else {
+                        clearInterval(animTimer);
+                        playBeep(660, 'triangle', 0.14);
+                        setLabConsole(`✅ Готово! Выполнено шагов: ${compiledActions.length}.`);
+                    }
+                }, delay);
+            } catch (err) {
+                playBeep(200, 'sawtooth', 0.2);
+                setLabConsole('❌ Ошибка: ' + err.message, true);
+            }
+        }
+
+        function stepTurtleCode() {
+            clearInterval(animTimer);
+            const code = document.getElementById('python-code-input').value;
+            try {
+                if (currentActionIdx === 0 || compiledActions.length === 0) {
+                    compiledActions = compilePythonTurtle(code);
+                    resetTurtleState();
+                    currentActionIdx = 0;
+                }
+                if (currentActionIdx < compiledActions.length) {
+                    const act = compiledActions[currentActionIdx];
+                    applyTurtleAction(act);
+                    currentActionIdx++;
+                    playBeep(520, 'sine', 0.07);
+                    redrawTurtleStage();
+                    setLabConsole(`Шаг ${currentActionIdx}/${compiledActions.length}: строка ${act.line} → ${act.cmd}(${act.args.join(', ')})`);
+                } else {
+                    setLabConsole('✅ Все шаги программы выполнены! Нажми «↺ Сброс» для повтора.');
+                }
+            } catch (err) {
+                setLabConsole('❌ Ошибка: ' + err.message, true);
+            }
+        }
+
+        function resetTurtleLab() {
+            clearInterval(animTimer);
+            compiledActions = [];
+            currentActionIdx = 0;
+            resetTurtleState();
+            redrawTurtleStage();
+            setLabConsole('Холст очищен. Черепашка в центре (0, 0).');
+        }
+
+        // Автопроверка 4 практических заданий 5 класса
+        const solvedPracticeTasks = new Set();
+
+        function checkPracticeTask(taskNum) {
+            const code = document.getElementById('python-code-input').value;
+            try {
+                const acts = compilePythonTurtle(code);
+                resetTurtleState();
+                acts.forEach(a => applyTurtleAction(a));
+                currentActionIdx = acts.length;
+                compiledActions = acts;
+                redrawTurtleStage();
+
+                let ok = false;
+                let msg = '';
+
+                if (taskNum === 1) {
+                    // Квадрат со стороной ~100
+                    const segs100 = turtleState.segments.filter(s => Math.abs(Math.hypot(s.x2 - s.x1, s.y2 - s.y1) - 100) < 3);
+                    const closed = Math.hypot(turtleState.x, turtleState.y) < 5;
+                    ok = segs100.length >= 4 && closed;
+                    msg = ok ? 'Отлично! Замкнутый квадрат 100×100 построен!' : 'Нарисуй 4 стороны длиной 100 и верни Черепашку в исходную точку.';
+                } else if (taskNum === 2) {
+                    // Закрашенный треугольник
+                    const hasTriangleFill = turtleState.polygons.some(p => p.points.length >= 3);
+                    const has120 = acts.some(a => (a.cmd === 'left' || a.cmd === 'right') && Math.abs(Number(a.args[0]) - 120) < 2);
+                    ok = hasTriangleFill && has120;
+                    msg = ok ? 'Супер! Закрашенный треугольник готов!' : 'Используй поворот на 120°, fillcolor(), begin_fill() и end_fill().';
+                } else if (taskNum === 3) {
+                    // Шестиугольник через цикл for
+                    const usesFor = /for\s+\w+\s+in\s+range\(\s*6\s*\)/.test(code);
+                    const has60 = acts.some(a => (a.cmd === 'left' || a.cmd === 'right') && Math.abs(Number(a.args[0]) - 60) < 2);
+                    ok = usesFor && has60 && turtleState.segments.length >= 6;
+                    msg = ok ? 'Блестяще! Правильный шестиугольник построен циклом for!' : 'Используй цикл for i in range(6): и поворот на 60°.';
+                } else if (taskNum === 4) {
+                    // Разноцветный узор с if
+                    const usesIf = /\bif\b/.test(code);
+                    const colors = new Set(turtleState.segments.map(s => s.color));
+                    ok = usesIf && colors.size >= 2;
+                    msg = ok ? 'Прекрасно! Условие if создало двухцветный узор!' : 'Добавь условие if (например, if i % 2 == 0:) и два разных цвета pencolor().';
+                }
+
+                if (ok) {
+                    solvedPracticeTasks.add(taskNum);
+                    document.getElementById('ptask-' + taskNum).classList.add('solved');
+                    document.getElementById('lab-tasks-counter').textContent = `Выполнено: ${solvedPracticeTasks.size} из 4`;
+                    playBeep(780, 'triangle', 0.2);
+                    setLabConsole('🎉 ' + msg);
+                } else {
+                    playBeep(220, 'sawtooth', 0.16);
+                    setLabConsole('⚠️ ' + msg, true);
+                }
+            } catch (e) {
+                setLabConsole('❌ Исправь ошибку в коде: ' + e.message, true);
+            }
+        }
+
+        // ============================================================
+        // 4. ИГРА «ЧЕРЕПАШКА-РОБОТ» (5 УРОВНЕЙ)
+        // ============================================================
+        const ROBOT_LEVELS = [
+            {
+                title: 'Уровень 1',
+                hint: 'Линейный алгоритм: дойди до звёзд ⭐ впереди и справа!',
+                maxCmds: 6,
+                start: { x: 1, y: 4, dir: 0 }, // 0: right, 1: up, 2: left, 3: down
+                walls: ['2,3', '3,3'],
+                blueTiles: [],
+                stars: ['3,4', '3,2']
+            },
+            {
+                title: 'Уровень 2',
+                hint: 'Используй цикл «for i in range(4): +1», чтобы пройти длинный коридор!',
+                maxCmds: 5,
+                start: { x: 0, y: 3, dir: 0 },
+                walls: ['1,2', '2,2', '3,2', '1,4', '2,4', '3,4'],
+                blueTiles: [],
+                stars: ['2,3', '4,3', '4,1']
+            },
+            {
+                title: 'Уровень 3',
+                hint: 'Поворот по периметру: команда «for 3: +1, right(90)» поможет обойти квадрат!',
+                maxCmds: 5,
+                start: { x: 1, y: 1, dir: 0 },
+                walls: ['2,2', '2,3', '3,2', '3,3'],
+                blueTiles: [],
+                stars: ['4,1', '4,4', '1,4']
+            },
+            {
+                title: 'Уровень 4',
+                hint: 'Умный робот (ветвление if): на синей клетке 🟦 команда «if синяя: right(90)» повернёт робота!',
+                maxCmds: 7,
+                start: { x: 0, y: 1, dir: 0 },
+                walls: ['4,0', '4,1', '4,2', '1,3', '2,3'],
+                blueTiles: ['3,1', '3,4'],
+                stars: ['3,1', '3,4', '1,4']
+            },
+            {
+                title: 'Уровень 5',
+                hint: 'Финальный лабиринт: объедини циклы for и условие if на синих клетках!',
+                maxCmds: 8,
+                start: { x: 0, y: 0, dir: 0 },
+                walls: ['2,1', '2,2', '2,3', '4,2', '4,3', '4,4'],
+                blueTiles: ['4,0', '1,4'],
+                stars: ['4,0', '4,1', '1,4', '1,2']
+            }
+        ];
+
+        let curRobotLevel = 0;
+        let robotQueue = [];
+        let robotSimTimer = null;
+        let robotActor = { x: 1, y: 4, dir: 0 };
+        let collectedStars = new Set();
+
+        function initRobotGame() {
+            const pills = document.getElementById('game-level-pills');
+            pills.innerHTML = '';
+            ROBOT_LEVELS.forEach((lvl, idx) => {
+                const b = document.createElement('button');
+                b.className = 'preset-btn' + (idx === 0 ? ' active' : '');
+                b.textContent = lvl.title;
+                b.onclick = () => selectRobotLevel(idx);
+                pills.appendChild(b);
+            });
+            selectRobotLevel(0);
+        }
+
+        function selectRobotLevel(idx) {
+            curRobotLevel = idx;
+            document.querySelectorAll('#game-level-pills .preset-btn').forEach((b, i) => {
+                b.classList.toggle('active', i === idx);
+            });
+            clearRobotQueue();
+        }
+
+        function clearRobotQueue() {
+            clearInterval(robotSimTimer);
+            robotQueue = [];
+            const lvl = ROBOT_LEVELS[curRobotLevel];
+            robotActor = { ...lvl.start };
+            collectedStars = new Set();
+            document.getElementById('game-level-hint').textContent = lvl.hint;
+            document.getElementById('game-status-box').textContent = 'Собери все звёзды ⭐ на поле!';
+            document.getElementById('game-status-box').style.background = '#e0f2fe';
+            document.getElementById('game-status-box').style.color = '#0369a1';
+            renderRobotQueue();
+            drawRobotGame();
+        }
+
+        function addGameCmd(cmdType) {
+            const lvl = ROBOT_LEVELS[curRobotLevel];
+            if (robotQueue.length >= lvl.maxCmds) {
+                playBeep(210, 'sawtooth', 0.12);
+                return;
+            }
+            robotQueue.push(cmdType);
+            playBeep(500, 'sine', 0.08);
+            renderRobotQueue();
+        }
+
+        function removeGameCmd(index) {
+            robotQueue.splice(index, 1);
+            renderRobotQueue();
+        }
+
+        function renderRobotQueue() {
+            const lvl = ROBOT_LEVELS[curRobotLevel];
+            document.getElementById('game-cmd-limit').textContent = `Команд: ${robotQueue.length} / ${lvl.maxCmds}`;
+            const qBox = document.getElementById('game-program-queue');
+            if (robotQueue.length === 0) {
+                qBox.innerHTML = '<div style="color:#64748b;">Нажимай на кнопки выше, чтобы добавить команды...</div>';
+                return;
+            }
+            const labels = {
+                forward: 't.forward(1)',
+                left: 't.left(90)',
+                right: 't.right(90)',
+                repeat4: 'for i in range(4): t.forward(1)',
+                repeat3_turn: 'for i in range(3): t.forward(1); t.right(90)',
+                if_blue: 'if tile == "blue": t.right(90)'
+            };
+            qBox.innerHTML = robotQueue.map((c, idx) => `
+                <div class="queue-item">
+                    <span class="mono">${idx + 1}. ${labels[c]}</span>
+                    <button onclick="removeGameCmd(${idx})" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:bold;">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function drawRobotGame() {
+            const canvas = document.getElementById('robot-game-canvas');
+            const ctx = canvas.getContext('2d');
+            const size = 480;
+            const grid = 6;
+            const cell = size / grid;
+            const lvl = ROBOT_LEVELS[curRobotLevel];
+
+            ctx.clearRect(0, 0, size, size);
+
+            for (let gx = 0; gx < grid; gx++) {
+                for (let gy = 0; gy < grid; gy++) {
+                    const key = `${gx},${gy}`;
+                    const px = gx * cell;
+                    const py = gy * cell;
+
+                    if (lvl.walls.includes(key)) {
+                        ctx.fillStyle = '#475569';
+                        ctx.fillRect(px + 2, py + 2, cell - 4, cell - 4);
+                        ctx.fillStyle = '#94a3b8';
+                        ctx.font = '26px sans-serif';
+                        ctx.fillText('🧱', px + cell / 2 - 14, py + cell / 2 + 10);
+                    } else if (lvl.blueTiles.includes(key)) {
+                        ctx.fillStyle = '#0284c7';
+                        ctx.fillRect(px + 2, py + 2, cell - 4, cell - 4);
+                    } else {
+                        ctx.fillStyle = '#1e293b';
+                        ctx.fillRect(px + 2, py + 2, cell - 4, cell - 4);
+                    }
+
+                    if (lvl.stars.includes(key) && !collectedStars.has(key)) {
+                        ctx.font = '30px sans-serif';
+                        ctx.fillText('⭐', px + cell / 2 - 16, py + cell / 2 + 11);
+                    }
+                }
+            }
+
+            // Отрисовка Черепашки-робота
+            const rx = robotActor.x * cell + cell / 2;
+            const ry = robotActor.y * cell + cell / 2;
+            const angles = [0, -Math.PI / 2, Math.PI, Math.PI / 2];
+
+            ctx.save();
+            ctx.translate(rx, ry);
+            ctx.rotate(angles[robotActor.dir]);
+            ctx.fillStyle = '#10b981';
+            ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+            // Нос-указатель направления
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.moveTo(26, 0);
+            ctx.lineTo(10, -10);
+            ctx.lineTo(10, 10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function runRobotGame() {
+            if (robotQueue.length === 0) return;
+            clearInterval(robotSimTimer);
+            const lvl = ROBOT_LEVELS[curRobotLevel];
+            robotActor = { ...lvl.start };
+            collectedStars = new Set();
+            drawRobotGame();
+
+            // Разворачиваем макро-команды в атомарные шаги
+            const microSteps = [];
+            robotQueue.forEach(c => {
+                if (c === 'forward') microSteps.push('step');
+                else if (c === 'left') microSteps.push('left');
+                else if (c === 'right') microSteps.push('right');
+                else if (c === 'repeat4') {
+                    for (let k = 0; k < 4; k++) microSteps.push('step');
+                } else if (c === 'repeat3_turn') {
+                    for (let k = 0; k < 3; k++) { microSteps.push('step'); microSteps.push('right'); }
+                } else if (c === 'if_blue') {
+                    microSteps.push('if_blue');
+                }
+            });
+
+            let idx = 0;
+            const statusBox = document.getElementById('game-status-box');
+
+            robotSimTimer = setInterval(() => {
+                if (idx >= microSteps.length) {
+                    clearInterval(robotSimTimer);
+                    if (collectedStars.size === lvl.stars.length) {
+                        playBeep(880, 'triangle', 0.25);
+                        statusBox.style.background = '#d1fae5';
+                        statusBox.style.color = '#065f46';
+                        statusBox.textContent = '🎉 Победа! Все звёзды собраны! Переходи на следующий уровень.';
+                    } else {
+                        playBeep(220, 'sawtooth', 0.18);
+                        statusBox.style.background = '#fef3c7';
+                        statusBox.style.color = '#92400e';
+                        statusBox.textContent = `Собрано звёзд: ${collectedStars.size} из ${lvl.stars.length}. Попробуй дополнить алгоритм!`;
+                    }
+                    return;
+                }
+
+                const act = microSteps[idx++];
+                const dx = [1, 0, -1, 0];
+                const dy = [0, -1, 0, 1];
+
+                if (act === 'step') {
+                    const nx = robotActor.x + dx[robotActor.dir];
+                    const ny = robotActor.y + dy[robotActor.dir];
+                    const key = `${nx},${ny}`;
+                    if (nx < 0 || nx >= 6 || ny < 0 || ny >= 6 || lvl.walls.includes(key)) {
+                        clearInterval(robotSimTimer);
+                        playBeep(170, 'sawtooth', 0.25);
+                        statusBox.style.background = '#fee2e2';
+                        statusBox.style.color = '#991b1b';
+                        statusBox.textContent = '💥 Столкновение со стеной! Измени маршрут.';
+                        return;
+                    }
+                    robotActor.x = nx;
+                    robotActor.y = ny;
+                    if (lvl.stars.includes(key)) {
+                        collectedStars.add(key);
+                        playBeep(720, 'sine', 0.1);
+                    } else {
+                        playBeep(420, 'sine', 0.05);
+                    }
+                } else if (act === 'left') {
+                    robotActor.dir = (robotActor.dir + 1) % 4;
+                } else if (act === 'right') {
+                    robotActor.dir = (robotActor.dir + 3) % 4;
+                } else if (act === 'if_blue') {
+                    const curKey = `${robotActor.x},${robotActor.y}`;
+                    if (lvl.blueTiles.includes(curKey)) {
+                        robotActor.dir = (robotActor.dir + 3) % 4;
+                        playBeep(620, 'triangle', 0.1);
+                    }
+                }
+
+                drawRobotGame();
+            }, 340);
+        }
+
+        // ============================================================
+        // 5. ТРЕНАЖЁР СОР №3 (15 БАЛЛОВ ПО ДЕСКРИПТОРАМ)
+        // ============================================================
+        const SOR_QUESTIONS = [
+            {
+                id: 'q1',
+                type: 'choice',
+                points: 2,
+                title: 'Задание 1 (2 балла). Алгоритмы и библиотека Turtle',
+                prompt: 'Какая команда в языке Python создаёт исполнителя Черепашку с именем <code>t</code> после подключения библиотеки <code>import turtle</code>?',
+                options: [
+                    't = turtle.turtle()',
+                    't = turtle.Turtle()',
+                    'turtle = new Turtle()',
+                    't = import.Turtle()'
+                ],
+                correct: 1,
+                explanation: 'В Python класс Turtle пишется с заглавной буквы: t = turtle.Turtle().'
+            },
+            {
+                id: 'q2',
+                type: 'match',
+                points: 4,
+                title: 'Задание 2 (4 балла). Соответствие команд управления и оформления',
+                prompt: 'Установи соответствие между командой Python Turtle и её действием (по 1 баллу за каждую пару):',
+                pairs: [
+                    { left: 't.penup()', options: ['Поднять перо (идти без следа)', 'Закрасить фигуру', 'Изменить толщину линии', 'Повернуть налево'], correct: 0 },
+                    { left: 't.pensize(5)', options: ['Поднять перо', 'Изменить толщину линии на 5 пкс', 'Изменить форму курсора', 'Очистить экран'], correct: 1 },
+                    { left: 't.fillcolor("red")', options: ['Задать красный цвет заливки', 'Перейти в точку (0,0)', 'Повернуть направо', 'Задать скорость 5'], correct: 0 },
+                    { left: 't.shape("turtle")', options: ['Нарисовать круг', 'Придать курсору вид черепашки', 'Опустить перо', 'Завершить программу'], correct: 1 }
+                ],
+                explanation: 'penup() поднимает перо, pensize() задаёт толщину, fillcolor() выбирает цвет заливки, shape("turtle") меняет форму.'
+            },
+            {
+                id: 'q3',
+                type: 'choice',
+                points: 3,
+                title: 'Задание 3 (3 балла). Геометрия в цикле for',
+                prompt: 'Ученик хочет нарисовать правильный <strong>восьмиугольник</strong> с помощью цикла <code>for i in range(8):</code>. На какой угол должна поворачиваться Черепашка на каждом шаге?',
+                options: [
+                    '30 градусов',
+                    '45 градусов',
+                    '60 градусов',
+                    '90 градусов'
+                ],
+                correct: 1,
+                explanation: 'По формуле правильного многоугольника: 360° / 8 сторон = 45°.'
+            },
+            {
+                id: 'q4',
+                type: 'choice',
+                points: 3,
+                title: 'Задание 4 (3 балла). Поиск ошибки в программе с циклом',
+                prompt: 'Внимательно посмотри на фрагмент кода:<br><pre class="code-sample-box" style="margin-top:8px;">for i in range(4)\n    t.forward(80)\n    t.right(90)</pre>Какая синтаксическая ошибка допущена в первой строке?',
+                options: [
+                    'Вместо range(4) нужно написать range(90)',
+                    'В конце строки с заголовком цикла for пропущено двоеточие (:)',
+                    'Команду t.forward(80) нужно писать без отступа',
+                    'Слово for нужно писать с большой буквы'
+                ],
+                correct: 1,
+                explanation: 'В языке Python после заголовков for, if, elif, else обязательно ставится двоеточие (:).'
+            },
+            {
+                id: 'q5',
+                type: 'choice',
+                points: 3,
+                title: 'Задание 5 (3 балла). Анализ ветвления if / else в цикле',
+                prompt: 'Сколько красных и сколько синих отрезков нарисует Черепашка при выполнении данного кода?<br><pre class="code-sample-box" style="margin-top:8px;">for i in range(6):\n    if i % 2 == 0:\n        t.pencolor("red")\n    else:\n        t.pencolor("blue")\n    t.forward(50)</pre>',
+                options: [
+                    '6 красных и 0 синих',
+                    '3 красных и 3 синих',
+                    '2 красных и 4 синих',
+                    '4 красных и 2 синих'
+                ],
+                correct: 1,
+                explanation: 'Цикл выполняется для i = 0, 1, 2, 3, 4, 5. Чётные числа (0, 2, 4) дают 3 красных отрезка, нечётные (1, 3, 5) — 3 синих.'
+            }
+        ];
+
+        const sorUserAnswers = {};
+
+        function renderSORTasks() {
+            const container = document.getElementById('sor-tasks-container');
+            container.innerHTML = '';
+
+            SOR_QUESTIONS.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'sor-task';
+                card.id = 'sor-card-' + q.id;
+
+                let bodyHtml = '';
+                if (q.type === 'choice') {
+                    bodyHtml = q.options.map((opt, idx) => `
+                        <button class="sor-opt" id="opt-${q.id}-${idx}" onclick="selectSORChoice('${q.id}', ${idx})">
+                            ${['A', 'B', 'C', 'D'][idx]}) ${opt}
+                        </button>
+                    `).join('');
+                } else if (q.type === 'match') {
+                    bodyHtml = q.pairs.map((p, pIdx) => `
+                        <div class="match-row">
+                            <div style="background:#f1f5f9; padding:9px 12px; border-radius:9px; font-weight:700;">
+                                <code>${p.left}</code>
+                            </div>
+                            <select id="match-${q.id}-${pIdx}">
+                                <option value="-1">— Выбери действие —</option>
+                                ${p.options.map((o, oIdx) => `<option value="${oIdx}">${o}</option>`).join('')}
+                            </select>
+                        </div>
+                    `).join('');
+                }
+
+                card.innerHTML = `
+                    <div class="sor-task-head">
+                        <strong style="font-size:15.5px;">${q.title}</strong>
+                        <span class="points-pill">${q.points} балла</span>
+                    </div>
+                    <div style="font-size:14px; margin-bottom:12px;">${q.prompt}</div>
+                    ${bodyHtml}
+                    <div class="sor-feedback" id="sor-fb-${q.id}"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectSORChoice(qId, optIdx) {
+            sorUserAnswers[qId] = optIdx;
+            const q = SOR_QUESTIONS.find(item => item.id === qId);
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${qId}-${idx}`);
+                btn.classList.toggle('selected', idx === optIdx);
+            });
+        }
+
+        function gradeSOR() {
+            let totalEarned = 0;
+
+            SOR_QUESTIONS.forEach(q => {
+                const fb = document.getElementById('sor-fb-' + q.id);
+                fb.style.display = 'block';
+
+                if (q.type === 'choice') {
+                    const userPick = sorUserAnswers[q.id];
+                    q.options.forEach((_, idx) => {
+                        const btn = document.getElementById(`opt-${q.id}-${idx}`);
+                        btn.disabled = true;
+                        btn.classList.remove('selected');
+                        if (idx === q.correct) btn.classList.add('correct');
+                        else if (idx === userPick) btn.classList.add('wrong');
+                    });
+
+                    if (userPick === q.correct) {
+                        totalEarned += q.points;
+                        fb.style.background = '#ecfdf5';
+                        fb.style.color = '#065f46';
+                        fb.innerHTML = `✅ <strong>Верно (+${q.points} б.):</strong> ${q.explanation}`;
+                    } else {
+                        fb.style.background = '#fef2f2';
+                        fb.style.color = '#991b1b';
+                        fb.innerHTML = `❌ <strong>Неверно (0 б.):</strong> ${q.explanation}`;
+                    }
+                } else if (q.type === 'match') {
+                    let pairScore = 0;
+                    q.pairs.forEach((p, pIdx) => {
+                        const sel = document.getElementById(`match-${q.id}-${pIdx}`);
+                        sel.disabled = true;
+                        if (parseInt(sel.value, 10) === p.correct) {
+                            pairScore++;
+                            sel.style.borderColor = '#10b981';
+                            sel.style.background = '#ecfdf5';
+                        } else {
+                            sel.style.borderColor = '#ef4444';
+                            sel.style.background = '#fef2f2';
+                        }
+                    });
+                    totalEarned += pairScore;
+                    fb.style.background = pairScore === q.points ? '#ecfdf5' : '#fefce8';
+                    fb.style.color = pairScore === q.points ? '#065f46' : '#854d0e';
+                    fb.innerHTML = `<strong>Набрано ${pairScore} из ${q.points} баллов.</strong> ${q.explanation}`;
+                }
+            });
+
+            const pct = Math.round((totalEarned / 15) * 100);
+            document.getElementById('sor-live-score').textContent = `${totalEarned} / 15 б.`;
+            const panel = document.getElementById('sor-result-panel');
+            panel.style.display = 'block';
+            document.getElementById('sor-result-percent').textContent = `${totalEarned} / 15 баллов (${pct}%)`;
+
+            let comment = '';
+            if (pct >= 85) comment = 'Высокий уровень! Ты отлично владеешь синтаксисом Python, циклами for и ветвлениями if в библиотеке Turtle.';
+            else if (pct >= 65) comment = 'Хороший результат! Повтори правила расчёта углов и оформление ветвлений, чтобы набрать максимум на уроке.';
+            else comment = 'Рекомендуем ещё раз потренироваться в Код-лаборатории и разобрать примеры из конспекта.';
+
+            document.getElementById('sor-result-comment').textContent = comment;
+            playBeep(820, 'triangle', 0.25);
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetSOR() {
+            for (const k in sorUserAnswers) delete sorUserAnswers[k];
+            document.getElementById('sor-live-score').textContent = '0 / 15 б.';
+            document.getElementById('sor-result-panel').style.display = 'none';
+            renderSORTasks();
+        }
+
+        // ============================================================
+        // 6. ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheorySection();
+            loadPreset('linear', null);
+            initRobotGame();
+            renderSORTasks();
+
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(() => {
+                    resizeTurtleCanvas();
+                    redrawTurtleStage();
+                }).observe(turtleStageBox);
+            }
+        });
+    </script>
+</body>
+</html>

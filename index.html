@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM & STEAM Информатика — Главная</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --primary: #3b82f6;
+            --accent: #8b5cf6;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background: var(--primary);
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            flex: 1;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 52px 40px;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 28px;
+            font-size: 1.1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.85);
+            color: var(--text);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 14px 24px;
+            border-radius: 12px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 56px;
+        }
+
+        .letter-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .letter-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .l-s { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+        .l-t { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+        .l-e { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+        .l-a { background: rgba(244, 114, 182, 0.15); color: #f472b6; border: 1px dashed #f472b6; }
+        .l-m { background: rgba(167, 139, 250, 0.15); color: #a78bfa; }
+
+        .letter-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+        .letter-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+        .compare-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .table-wrap { overflow-x: auto; margin-top: 20px; }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 16px; border-bottom: 1px solid var(--border); }
+        th { color: #93c5fd; font-weight: 700; background: rgba(15, 23, 42, 0.4); }
+        tr:last-child td { border-bottom: none; }
+
+        .tag-stem { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 3px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+        .tag-steam { background: rgba(244, 114, 182, 0.15); color: #f472b6; padding: 3px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 32px 20px; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">STEM/STEAM • Информатика 5–9</a>
+        <nav>
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="modules.html" class="nav-link">Модули</a>
+            <a href="minigames.html" class="nav-link">Мини-игры</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <span class="badge">Интерактивная образовательная платформа • 5–9 классы</span>
+        <h1>Информатика через призму STEM и STEAM-модулей</h1>
+        <p>
+            Единый комплекс интерактивных уроков, виртуальных лабораторий, симуляторов и тренажёров СОР:
+            от растровой и векторной графики до 3D-моделирования, алгебры логики, табличных моделей и программирования на Python.
+        </p>
+        <div class="hero-actions">
+            <a href="modules.html" class="btn-primary">Перейти к модулям и урокам →</a>
+            <a href="minigames.html" class="btn-outline">Открыть мини-игры</a>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Что такое STEM и STEAM-подход?</h2>
+        <p class="section-subtitle">
+            Это интеграция точных наук, технологий и творческого проектирования в единую практику вместо изучения изолированных предметов.
+        </p>
+
+        <div class="letters-grid">
+            <div class="letter-card">
+                <div class="letter-badge l-s">S</div>
+                <h3>Science (Наука)</h3>
+                <p>Исследование закономерностей, моделирование физических и природных процессов с помощью компьютера.</p>
+            </div>
+            <div class="letter-card">
+                <div class="letter-badge l-t">T</div>
+                <h3>Technology (Технологии)</h3>
+                <p>Цифровые инструменты, языки программирования (Python), среды разработки и обработка данных.</p>
+            </div>
+            <div class="letter-card">
+                <div class="letter-badge l-e">E</div>
+                <h3>Engineering (Инженерия)</h3>
+                <p>Проектирование алгоритмов, логических схем, 3D-конструкций и решение прикладных задач.</p>
+            </div>
+            <div class="letter-card">
+                <div class="letter-badge l-a">A</div>
+                <h3>Art (Искусство и дизайн)</h3>
+                <p>Визуальная эстетика, графика (Paint, Inkscape, Turtle), 3D-композиция и эргономика интерфейсов.</p>
+            </div>
+            <div class="letter-card">
+                <div class="letter-badge l-m">M</div>
+                <h3>Mathematics (Математика)</h3>
+                <p>Координатная плоскость, геометрия, формулы в Excel, булева алгебра и математическая логика.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="compare-box">
+        <h2 class="section-title">В чём главное отличие STEM от STEAM?</h2>
+        <p style="color: var(--text-muted);">
+            <strong>STEM</strong> фокусируется на инженерно-технической и математической точности («как заставить систему работать правильно и эффективно»).
+            <strong>STEAM</strong> добавляет компонент <strong>Art (искусство и дизайн)</strong>, отвечая на вопрос «как сделать продукт наглядным, эстетичным и удобным для человека».
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Критерий сравнения</th>
+                        <th><span class="tag-stem">STEM-модули</span></th>
+                        <th><span class="tag-steam">STEAM-модули</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ключевой фокус</strong></td>
+                        <td>Логика, вычисления, алгоритмизация, анализ данных.</td>
+                        <td>Визуализация, дизайн, 3D-проектирование, генеративная графика.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Формула мышления</strong></td>
+                        <td>Гипотеза → Алгоритм → Расчёт → Проверка результата.</td>
+                        <td>Идея → Эскиз / Модель → Инженерный расчёт → Презентация.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Примеры из наших модулей</strong></td>
+                        <td>Python (вычисления и логика), Excel-моделирование, Лаборатория логики (9 класс).</td>
+                        <td>Python Turtle (узоры), Inkscape (векторный дизайн), 3D-моделирование в SketchUp (7 класс).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Образовательный проект по информатике • STEM & STEAM-модули (5–9 классы)
+</footer>
+
+</body>
+</html>

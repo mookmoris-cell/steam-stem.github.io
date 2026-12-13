@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM/STEAM: 3D-моделирование в SketchUp — 7 класс</title>
+    <style>
+        /* Базовые стили и переменные без внешних CDN для 100% офлайн-работы */
+        :root {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent-red: #dc2626;
+            --accent-green: #059669;
+            --accent-blue: #2563eb;
+            --accent-amber: #d97706;
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        code, kbd, .mono {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0c4a6e 100%);
+            color: #ffffff;
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-grade { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .badge-stem { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .badge-steam { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+        h1 {
+            font-size: clamp(22px, 3vw, 34px);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-cube {
+            width: 44px;
+            height: 44px;
+            background: #e11d48;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4);
+            flex-shrink: 0;
+        }
+
+        .header-subtitle {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-top: 6px;
+            max-width: 680px;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-hero {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-hero:hover { transform: translateY(-2px); }
+        .btn-hero-3d { background: #0ea5e9; color: #ffffff; box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35); }
+        .btn-hero-game { background: #f59e0b; color: #0f172a; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+
+        /* Навигация */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            padding: 10px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .nav-tabs::-webkit-scrollbar { height: 4px; }
+        .nav-tabs::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        }
+
+        /* Основной контент */
+        main {
+            flex: 1;
+            padding: 24px 20px 48px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Сетки */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+
+        /* Оси координат */
+        .axis-box {
+            padding: 14px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid;
+        }
+        .axis-x { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .axis-y { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .axis-z { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+        .axis-letter {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* STEAM карточки */
+        .steam-card {
+            padding: 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: #f8fafc;
+        }
+        .steam-letter {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Карточки инструментов */
+        .tool-info-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            background: #ffffff;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .tool-info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        .hotkey-pill {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ========================================== */
+        /* МИНИ-SKETCHUP 3D РЕДАКТОР (ПРАКТИКУМ)      */
+        /* ========================================== */
+        .studio-layout {
+            display: grid;
+            grid-template-columns: 230px 1fr 310px;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 1024px) {
+            .studio-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .studio-panel {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .panel-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .tool-btn-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        @media (max-width: 1024px) {
+            .tool-btn-list {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+        }
+
+        .editor-tool-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: left;
+        }
+
+        .editor-tool-btn:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+
+        .editor-tool-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+        }
+
+        .editor-tool-btn.active kbd {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* Палитра материалов */
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .mat-btn {
+            padding: 6px 4px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .mat-btn.active {
+            border-color: #0f172a;
+            background: #e0f2fe;
+        }
+
+        .mat-swatch {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        /* Холст 3D */
+        .canvas-wrapper {
+            position: relative;
+            background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 65%, #e2e8f0 100%);
+            border: 2px solid #94a3b8;
+            border-radius: var(--radius-md);
+            min-height: 460px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .canvas-wrapper canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .canvas-hud-top {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .hud-pill {
+            background: rgba(15, 23, 42, 0.82);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            pointer-events: auto;
+        }
+
+        .canvas-hud-bottom {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .cam-controls {
+            display: flex;
+            gap: 6px;
+            pointer-events: auto;
+        }
+
+        .cam-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cam-btn:hover { background: #f1f5f9; }
+
+        /* Чек-лист автопроверки */
+        .task-item {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 12.5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .task-item.done {
+            background: #ecfdf5;
+            border-color: #34d399;
+            color: #065f46;
+        }
+
+        .task-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .task-item.done .task-check {
+            background: #10b981;
+            border-color: #10b981;
+            color: #ffffff;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+        .action-btn:hover { opacity: 0.9; }
+        .btn-emerald { background: #059669; color: #fff; }
+        .btn-slate { background: #e2e8f0; color: #1e293b; }
+        .btn-sky { background: #0284c7; color: #fff; }
+        .btn-amber { background: #f59e0b; color: #0f172a; }
+
+        /* Калькулятор */
+        .input-group {
+            margin-bottom: 14px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            background: #fff;
+        }
+        .calc-result-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px dashed #bae6fd;
+            font-size: 14px;
+        }
+        .calc-row:last-child { border-bottom: none; }
+
+        /* Игра */
+        .game-mode-switch {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .mode-tab {
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .mode-tab.active {
+            border-color: #f59e0b;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .blitz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .blitz-btn {
+            padding: 14px 12px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.12s;
+        }
+        .blitz-btn:hover {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+
+        /* Тест */
+        .quiz-opt {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.15s;
+        }
+        .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: #f0f9ff; }
+        .quiz-opt.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+        .quiz-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            padding: 18px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div>
+                    <div class="badges">
+                        <span class="badge badge-grade">7 класс • Информатика и Технология</span>
+                        <span class="badge badge-stem">STEM</span>
+                        <span class="badge badge-steam">STEAM</span>
+                        <span class="badge badge-grade">100% Офлайн 3D-движок</span>
+                    </div>
+                    <h1>
+                        <span class="logo-cube">🧊</span>
+                        <span>3D-моделирование. Моделирование в SketchUp</span>
+                    </h1>
+                    <p class="header-subtitle">
+                        Интерактивный учебный курс с настоящим встроенным 3D-редактором «Мини-SketchUp», STEM-калькулятором и тренажёром 3D-сборки.
+                    </p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn-hero btn-hero-3d" onclick="switchTab('practice')">
+                        🛠️ Открыть 3D-редактор
+                    </button>
+                    <button class="btn-hero btn-hero-game" onclick="switchTab('game')">
+                        🎮 Запустить 3D-игру
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav>
+        <div class="container">
+            <div class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-theory" onclick="switchTab('theory')">📐 1. Теория и STEM/STEAM</button>
+                <button class="tab-btn" id="tab-tools" onclick="switchTab('tools')">🧰 2. Инструменты SketchUp</button>
+                <button class="tab-btn" id="tab-practice" onclick="switchTab('practice')">🏗️ 3. Практикум: Мини-SketchUp 3D</button>
+                <button class="tab-btn" id="tab-calc" onclick="switchTab('calc')">🧮 4. STEM-Калькулятор</button>
+                <button class="tab-btn" id="tab-game" onclick="switchTab('game')">🎮 5. Игра: 3D-Блиц и Сборка</button>
+                <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">📝 6. Итоговый тест</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="container">
+
+        <!-- ============================================== -->
+        <!-- 1. ТЕОРИЯ И STEM/STEAM                         -->
+        <!-- ============================================== -->
+        <section id="sec-theory" class="section active">
+            <div class="card">
+                <div class="grid-2" style="align-items: center;">
+                    <div>
+                        <h2 class="section-title">Трёхмерное пространство и оси SketchUp</h2>
+                        <p class="section-desc">
+                            <strong>SketchUp</strong> — популярная программа для быстрого архитектурного и инженерного 3D-моделирования. В отличие от плоского чертежа (2D), любая модель строится в декартовой системе трёх координат. Каждая ось имеет свой цвет:
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <div class="axis-box axis-x">
+                                <div class="axis-letter" style="background: #dc2626;">X</div>
+                                <div>
+                                    <strong>Красная ось (Длина)</strong>
+                                    <div style="font-size: 12px;">Направление влево и вправо вдоль земли.</div>
+                                </div>
+                            </div>
+                            <div class="axis-box axis-y">
+                                <div class="axis-letter" style="background: #059669;">Y</div>
+                                <div>
+                                    <strong>Зелёная ось (Глубина)</strong>
+                                    <div style="font-size: 12px;">Направление вперёд и назад вдоль плоскости основания.</div>
+                                </div>
+                            </div>
+                            <div class="axis-box axis-z">
+                                <div class="axis-letter" style="background: #2563eb;">Z</div>
+                                <div>
+                                    <strong>Синяя ось (Высота)</strong>
+                                    <div style="font-size: 12px;">Вертикальное направление вверх и вниз (вытягивание объёма).</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Интерактивная схема осей -->
+                    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; text-align: center;">
+                        <svg viewBox="0 0 280 220" style="width: 100%; max-width: 280px; height: auto;">
+                            <!-- Оси -->
+                            <line x1="140" y1="130" x2="250" y2="180" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+                            <text x="255" y="185" fill="#dc2626" font-weight="bold" font-size="14">X</text>
+
+                            <line x1="140" y1="130" x2="30" y2="180" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+                            <text x="14" y="185" fill="#059669" font-weight="bold" font-size="14">Y</text>
+
+                            <line x1="140" y1="130" x2="140" y2="20" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                            <text x="135" y="14" fill="#2563eb" font-weight="bold" font-size="14">Z</text>
+
+                            <!-- 3D призма / домик -->
+                            <polygon points="85,105 140,130 140,185 85,160" fill="#93c5fd" fill-opacity="0.6" stroke="#1d4ed8" stroke-width="2"/>
+                            <polygon points="140,130 195,105 195,160 140,185" fill="#60a5fa" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2"/>
+                            <polygon points="85,105 140,80 195,105 140,130" fill="#dbeafe" fill-opacity="0.8" stroke="#1d4ed8" stroke-width="2"/>
+                            <!-- Конёк крыши -->
+                            <polygon points="85,105 140,55 195,105 140,130" fill="#f87171" fill-opacity="0.65" stroke="#b91c1c" stroke-width="2"/>
+                            <circle cx="140" cy="130" r="4" fill="#0f172a"/>
+                        </svg>
+                        <p style="font-size: 12px; color: #475569; margin-top: 8px;">
+                            <strong>Главный принцип SketchUp:</strong> любая 3D-модель состоит из <em>рёбер</em> (линий) и <em>граней</em> (плоскостей). Замкнутый контур автоматически создаёт грань!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">Как проектирование зданий объединяет S-T-E-A-M?</h3>
+                <p class="section-desc">Разберём вклад каждой дисциплины на примере создания школьного эко-павильона:</p>
+                <div class="grid-5">
+                    <div class="steam-card">
+                        <div class="steam-letter" style="background: #d1fae5; color: #065f46;">S</div>
+                        <strong>Science (Наука)</strong>
+                        <p style="font-size: 12px; color: #475569; margin-top: 6px;">
+                            Изучение теплопроводности материалов, естественного освещения и траектории солнца (инструмент «Тени» в SketchUp).
+                        </p>
+                    </div>
+                    <div class="steam-card">
+                        <div class="steam-letter" style="background: #e0f2fe; color: #075985;">T</div>
+                        <strong>Technology (Технологии)</strong>
+                        <p style="font-size: 12px; color: #475569; margin-top: 6px;">
+                            Работа в САПР-программах, управление камерой, слоями и подготовка цифровой модели к 3D-печати (формат STL).
+                        </p>
+                    </div>
+                    <div class="steam-card">
+                        <div class="steam-letter" style="background: #e0e7ff; color: #3730a3;">E</div>
+                        <strong>Engineering (Инженерия)</strong>
+                        <p style="font-size: 12px; color: #475569; margin-top: 6px;">
+                            Проектирование устойчивого фундамента, скатной кровли для отвода осадков и удобных дверных проёмов.
+                        </p>
+                    </div>
+                    <div class="steam-card">
+                        <div class="steam-letter" style="background: #ffe4e6; color: #9f1239;">A</div>
+                        <strong>Art (Искусство)</strong>
+                        <p style="font-size: 12px; color: #475569; margin-top: 6px;">
+                            Архитектурная эстетика, подбор фактур дерева, кирпича, стекла и ландшафтное озеленение вокруг объекта.
+                        </p>
+                    </div>
+                    <div class="steam-card">
+                        <div class="steam-letter" style="background: #fef3c7; color: #92400e;">M</div>
+                        <strong>Math (Математика)</strong>
+                        <p style="font-size: 12px; color: #475569; margin-top: 6px;">
+                            Геометрия многогранников и призм, координаты (X, Y, Z), расчёт масштаба, площади основания и объёма.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. ИНСТРУМЕНТЫ SKETCHUP                        -->
+        <!-- ============================================== -->
+        <section id="sec-tools" class="section">
+            <div class="card">
+                <h2 class="section-title">8 ключевых инструментов SketchUp</h2>
+                <p class="section-desc">
+                    Профессиональные 3D-моделлеры используют горячие клавиши, чтобы строить в 3 раза быстрее. Нажми на любую карточку, чтобы открыть секретный лайфхак!
+                </p>
+                <div class="grid-4" id="tools-cards-container">
+                    <!-- Заполняется из JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. ПРАКТИКУМ: МИНИ-SKETCHUP 3D (ГЛАВНАЯ ФИШКА) -->
+        <!-- ============================================== -->
+        <section id="sec-practice" class="section">
+            <div class="card">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <div>
+                        <h2 class="section-title" style="margin-bottom: 4px;">🏗️ Интерактивный 3D-редактор «Мини-SketchUp»</h2>
+                        <p style="font-size: 13px; color: var(--text-muted);">
+                            Строй прямо в браузере! Выбирай инструмент слева (или жми клавиши <code>R, P, L, M, B, E, O</code>), кликай по 3D-сцене и вращай камеру.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="cam-btn" onclick="buildSamplePavilion()" style="background: #ecfdf5; border-color: #6ee7b7; color: #065f46;">✨ Собрать образец</button>
+                        <button class="cam-btn" onclick="clearStudioScene()" style="background: #fef2f2; border-color: #fecaca; color: #991b1b;">🗑️ Очистить сцену</button>
+                    </div>
+                </div>
+
+                <!-- 3-КОЛОНОЧНАЯ СТУДИЯ -->
+                <div class="studio-layout">
+                    <!-- ЛЕВАЯ ПАНЕЛЬ: ИНСТРУМЕНТЫ И МАТЕРИАЛЫ -->
+                    <div class="studio-panel">
+                        <div class="panel-label">Инструменты SketchUp</div>
+                        <div class="tool-btn-list" id="studio-tools-list">
+                            <button class="editor-tool-btn active" data-tool="rect" onclick="setStudioTool('rect')">
+                                <span>▭ Прямоугольник</span><kbd class="hotkey-pill">R</kbd>
+                            </button>
+                            <button class="editor-tool-btn" data-tool="push" onclick="setStudioTool('push')">
+                                <span>⬆️ Тяни / Толкай +</span><kbd class="hotkey-pill">P</kbd>
+                            </button>
+                            <button class="editor-tool-btn" data-tool="shrink" onclick="setStudioTool('shrink')">
+                                <span>⬇️ Вдавить вниз −</span><kbd class="hotkey-pill">S</kbd>
+                            </button>
+                            <button class="editor-tool-btn" data-tool="roof" onclick="setStudioTool('roof')">
+                                <span>🏠 Крыша / Призма</span><kbd class="hotkey-pill">L</kbd>
+                            </button>
+                            <button class="editor-tool-btn" data-tool="move" onclick="setStudioTool('move')">
+                                <span>✥ Переместить (X/Y)</span><kbd class="hotkey-pill">M</kbd>
+                            </button>
+                            <button class="editor-tool-btn" data-tool="paint" onclick="setStudioTool('paint')">
+                                <span>🪣 Заливка</span><kbd class="hotkey-pill">B</kbd>
+                            </button>
+                            <button class="editor-tool-btn" data-tool="erase" onclick="setStudioTool('erase')">
+                                <span>🧹 Ластик</span><kbd class="hotkey-pill">E</kbd>
+                            </button>
+                            <button class="editor-tool-btn" data-tool="orbit" onclick="setStudioTool('orbit')">
+                                <span>🔄 Орбита камеры</span><kbd class="hotkey-pill">O</kbd>
+                            </button>
+                        </div>
+
+                        <div class="panel-label" style="margin-top: 6px;">Материалы (для Заливки B)</div>
+                        <div class="material-grid" id="studio-materials">
+                            <!-- Генерируется JS -->
+                        </div>
+
+                        <div style="font-size: 11px; color: #475569; background: #fff; padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            💡 <strong>Совет:</strong> зажми правую кнопку мыши (или выбери «Орбиту»), чтобы вращать камеру вокруг 3D-модели!
+                        </div>
+                    </div>
+
+                    <!-- ЦЕНТРАЛЬНАЯ ПАНЕЛЬ: 3D CANVAS -->
+                    <div class="canvas-wrapper" id="studio-canvas-box">
+                        <canvas id="studio-canvas"></canvas>
+
+                        <div class="canvas-hud-top">
+                            <div class="hud-pill" id="studio-hud-tool">Инструмент: Прямоугольник (R) — кликни по сетке</div>
+                            <div class="hud-pill" id="studio-hud-stats">Объектов: 0</div>
+                        </div>
+
+                        <div class="canvas-hud-bottom">
+                            <div class="hud-pill" style="font-size: 11px;">
+                                <span style="color:#f87171;">■ X</span> | <span style="color:#34d399;">■ Y</span> | <span style="color:#60a5fa;">■ Z</span>
+                            </div>
+                            <div class="cam-controls">
+                                <button class="cam-btn" onclick="adjustStudioZoom(1.15)" title="Приблизить">➕ Зум</button>
+                                <button class="cam-btn" onclick="adjustStudioZoom(0.87)" title="Отдалить">➖ Зум</button>
+                                <button class="cam-btn" onclick="resetStudioCamera()">🎯 Сброс вида</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ПРАВАЯ ПАНЕЛЬ: АВТОПРОВЕРКА ПРАКТИКУМА -->
+                    <div class="studio-panel" style="justify-content: space-between;">
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span class="panel-label">Задание: Эко-павильон</span>
+                                <span id="studio-progress-badge" style="font-size: 12px; font-weight: 800; color: #0284c7;">0 / 5</span>
+                            </div>
+                            <p style="font-size: 12px; color: #475569;">
+                                Выполняй этапы в 3D-редакторе — система проверит твою модель автоматически:
+                            </p>
+
+                            <div id="studio-checklist" style="display: flex; flex-direction: column; gap: 8px;">
+                                <div class="task-item" id="chk-1">
+                                    <div class="task-check">1</div>
+                                    <div><strong>Фундамент:</strong> создай блок инструментом «Прямоугольник (R)».</div>
+                                </div>
+                                <div class="task-item" id="chk-2">
+                                    <div class="task-check">2</div>
+                                    <div><strong>Стены:</strong> вытяни блок инструментом «Тяни/Толкай (P)» до высоты ≥ 3.</div>
+                                </div>
+                                <div class="task-item" id="chk-3">
+                                    <div class="task-check">3</div>
+                                    <div><strong>Кровля:</strong> преврати верх блока в двускатную крышу («Крыша L»).</div>
+                                </div>
+                                <div class="task-item" id="chk-4">
+                                    <div class="task-check">4</div>
+                                    <div><strong>Ландшафт / Вход:</strong> добавь рядом второй блок (площадку или газон).</div>
+                                </div>
+                                <div class="task-item" id="chk-5">
+                                    <div class="task-check">5</div>
+                                    <div><strong>Материалы:</strong> примени «Заливку (B)» (например, Траву, Дерево или Черепицу).</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="studio-complete-msg" style="display: none; padding: 12px; border-radius: 10px; background: #10b981; color: #fff; font-size: 12.5px; font-weight: 700; text-align: center;">
+                            🎉 Поздравляем! Эко-павильон полностью построен по стандартам STEAM!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. STEM-КАЛЬКУЛЯТОР                            -->
+        <!-- ============================================== -->
+        <section id="sec-calc" class="section">
+            <div class="grid-2">
+                <!-- Калькулятор масштаба 3D-печати -->
+                <div class="card">
+                    <h2 class="section-title">📏 Калькулятор масштаба для 3D-печати</h2>
+                    <p class="section-desc">
+                        В SketchUp здания проектируют в реальном масштабе 1:1, а перед печатью на 3D-принтере уменьшают в 50 или 100 раз.
+                    </p>
+                    <div class="input-group">
+                        <label>Реальная длина павильона (в метрах):</label>
+                        <input type="number" id="calc-real-m" value="6" min="0.5" step="0.5" oninput="updateCalculators()">
+                    </div>
+                    <div class="input-group">
+                        <label>Масштаб архитектурного макета:</label>
+                        <select id="calc-scale" onchange="updateCalculators()">
+                            <option value="20">1 : 20 (Крупный макет)</option>
+                            <option value="50" selected>1 : 50 (Школьный макет на стол)</option>
+                            <option value="100">1 : 100 (Миниатюра для 3D-принтера)</option>
+                            <option value="200">1 : 200 (Генеральный план участка)</option>
+                        </select>
+                    </div>
+                    <div class="calc-result-box">
+                        <div class="calc-row">
+                            <span>Длина макета в сантиметрах:</span>
+                            <strong id="res-cm" class="mono">12.0 см</strong>
+                        </div>
+                        <div class="calc-row">
+                            <span>Размер для слайсера 3D-принтера:</span>
+                            <strong id="res-mm" class="mono" style="color: #059669;">120 мм</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Калькулятор геометрии и сметы материалов -->
+                <div class="card">
+                    <h2 class="section-title">🧱 Геометрия и расчёт материалов</h2>
+                    <p class="section-desc">
+                        Математика + Инженерия: вычисли площадь пола, объём воздуха внутри и ориентировочную стоимость материалов.
+                    </p>
+                    <div class="grid-3" style="gap: 10px;">
+                        <div class="input-group">
+                            <label>Длина X (м)</label>
+                            <input type="number" id="calc-x" value="6" min="1" oninput="updateCalculators()">
+                        </div>
+                        <div class="input-group">
+                            <label>Ширина Y (м)</label>
+                            <input type="number" id="calc-y" value="4" min="1" oninput="updateCalculators()">
+                        </div>
+                        <div class="input-group">
+                            <label>Высота Z (м)</label>
+                            <input type="number" id="calc-z" value="3" min="1" oninput="updateCalculators()">
+                        </div>
+                    </div>
+                    <div class="calc-result-box">
+                        <div class="calc-row">
+                            <span>Площадь основания (S = X × Y):</span>
+                            <strong id="res-area" class="mono">24.0 м²</strong>
+                        </div>
+                        <div class="calc-row">
+                            <span>Внутренний объём (V = S × Z):</span>
+                            <strong id="res-vol" class="mono" style="color: #0284c7;">72.0 м³</strong>
+                        </div>
+                        <div class="calc-row">
+                            <span>Вместимость класса (по 2.5 м²/уч.):</span>
+                            <strong id="res-cap" class="mono">9 учеников</strong>
+                        </div>
+                        <div class="calc-row">
+                            <span>Ориентировочная смета эко-бруса:</span>
+                            <strong id="res-cost" class="mono" style="color: #d97706;">144 000 ₸</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 5. ИГРА: 3D-БЛИЦ И СБОРКА ПО ЧЕРТЕЖУ           -->
+        <!-- ============================================== -->
+        <section id="sec-game" class="section">
+            <div class="card">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <div>
+                        <h2 class="section-title" style="margin-bottom: 4px;">🎮 Игровая арена SketchUp</h2>
+                        <p style="font-size: 13px; color: var(--text-muted);">
+                            Выбери режим: собери 3D-фигуру по заданному инженерному чертежу или поставь рекорд в скоростном блице!
+                        </p>
+                    </div>
+                    <div class="game-mode-switch" style="margin-bottom: 0;">
+                        <button class="mode-tab active" id="mode-btn-build" onclick="switchGameTab('build')">🧊 Режим А: 3D-Сборка по чертежу</button>
+                        <button class="mode-tab" id="mode-btn-blitz" onclick="switchGameTab('blitz')">⚡ Режим Б: Горячий блиц (60с)</button>
+                    </div>
+                </div>
+
+                <!-- РЕЖИМ А: 3D-СБОРКА ПО ЧЕРТЕЖУ -->
+                <div id="game-panel-build">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #fefce8; border: 1px solid #fde047; padding: 14px 18px; border-radius: 14px; margin-bottom: 16px;">
+                        <div>
+                            <span class="badge" style="background: #f59e0b; color: #fff;">Уровень <span id="gbuild-level">1</span> / 3</span>
+                            <h3 id="gbuild-title" style="font-size: 17px; font-weight: 800; margin-top: 6px;">Башня маяка</h3>
+                            <p id="gbuild-desc" style="font-size: 13px; color: #713f12;">
+                                Построй 1 блок высотой 4 этажа и добавь сверху двускатную крышу из Черепицы!
+                            </p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 11px; font-weight: 700; color: #854d0e;">ЗВЁЗДЫ</div>
+                                <div id="gbuild-stars" style="font-size: 20px;">☆☆☆</div>
+                            </div>
+                            <button class="action-btn btn-amber" style="width: auto;" onclick="checkGameBuild()">✅ Проверить чертёж</button>
+                            <button class="action-btn btn-slate" style="width: auto;" onclick="resetGameBuildLevel()">🔄 Сброс</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="grid-template-columns: 220px 1fr;">
+                        <div class="studio-panel">
+                            <div class="panel-label">Инструменты сборки</div>
+                            <button class="editor-tool-btn active" data-gtool="add" onclick="setGameTool('add')"><span>➕ Добавить блок</span></button>
+                            <button class="editor-tool-btn" data-gtool="up" onclick="setGameTool('up')"><span>⬆️ Тяни вверх (+1)</span></button>
+                            <button class="editor-tool-btn" data-gtool="roof" onclick="setGameTool('roof')"><span>🏠 Сделать крышу</span></button>
+                            <button class="editor-tool-btn" data-gtool="paint_red" onclick="setGameTool('paint_red')"><span>🟥 Черепица (красн.)</span></button>
+                            <button class="editor-tool-btn" data-gtool="paint_grass" onclick="setGameTool('paint_grass')"><span>🟩 Газон (зелён.)</span></button>
+                            <button class="editor-tool-btn" data-gtool="del" onclick="setGameTool('del')"><span>🧹 Удалить блок</span></button>
+                            <div id="gbuild-feedback" style="font-size: 12px; font-weight: 700; color: #0369a1; background: #e0f2fe; padding: 10px; border-radius: 8px;">
+                                Выбери инструмент и кликни по 3D-полю справа.
+                            </div>
+                        </div>
+
+                        <div class="canvas-wrapper" id="game-canvas-box" style="min-height: 360px;">
+                            <canvas id="game-canvas"></canvas>
+                            <div class="canvas-hud-top">
+                                <div class="hud-pill" id="gbuild-hud">Инструмент: Добавить блок</div>
+                                <div class="hud-pill">Клик — действие • Правая кнопка — вращение</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- РЕЖИМ Б: ГОРЯЧИЙ БЛИЦ -->
+                <div id="game-panel-blitz" style="display: none;">
+                    <div id="blitz-intro" style="text-align: center; padding: 30px 16px; max-width: 560px; margin: 0 auto;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">⚡</div>
+                        <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Горячий блиц по SketchUp (60 секунд)</h3>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+                            На экране появляются задачи по моделированию. Нажимай нужную горячую клавишу на клавиатуре (<code>R, P, L, M, Q, O, T, B</code>) или кликай по кнопкам ниже!
+                        </p>
+                        <button class="action-btn btn-amber" style="max-width: 240px; font-size: 15px; padding: 14px;" onclick="startBlitz()">🚀 Начать игру</button>
+                    </div>
+
+                    <div id="blitz-active" style="display: none; max-width: 720px; margin: 0 auto;">
+                        <div class="grid-3" style="margin-bottom: 16px;">
+                            <div style="background: #0f172a; color: #fff; padding: 12px; border-radius: 12px; text-align: center;">
+                                <div style="font-size: 11px; color: #94a3b8;">ВРЕМЯ</div>
+                                <div id="blitz-time" class="mono" style="font-size: 26px; font-weight: 800; color: #38bdf8;">60</div>
+                            </div>
+                            <div style="background: #fef3c7; border: 1px solid #fde68a; padding: 12px; border-radius: 12px; text-align: center;">
+                                <div style="font-size: 11px; color: #92400e;">КОМБО</div>
+                                <div id="blitz-combo" class="mono" style="font-size: 26px; font-weight: 800; color: #d97706;">×1</div>
+                            </div>
+                            <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px; border-radius: 12px; text-align: center;">
+                                <div style="font-size: 11px; color: #065f46;">ОЧКИ</div>
+                                <div id="blitz-score" class="mono" style="font-size: 26px; font-weight: 800; color: #059669;">0</div>
+                            </div>
+                        </div>
+
+                        <div id="blitz-question-box" style="background: #f0f9ff; border: 2px solid #7dd3fc; border-radius: 16px; padding: 24px; text-align: center;">
+                            <div style="font-size: 12px; font-weight: 700; color: #0284c7; text-transform: uppercase;">Какой инструмент или ось выбрать?</div>
+                            <div id="blitz-task-text" style="font-size: 20px; font-weight: 800; margin-top: 8px;">Вытянуть плоскую грань в 3D</div>
+                        </div>
+
+                        <div class="blitz-grid" id="blitz-options-grid">
+                            <!-- Кнопки из JS -->
+                        </div>
+                    </div>
+
+                    <div id="blitz-over" style="display: none; text-align: center; padding: 28px 16px; max-width: 500px; margin: 0 auto;">
+                        <div style="font-size: 46px; margin-bottom: 8px;">🏆</div>
+                        <div style="font-size: 12px; font-weight: 800; color: #0284c7; text-transform: uppercase;">Время вышло! Твой титул:</div>
+                        <h3 id="blitz-rank" style="font-size: 24px; font-weight: 800; margin: 6px 0 14px;">3D-Инженер</h3>
+                        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 18px;">
+                            <div style="font-size: 13px; color: #64748b;">Итоговый счёт</div>
+                            <div id="blitz-final" class="mono" style="font-size: 32px; font-weight: 900; color: #059669;">0</div>
+                        </div>
+                        <button class="action-btn btn-sky" style="max-width: 220px;" onclick="startBlitz()">🔄 Сыграть ещё раз</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 6. ИТОГОВЫЙ ТЕСТ                               -->
+        <!-- ============================================== -->
+        <section id="sec-quiz" class="section">
+            <div class="card" style="max-width: 760px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h2 class="section-title" style="margin-bottom: 0;">📝 Итоговый тест по теме</h2>
+                    <span id="quiz-step-label" class="hotkey-pill">Вопрос 1 из 6</span>
+                </div>
+
+                <div id="quiz-body">
+                    <h3 id="quiz-q-text" style="font-size: 18px; font-weight: 700; margin-bottom: 16px;"></h3>
+                    <div id="quiz-opts"></div>
+                    <div id="quiz-explain" style="display: none; padding: 14px; border-radius: 12px; font-size: 13.5px; margin-top: 10px;"></div>
+                    <div style="margin-top: 16px; text-align: right;">
+                        <button id="quiz-next" class="action-btn btn-sky" style="display: none; width: auto;" onclick="nextQuizStep()">Следующий вопрос →</button>
+                    </div>
+                </div>
+
+                <div id="quiz-summary" style="display: none; text-align: center; padding: 24px 10px;">
+                    <div id="quiz-grade-badge" style="font-size: 48px; margin-bottom: 10px;">🎓</div>
+                    <h3 id="quiz-res-title" style="font-size: 24px; font-weight: 800;">Результат</h3>
+                    <p id="quiz-res-text" style="color: var(--text-muted); margin: 8px 0 18px;"></p>
+                    <div class="hotkey-pill" style="font-size: 22px; padding: 10px 24px; display: inline-block; margin-bottom: 20px;" id="quiz-res-score">6 / 6</div>
+                    <div>
+                        <button class="action-btn btn-slate" style="max-width: 220px;" onclick="restartQuiz()">🔄 Пройти тест заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Образовательный модуль STEM / STEAM для 7 класса • Тема: «3D-моделирование. Моделирование в SketchUp» • Работает полностью автономно
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- JAVASCRIPT: СОБСТВЕННЫЙ 3D-ДВИЖОК, ПРАКТИКУМ, ИГРЫ И ТЕСТ  -->
+    <!-- ========================================================== -->
+    <script>
+        // ==========================================
+        // 0. ЗВУКОВЫЕ ЭФФЕКТЫ (Web Audio API)
+        // ==========================================
+        function playTone(freq, type = 'sine', dur = 0.14) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + dur);
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 1. НАВИГАЦИЯ ПО ВКЛАДКАМ
+        // ==========================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById('sec-' + tabName).classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            // Важно: при открытии вкладок с Canvas пересчитываем размеры и перерисовываем
+            if (tabName === 'practice') {
+                requestAnimationFrame(() => {
+                    resizeCanvas(studioCanvas, studioBox);
+                    renderStudioScene();
+                });
+            } else if (tabName === 'game') {
+                requestAnimationFrame(() => {
+                    resizeCanvas(gameCanvas, gameBox);
+                    renderGameScene();
+                });
+            }
+        }
+
+        // ==========================================
+        // 2. КАРТОЧКИ ИНСТРУМЕНТОВ SKETCHUP
+        // ==========================================
+        const sketchupToolsInfo = [
+            { key: 'L', icon: '✏️', name: 'Линия (Line)', desc: 'Рисует прямые рёбра. Замкнутый контур на одной плоскости автоматически образует грань.', tip: 'Следи за цветом линии: красный, зелёный или синий означает движение строго вдоль оси.' },
+            { key: 'R', icon: '▭', name: 'Прямоугольник (Rectangle)', desc: 'Создаёт плоскую прямоугольную грань по двум углам.', tip: 'Сразу после клика введи размеры с клавиатуры (например: 6000; 4000) и нажми Enter.' },
+            { key: 'P', icon: '⬆️', name: 'Тяни / Толкай (Push/Pull)', desc: 'Вытягивает или вдавливает любую плоскую грань, превращая 2D-фигуру в 3D-объём.', tip: 'Чтобы вырезать окно, нарисуй прямоугольник на стене и вдави его до задней грани стены.' },
+            { key: 'M', icon: '✥', name: 'Переместить (Move)', desc: 'Передвигает объекты, грани и рёбра в пространстве по осям X, Y, Z.', tip: 'Нажми Ctrl во время перемещения — появится знак «+» для создания точной копии!' },
+            { key: 'Q', icon: '🔄', name: 'Повернуть (Rotate)', desc: 'Поворачивает выделенный объект вокруг заданной оси на нужный угол.', tip: 'Используй клавиши-стрелки (↑, ←, →), чтобы зафиксировать плоскость вращения.' },
+            { key: 'O', icon: '🌐', name: 'Орбита (Orbit)', desc: 'Вращает камеру вокруг 3D-модели для осмотра со всех сторон.', tip: 'В реальном SketchUp достаточно зажать колёсико мыши, не выбирая инструмент.' },
+            { key: 'T', icon: '📏', name: 'Рулетка (Tape Measure)', desc: 'Измеряет расстояния и создаёт пунктирные направляющие для точной разметки.', tip: 'Отмерь рулеткой одинаковую высоту для всех окон фасада перед их вырезанием.' },
+            { key: 'B', icon: '🪣', name: 'Заливка (Paint Bucket)', desc: 'Покрывает грани материалами: кирпич, дерево, стекло, черепица, трава.', tip: 'Выбирай полупрозрачное стекло для окон, чтобы солнечный свет проникал внутрь здания.' }
+        ];
+
+        function renderToolsCards() {
+            const container = document.getElementById('tools-cards-container');
+            container.innerHTML = '';
+            sketchupToolsInfo.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'tool-info-card';
+                div.innerHTML = `
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <span style="font-size:26px;">${item.icon}</span>
+                            <kbd class="hotkey-pill">Клавиша: ${item.key}</kbd>
+                        </div>
+                        <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">${item.name}</h3>
+                        <p style="font-size:13px; color:#475569;">${item.desc}</p>
+                    </div>
+                    <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+                        <div id="tool-tip-${idx}" style="display:none; font-size:12px; background:#f0f9ff; color:#0369a1; padding:8px; border-radius:8px; margin-bottom:6px;">
+                            💡 ${item.tip}
+                        </div>
+                        <span style="font-size:12px; font-weight:700; color:#0284c7;" id="tool-toggle-${idx}">Нажми для лайфхака ▾</span>
+                    </div>
+                `;
+                div.onclick = () => {
+                    const tip = document.getElementById(`tool-tip-${idx}`);
+                    const lbl = document.getElementById(`tool-toggle-${idx}`);
+                    const hidden = tip.style.display === 'none';
+                    tip.style.display = hidden ? 'block' : 'none';
+                    lbl.textContent = hidden ? 'Скрыть лайфхак ▴' : 'Нажми для лайфхака ▾';
+                };
+                container.appendChild(div);
+            });
+        }
+
+        // ==========================================
+        // 3. СОБСТВЕННЫЙ 3D-ДВИЖОК НА HTML5 CANVAS
+        // ==========================================
+        const MATERIALS = {
+            concrete: { name: 'Бетон', top: '#e2e8f0', left: '#cbd5e1', right: '#94a3b8', stroke: '#475569' },
+            wood:     { name: 'Дерево', top: '#fde68a', left: '#f59e0b', right: '#d97706', stroke: '#78350f' },
+            brick:    { name: 'Кирпич', top: '#fca5a5', left: '#ef4444', right: '#b91c1c', stroke: '#7f1d1d' },
+            roof:     { name: 'Черепица', top: '#fdba74', left: '#ea580c', right: '#9a3412', stroke: '#431407' },
+            glass:    { name: 'Стекло', top: '#bae6fd', left: '#38bdf8', right: '#0284c7', stroke: '#0c4a6e' },
+            grass:    { name: 'Трава', top: '#86efac', left: '#22c55e', right: '#15803d', stroke: '#14532d' }
+        };
+
+        // Проекция 3D-точки (x, y, z) в 2D-координаты экрана (sx, sy) с учётом углов орбиты yaw, pitch и зума
+        function project3D(x, y, z, cam, width, height) {
+            const cosY = Math.cos(cam.yaw);
+            const sinY = Math.sin(cam.yaw);
+            const x1 = x * cosY - y * sinY;
+            const y1 = x * sinY + y * cosY;
+
+            const cosP = Math.cos(cam.pitch);
+            const sinP = Math.sin(cam.pitch);
+            const y2 = y1 * cosP - z * sinP;
+            const z2 = y1 * sinP + z * cosP;
+
+            return {
+                sx: width / 2 + x1 * cam.scale,
+                sy: height * 0.62 - z2 * cam.scale,
+                depth: y2
+            };
+        }
+
+        // Обратная проекция клика мыши на плоскость земли Z = 0
+        function screenToGround(sx, sy, cam, width, height) {
+            const x1 = (sx - width / 2) / cam.scale;
+            const z2 = (height * 0.62 - sy) / cam.scale;
+            const sinP = Math.sin(cam.pitch);
+            const y1 = Math.abs(sinP) > 0.05 ? z2 / sinP : 0;
+
+            const cosY = Math.cos(-cam.yaw);
+            const sinY = Math.sin(-cam.yaw);
+            const gx = x1 * cosY - y1 * sinY;
+            const gy = x1 * sinY + y1 * cosY;
+            return { gx, gy };
+        }
+
+        // Отрисовка координатной сетки и цветных осей X, Y, Z
+        function drawGridAndAxes(ctx, cam, w, h, gridRadius = 5) {
+            ctx.lineWidth = 1;
+            for (let i = -gridRadius; i <= gridRadius; i++) {
+                // Линии вдоль Y
+                const a1 = project3D(i, -gridRadius, 0, cam, w, h);
+                const a2 = project3D(i, gridRadius, 0, cam, w, h);
+                ctx.strokeStyle = i === 0 ? 'rgba(5, 150, 105, 0.3)' : 'rgba(148, 163, 184, 0.35)';
+                ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+
+                // Линии вдоль X
+                const b1 = project3D(-gridRadius, i, 0, cam, w, h);
+                const b2 = project3D(gridRadius, i, 0, cam, w, h);
+                ctx.strokeStyle = i === 0 ? 'rgba(220, 38, 38, 0.3)' : 'rgba(148, 163, 184, 0.35)';
+                ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+            }
+
+            // Главные оси SketchUp из точки (0,0,0)
+            const origin = project3D(0, 0, 0, cam, w, h);
+            const axisX = project3D(gridRadius + 0.8, 0, 0, cam, w, h);
+            const axisY = project3D(0, gridRadius + 0.8, 0, cam, w, h);
+            const axisZ = project3D(0, 0, 4.5, cam, w, h);
+
+            ctx.lineWidth = 2.6;
+            // Красная ось X
+            ctx.strokeStyle = '#dc2626';
+            ctx.beginPath(); ctx.moveTo(origin.sx, origin.sy); ctx.lineTo(axisX.sx, axisX.sy); ctx.stroke();
+            // Зелёная ось Y
+            ctx.strokeStyle = '#059669';
+            ctx.beginPath(); ctx.moveTo(origin.sx, origin.sy); ctx.lineTo(axisY.sx, axisY.sy); ctx.stroke();
+            // Синяя ось Z
+            ctx.strokeStyle = '#2563eb';
+            ctx.beginPath(); ctx.moveTo(origin.sx, origin.sy); ctx.lineTo(axisZ.sx, axisZ.sy); ctx.stroke();
+
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillStyle = '#dc2626'; ctx.fillText('X', axisX.sx + 4, axisX.sy + 4);
+            ctx.fillStyle = '#059669'; ctx.fillText('Y', axisY.sx + 4, axisY.sy + 4);
+            ctx.fillStyle = '#2563eb'; ctx.fillText('Z', axisZ.sx + 4, axisZ.sy - 4);
+        }
+
+        // Генерация полигонов (граней) для 3D-объекта (параллелепипед или блок с двускатной крышей)
+        function getBlockFaces(block, cam, w, h, isSelected) {
+            const { x, y, w: bw, d: bd, h: bh, roof, mat } = block;
+            const palette = MATERIALS[mat] || MATERIALS.concrete;
+            const x0 = x - bw / 2, x1 = x + bw / 2;
+            const y0 = y - bd / 2, y1 = y + bd / 2;
+            const z0 = 0, z1 = bh;
+
+            const p = (px, py, pz) => project3D(px, py, pz, cam, w, h);
+
+            const v000 = p(x0, y0, z0), v100 = p(x1, y0, z0), v110 = p(x1, y1, z0), v010 = p(x0, y1, z0);
+            const v001 = p(x0, y0, z1), v101 = p(x1, y0, z1), v111 = p(x1, y1, z1), v011 = p(x0, y1, z1);
+
+            const faces = [];
+
+            // 4 боковые стены
+            faces.push({ pts: [v000, v100, v101, v001], color: palette.left, stroke: palette.stroke, block, selected: isSelected });
+            faces.push({ pts: [v100, v110, v111, v101], color: palette.right, stroke: palette.stroke, block, selected: isSelected });
+            faces.push({ pts: [v110, v010, v011, v111], color: palette.left, stroke: palette.stroke, block, selected: isSelected });
+            faces.push({ pts: [v010, v000, v001, v011], color: palette.right, stroke: palette.stroke, block, selected: isSelected });
+
+            if (!roof) {
+                // Плоская верхняя грань
+                faces.push({ pts: [v001, v101, v111, v011], color: palette.top, stroke: palette.stroke, block, selected: isSelected });
+            } else {
+                // Двускатная крыша (поднятый конёк вдоль оси X на +0.9 по Z)
+                const ridgeH = z1 + 0.9;
+                const r0 = p(x0, y, ridgeH);
+                const r1 = p(x1, y, ridgeH);
+                const roofPalette = MATERIALS[block.roofMat || 'roof'];
+
+                // Два фронтона (треугольники)
+                faces.push({ pts: [v001, v011, r0], color: palette.top, stroke: palette.stroke, block, selected: isSelected });
+                faces.push({ pts: [v101, v111, r1], color: palette.top, stroke: palette.stroke, block, selected: isSelected });
+                // Два ската крыши
+                faces.push({ pts: [v001, v101, r1, r0], color: roofPalette.left, stroke: roofPalette.stroke, block, selected: isSelected });
+                faces.push({ pts: [v011, v111, r1, r0], color: roofPalette.top, stroke: roofPalette.stroke, block, selected: isSelected });
+            }
+
+            // Вычисляем среднюю глубину грани для сортировки (Painter's algorithm)
+            faces.forEach(f => {
+                f.avgDepth = f.pts.reduce((acc, pt) => acc + pt.depth, 0) / f.pts.length;
+            });
+
+            return faces;
+        }
+
+        function render3DBlocks(ctx, blocks, selectedId, cam, w, h) {
+            let allFaces = [];
+            blocks.forEach(b => {
+                allFaces = allFaces.concat(getBlockFaces(b, cam, w, h, b.id === selectedId));
+            });
+
+            // Сортируем от дальних к ближним
+            allFaces.sort((a, b) => b.avgDepth - a.avgDepth);
+
+            allFaces.forEach(f => {
+                ctx.beginPath();
+                ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+                for (let i = 1; i < f.pts.length; i++) {
+                    ctx.lineTo(f.pts[i].sx, f.pts[i].sy);
+                }
+                ctx.closePath();
+                ctx.fillStyle = f.color;
+                ctx.fill();
+
+                ctx.lineWidth = f.selected ? 2.4 : 1.3;
+                ctx.strokeStyle = f.selected ? '#0284c7' : f.stroke;
+                ctx.stroke();
+            });
+
+            return allFaces;
+        }
+
+        // Проверка попадания точки (px, py) внутрь 2D-полигона на холсте
+        function pointInPoly(px, py, pts) {
+            let inside = false;
+            for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+                const xi = pts[i].sx, yi = pts[i].sy;
+                const xj = pts[j].sx, yj = pts[j].sy;
+                const intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 0.00001) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        }
+
+        function resizeCanvas(canvas, container) {
+            if (!canvas || !container) return;
+            const rect = container.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+            }
+        }
+
+        // ==========================================
+        // 4. ЛОГИКА «МИНИ-SKETCHUP 3D» (ПРАКТИКУМ)
+        // ==========================================
+        const studioBox = document.getElementById('studio-canvas-box');
+        const studioCanvas = document.getElementById('studio-canvas');
+        const studioCtx = studioCanvas.getContext('2d');
+
+        let studioCam = { yaw: -0.68, pitch: 0.58, scale: 46 };
+        let studioBlocks = [];
+        let studioSelectedId = null;
+        let studioTool = 'rect';
+        let studioMat = 'wood';
+        let studioRenderedFaces = [];
+        let studioNextId = 1;
+
+        function initMaterialsPalette() {
+            const container = document.getElementById('studio-materials');
+            container.innerHTML = '';
+            Object.entries(MATERIALS).forEach(([key, val]) => {
+                const btn = document.createElement('button');
+                btn.className = 'mat-btn' + (key === studioMat ? ' active' : '');
+                btn.dataset.mat = key;
+                btn.innerHTML = `<span class="mat-swatch" style="background:${val.left};"></span><span>${val.name}</span>`;
+                btn.onclick = () => {
+                    studioMat = key;
+                    document.querySelectorAll('.mat-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    setStudioTool('paint');
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function setStudioTool(tool) {
+            studioTool = tool;
+            document.querySelectorAll('#studio-tools-list .editor-tool-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.tool === tool);
+            });
+
+            const hints = {
+                rect: 'Прямоугольник (R) — кликни по сетке, чтобы создать 3D-основание',
+                push: 'Тяни/Толкай + (P) — кликни по объекту, чтобы увеличить высоту (+1)',
+                shrink: 'Вдавить вниз − (S) — кликни по объекту, чтобы уменьшить высоту (−1)',
+                roof: 'Крыша / Призма (L) — кликни по блоку, чтобы поднять двускатную крышу',
+                move: 'Переместить (M) — зажми объект и двигай вдоль осей X и Y',
+                paint: `Заливка (B) — кликни по блоку, чтобы покрасить в «${MATERIALS[studioMat].name}»`,
+                erase: 'Ластик (E) — кликни по лишнему блоку для удаления',
+                orbit: 'Орбита камеры (O) — зажми кнопку мыши и вращай сцену'
+            };
+            document.getElementById('studio-hud-tool').textContent = hints[tool] || '';
+            studioCanvas.style.cursor = tool === 'orbit' ? 'grab' : 'crosshair';
+        }
+
+        function renderStudioScene() {
+            const w = studioCanvas.width;
+            const h = studioCanvas.height;
+            if (!w || !h) return;
+
+            studioCtx.clearRect(0, 0, w, h);
+            drawGridAndAxes(studioCtx, studioCam, w, h, 5);
+            studioRenderedFaces = render3DBlocks(studioCtx, studioBlocks, studioSelectedId, studioCam, w, h);
+
+            document.getElementById('studio-hud-stats').textContent = `Объектов: ${studioBlocks.length}`;
+            evaluateStudioChecklist();
+        }
+
+        function findHitBlock(mx, my, renderedFaces) {
+            // Ищем с конца массива (ближайшие к камере грани)
+            for (let i = renderedFaces.length - 1; i >= 0; i--) {
+                if (pointInPoly(mx, my, renderedFaces[i].pts)) {
+                    return renderedFaces[i].block;
+                }
+            }
+            return null;
+        }
+
+        // Мышь и тач для 3D-студии
+        let isOrbitDragging = false;
+        let isBlockDragging = false;
+        let lastMouse = { x: 0, y: 0 };
+
+        studioCanvas.addEventListener('contextmenu', e => e.preventDefault());
+
+        studioCanvas.addEventListener('pointerdown', e => {
+            const rect = studioCanvas.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            lastMouse = { x: e.clientX, y: e.clientY };
+
+            // Правая кнопка мыши или инструмент Орбита
+            if (e.button === 2 || studioTool === 'orbit') {
+                isOrbitDragging = true;
+                studioCanvas.style.cursor = 'grabbing';
+                return;
+            }
+
+            const hit = findHitBlock(mx, my, studioRenderedFaces);
+
+            if (studioTool === 'rect') {
+                const { gx, gy } = screenToGround(mx, my, studioCam, studioCanvas.width, studioCanvas.height);
+                const snapX = Math.max(-4, Math.min(4, Math.round(gx)));
+                const snapY = Math.max(-4, Math.min(4, Math.round(gy)));
+                const newBlock = {
+                    id: studioNextId++,
+                    x: snapX,
+                    y: snapY,
+                    w: 2.2,
+                    d: 1.8,
+                    h: 0.6,
+                    roof: false,
+                    mat: 'concrete',
+                    roofMat: 'roof'
+                };
+                studioBlocks.push(newBlock);
+                studioSelectedId = newBlock.id;
+                playTone(520, 'triangle', 0.12);
+                renderStudioScene();
+                return;
+            }
+
+            if (!hit) {
+                studioSelectedId = null;
+                renderStudioScene();
+                return;
+            }
+
+            studioSelectedId = hit.id;
+
+            if (studioTool === 'push') {
+                hit.h = Math.min(6, Number((hit.h + 1).toFixed(1)));
+                playTone(620, 'sine', 0.12);
+            } else if (studioTool === 'shrink') {
+                hit.h = Math.max(0.4, Number((hit.h - 1).toFixed(1)));
+                playTone(380, 'sine', 0.12);
+            } else if (studioTool === 'roof') {
+                hit.roof = !hit.roof;
+                playTone(700, 'triangle', 0.15);
+            } else if (studioTool === 'paint') {
+                if (hit.roof && studioMat === 'roof') {
+                    hit.roofMat = 'roof';
+                } else {
+                    hit.mat = studioMat;
+                }
+                playTone(580, 'sine', 0.1);
+            } else if (studioTool === 'erase') {
+                studioBlocks = studioBlocks.filter(b => b.id !== hit.id);
+                studioSelectedId = null;
+                playTone(220, 'sawtooth', 0.14);
+            } else if (studioTool === 'move') {
+                isBlockDragging = true;
+            }
+
+            renderStudioScene();
+        });
+
+        window.addEventListener('pointermove', e => {
+            if (isOrbitDragging) {
+                const dx = e.clientX - lastMouse.x;
+                const dy = e.clientY - lastMouse.y;
+                lastMouse = { x: e.clientX, y: e.clientY };
+                studioCam.yaw += dx * 0.01;
+                studioCam.pitch = Math.max(0.2, Math.min(1.35, studioCam.pitch + dy * 0.008));
+                renderStudioScene();
+            } else if (isBlockDragging && studioSelectedId !== null) {
+                const rect = studioCanvas.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                const { gx, gy } = screenToGround(mx, my, studioCam, studioCanvas.width, studioCanvas.height);
+                const blk = studioBlocks.find(b => b.id === studioSelectedId);
+                if (blk) {
+                    blk.x = Math.max(-4.5, Math.min(4.5, Math.round(gx * 2) / 2));
+                    blk.y = Math.max(-4.5, Math.min(4.5, Math.round(gy * 2) / 2));
+                    renderStudioScene();
+                }
+            }
+        });
+
+        window.addEventListener('pointerup', () => {
+            if (isOrbitDragging) {
+                isOrbitDragging = false;
+                studioCanvas.style.cursor = studioTool === 'orbit' ? 'grab' : 'crosshair';
+            }
+            isBlockDragging = false;
+        });
+
+        studioCanvas.addEventListener('wheel', e => {
+            e.preventDefault();
+            adjustStudioZoom(e.deltaY < 0 ? 1.08 : 0.92);
+        }, { passive: false });
+
+        function adjustStudioZoom(factor) {
+            studioCam.scale = Math.max(24, Math.min(95, studioCam.scale * factor));
+            renderStudioScene();
+        }
+
+        function resetStudioCamera() {
+            studioCam = { yaw: -0.68, pitch: 0.58, scale: 46 };
+            renderStudioScene();
+        }
+
+        function clearStudioScene() {
+            studioBlocks = [];
+            studioSelectedId = null;
+            renderStudioScene();
+        }
+
+        function buildSamplePavilion() {
+            studioBlocks = [
+                { id: 101, x: 0, y: 0, w: 3.0, d: 2.4, h: 3.2, roof: true, mat: 'wood', roofMat: 'roof' },
+                { id: 102, x: 0, y: 2.3, w: 3.4, d: 1.8, h: 0.3, roof: false, mat: 'grass', roofMat: 'roof' },
+                { id: 103, x: -2.2, y: 0.3, w: 1.1, d: 1.2, h: 2.2, roof: false, mat: 'glass', roofMat: 'roof' }
+            ];
+            studioNextId = 104;
+            studioSelectedId = 101;
+            playTone(780, 'triangle', 0.2);
+            renderStudioScene();
+        }
+
+        // Живая автопроверка 5 условий практикума
+        function evaluateStudioChecklist() {
+            const c1 = studioBlocks.length >= 1;
+            const c2 = studioBlocks.some(b => b.h >= 2.6);
+            const c3 = studioBlocks.some(b => b.roof === true);
+            const c4 = studioBlocks.length >= 2;
+            const c5 = studioBlocks.some(b => b.mat !== 'concrete');
+
+            const results = [c1, c2, c3, c4, c5];
+            let doneCount = 0;
+
+            results.forEach((ok, idx) => {
+                const el = document.getElementById(`chk-${idx + 1}`);
+                if (ok) {
+                    el.classList.add('done');
+                    el.querySelector('.task-check').textContent = '✓';
+                    doneCount++;
+                } else {
+                    el.classList.remove('done');
+                    el.querySelector('.task-check').textContent = String(idx + 1);
+                }
+            });
+
+            document.getElementById('studio-progress-badge').textContent = `${doneCount} / 5`;
+            document.getElementById('studio-complete-msg').style.display = doneCount === 5 ? 'block' : 'none';
+        }
+
+        // ==========================================
+        // 5. STEM-КАЛЬКУЛЯТОР
+        // ==========================================
+        function updateCalculators() {
+            const realM = parseFloat(document.getElementById('calc-real-m').value) || 0;
+            const scale = parseInt(document.getElementById('calc-scale').value, 10) || 50;
+            const cm = (realM * 100) / scale;
+            document.getElementById('res-cm').textContent = `${cm.toFixed(1)} см`;
+            document.getElementById('res-mm').textContent = `${Math.round(cm * 10)} мм`;
+
+            const x = parseFloat(document.getElementById('calc-x').value) || 0;
+            const y = parseFloat(document.getElementById('calc-y').value) || 0;
+            const z = parseFloat(document.getElementById('calc-z').value) || 0;
+
+            const area = x * y;
+            const vol = area * z;
+            const cap = Math.max(1, Math.floor(area / 2.5));
+            const cost = Math.round((area * 3500) + ((x + y) * 2 * z * 1000));
+
+            document.getElementById('res-area').textContent = `${area.toFixed(1)} м²`;
+            document.getElementById('res-vol').textContent = `${vol.toFixed(1)} м³`;
+            document.getElementById('res-cap').textContent = `${cap} учеников`;
+            document.getElementById('res-cost').textContent = `${cost.toLocaleString('ru-RU')} ₸`;
+        }
+
+        // ==========================================
+        // 6. ИГРА: РЕЖИМ А (3D-СБОРКА) И РЕЖИМ Б (БЛИЦ)
+        // ==========================================
+        const gameBox = document.getElementById('game-canvas-box');
+        const gameCanvas = document.getElementById('game-canvas');
+        const gameCtx = gameCanvas.getContext('2d');
+
+        let gameCam = { yaw: -0.7, pitch: 0.58, scale: 42 };
+        let gameBlocks = [];
+        let gameFaces = [];
+        let gameTool = 'add';
+        let gameLevelIdx = 0;
+
+        const GAME_LEVELS = [
+            {
+                title: 'Уровень 1: Башня маяка',
+                desc: 'Создай 1 блок, вытяни его до высоты ≥ 4 и накрой двускатной крышей из красной черепицы!',
+                check: (blks) => blks.length >= 1 && blks.some(b => b.h >= 3.6 && b.roof && b.roofMat === 'roof')
+            },
+            {
+                title: 'Уровень 2: Эко-дом с газоном',
+                desc: 'Построй дом (высота ≥ 2.5 с крышей) и добавь рядом зелёный блок травы (высота ≤ 1)!',
+                check: (blks) => blks.some(b => b.h >= 2.5 && b.roof) && blks.some(b => b.mat === 'grass' && b.h <= 1.2)
+            },
+            {
+                title: 'Уровень 3: Архитектурный комплекс',
+                desc: 'Собери 3 отдельных блока разной высоты (один из них ≥ 3.5 с крышей) и раскрась в разные цвета!',
+                check: (blks) => blks.length >= 3 && blks.some(b => b.h >= 3.5 && b.roof)
+            }
+        ];
+
+        function switchGameTab(mode) {
+            document.getElementById('game-panel-build').style.display = mode === 'build' ? 'block' : 'none';
+            document.getElementById('game-panel-blitz').style.display = mode === 'blitz' ? 'block' : 'none';
+            document.getElementById('mode-btn-build').classList.toggle('active', mode === 'build');
+            document.getElementById('mode-btn-blitz').classList.toggle('active', mode === 'blitz');
+
+            if (mode === 'build') {
+                requestAnimationFrame(() => {
+                    resizeCanvas(gameCanvas, gameBox);
+                    renderGameScene();
+                });
+            }
+        }
+
+        function setGameTool(t) {
+            gameTool = t;
+            document.querySelectorAll('[data-gtool]').forEach(b => b.classList.toggle('active', b.dataset.gtool === t));
+            const names = {
+                add: 'Добавить блок',
+                up: 'Тяни вверх (+1)',
+                roof: 'Сделать крышу',
+                paint_red: 'Покрасить в черепицу',
+                paint_grass: 'Покрасить в газон',
+                del: 'Удалить блок'
+            };
+            document.getElementById('gbuild-hud').textContent = 'Инструмент: ' + names[t];
+        }
+
+        function renderGameScene() {
+            const w = gameCanvas.width;
+            const h = gameCanvas.height;
+            if (!w || !h) return;
+            gameCtx.clearRect(0, 0, w, h);
+            drawGridAndAxes(gameCtx, gameCam, w, h, 4);
+            gameFaces = render3DBlocks(gameCtx, gameBlocks, null, gameCam, w, h);
+        }
+
+        let isGameOrbit = false;
+        let gameLastMouse = { x: 0, y: 0 };
+
+        gameCanvas.addEventListener('contextmenu', e => e.preventDefault());
+        gameCanvas.addEventListener('pointerdown', e => {
+            const rect = gameCanvas.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            gameLastMouse = { x: e.clientX, y: e.clientY };
+
+            if (e.button === 2) {
+                isGameOrbit = true;
+                return;
+            }
+
+            const hit = findHitBlock(mx, my, gameFaces);
+
+            if (gameTool === 'add') {
+                const { gx, gy } = screenToGround(mx, my, gameCam, gameCanvas.width, gameCanvas.height);
+                gameBlocks.push({
+                    id: Date.now() + Math.random(),
+                    x: Math.max(-3, Math.min(3, Math.round(gx))),
+                    y: Math.max(-3, Math.min(3, Math.round(gy))),
+                    w: 1.8, d: 1.8, h: 1.0, roof: false, mat: 'wood', roofMat: 'concrete'
+                });
+                playTone(540, 'triangle', 0.1);
+            } else if (hit) {
+                if (gameTool === 'up') { hit.h = Math.min(6, hit.h + 1); playTone(640); }
+                if (gameTool === 'roof') { hit.roof = !hit.roof; playTone(720); }
+                if (gameTool === 'paint_red') { hit.roofMat = 'roof'; hit.mat = 'brick'; playTone(600); }
+                if (gameTool === 'paint_grass') { hit.mat = 'grass'; playTone(600); }
+                if (gameTool === 'del') { gameBlocks = gameBlocks.filter(b => b !== hit); playTone(240, 'sawtooth'); }
+            }
+
+            renderGameScene();
+        });
+
+        window.addEventListener('pointermove', e => {
+            if (!isGameOrbit) return;
+            gameCam.yaw += (e.clientX - gameLastMouse.x) * 0.01;
+            gameCam.pitch = Math.max(0.2, Math.min(1.3, gameCam.pitch + (e.clientY - gameLastMouse.y) * 0.008));
+            gameLastMouse = { x: e.clientX, y: e.clientY };
+            renderGameScene();
+        });
+        window.addEventListener('pointerup', () => { isGameOrbit = false; });
+
+        function checkGameBuild() {
+            const lvl = GAME_LEVELS[gameLevelIdx];
+            const fb = document.getElementById('gbuild-feedback');
+            if (lvl.check(gameBlocks)) {
+                playTone(880, 'triangle', 0.25);
+                const stars = '★'.repeat(gameLevelIdx + 1) + '☆'.repeat(2 - gameLevelIdx);
+                document.getElementById('gbuild-stars').textContent = stars;
+
+                if (gameLevelIdx < GAME_LEVELS.length - 1) {
+                    gameLevelIdx++;
+                    fb.textContent = '🎉 Верно! Переходим к следующему чертежу!';
+                    loadGameBuildLevel();
+                } else {
+                    fb.textContent = '🏆 Все 3 чертежа собраны блестяще! Ты мастер 3D-сборки!';
+                }
+            } else {
+                playTone(200, 'sawtooth', 0.2);
+                fb.textContent = '⚠️ Чертёж пока не совпадает с условием. Проверь высоту, крышу и цвет!';
+            }
+        }
+
+        function loadGameBuildLevel() {
+            const lvl = GAME_LEVELS[gameLevelIdx];
+            document.getElementById('gbuild-level').textContent = gameLevelIdx + 1;
+            document.getElementById('gbuild-title').textContent = lvl.title;
+            document.getElementById('gbuild-desc').textContent = lvl.desc;
+            gameBlocks = [];
+            renderGameScene();
+        }
+
+        function resetGameBuildLevel() {
+            gameBlocks = [];
+            document.getElementById('gbuild-feedback').textContent = 'Сцена очищена. Попробуй собрать модель заново.';
+            renderGameScene();
+        }
+
+        // РЕЖИМ Б: ГОРЯЧИЙ БЛИЦ
+        const BLITZ_TASKS = [
+            { text: 'Вытянуть 2D-грань в 3D-объём', key: 'P' },
+            { text: 'Начертить прямоугольное основание', key: 'R' },
+            { text: 'Нарисовать прямую линию / ребро', key: 'L' },
+            { text: 'Переместить объект по осям', key: 'M' },
+            { text: 'Повернуть крышу на нужный угол', key: 'Q' },
+            { text: 'Осмотреть модель со всех сторон', key: 'O' },
+            { text: 'Измерить расстояние и поставить метку', key: 'T' },
+            { text: 'Назначить текстуру дерева или стекла', key: 'B' },
+            { text: 'Синяя вертикальная ось высоты', key: 'Z' }
+        ];
+
+        const BLITZ_BTNS = [
+            { key: 'P', label: 'Тяни/Толкай' },
+            { key: 'R', label: 'Прямоугольник' },
+            { key: 'L', label: 'Линия' },
+            { key: 'M', label: 'Переместить' },
+            { key: 'Q', label: 'Повернуть' },
+            { key: 'O', label: 'Орбита' },
+            { key: 'T', label: 'Рулетка' },
+            { key: 'B', label: 'Заливка' },
+            { key: 'Z', label: 'Ось высоты Z' }
+        ];
+
+        let blitzTimer = null;
+        let blitzSec = 60;
+        let blitzScore = 0;
+        let blitzCombo = 1;
+        let blitzCurrent = null;
+
+        function startBlitz() {
+            blitzSec = 60;
+            blitzScore = 0;
+            blitzCombo = 1;
+
+            document.getElementById('blitz-intro').style.display = 'none';
+            document.getElementById('blitz-over').style.display = 'none';
+            document.getElementById('blitz-active').style.display = 'block';
+
+            const grid = document.getElementById('blitz-options-grid');
+            grid.innerHTML = '';
+            BLITZ_BTNS.forEach(b => {
+                const btn = document.createElement('button');
+                btn.className = 'blitz-btn';
+                btn.innerHTML = `<span>${b.label}</span><kbd class="hotkey-pill">${b.key}</kbd>`;
+                btn.onclick = () => answerBlitz(b.key);
+                grid.appendChild(btn);
+            });
+
+            nextBlitzTask();
+            updateBlitzUI();
+
+            clearInterval(blitzTimer);
+            blitzTimer = setInterval(() => {
+                blitzSec--;
+                updateBlitzUI();
+                if (blitzSec <= 0) finishBlitz();
+            }, 1000);
+        }
+
+        function nextBlitzTask() {
+            blitzCurrent = BLITZ_TASKS[Math.floor(Math.random() * BLITZ_TASKS.length)];
+            document.getElementById('blitz-task-text').textContent = blitzCurrent.text;
+        }
+
+        function answerBlitz(key) {
+            if (!blitzCurrent || blitzSec <= 0) return;
+            const box = document.getElementById('blitz-question-box');
+            if (key === blitzCurrent.key) {
+                playTone(680, 'triangle', 0.1);
+                blitzScore += 100 * blitzCombo;
+                blitzCombo = Math.min(4, blitzCombo + 1);
+                box.style.borderColor = '#10b981';
+                setTimeout(() => box.style.borderColor = '#7dd3fc', 200);
+                nextBlitzTask();
+            } else {
+                playTone(190, 'sawtooth', 0.15);
+                blitzCombo = 1;
+                box.style.borderColor = '#ef4444';
+                setTimeout(() => box.style.borderColor = '#7dd3fc', 250);
+            }
+            updateBlitzUI();
+        }
+
+        function updateBlitzUI() {
+            document.getElementById('blitz-time').textContent = blitzSec;
+            document.getElementById('blitz-combo').textContent = '×' + blitzCombo;
+            document.getElementById('blitz-score').textContent = blitzScore;
+        }
+
+        function finishBlitz() {
+            clearInterval(blitzTimer);
+            playTone(880, 'sine', 0.3);
+            document.getElementById('blitz-active').style.display = 'none';
+            document.getElementById('blitz-over').style.display = 'block';
+            document.getElementById('blitz-final').textContent = blitzScore;
+
+            let rank = 'Стажёр 3D-моделирования';
+            if (blitzScore >= 2200) rank = 'Гранд-Архитектор SketchUp 🏆';
+            else if (blitzScore >= 1200) rank = 'Ведущий 3D-Инженер 🚀';
+            else if (blitzScore >= 500) rank = 'Уверенный проектировщик ⭐';
+            document.getElementById('blitz-rank').textContent = rank;
+        }
+
+        // Единый обработчик горячих клавиш для 3D-студии и игры
+        window.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            const k = e.key.toUpperCase();
+
+            if (document.getElementById('sec-practice').classList.contains('active')) {
+                const map = { R: 'rect', P: 'push', S: 'shrink', L: 'roof', M: 'move', B: 'paint', E: 'erase', O: 'orbit' };
+                if (map[k]) setStudioTool(map[k]);
+            }
+
+            if (document.getElementById('sec-game').classList.contains('active') &&
+                document.getElementById('blitz-active').style.display === 'block') {
+                if (BLITZ_BTNS.some(b => b.key === k)) answerBlitz(k);
+            }
+        });
+
+        // ==========================================
+        // 7. ИТОГОВЫЙ ТЕСТ (6 ВОПРОСОВ)
+        // ==========================================
+        const QUIZ_DATA = [
+            {
+                q: '1. Какой цвет имеет вертикальная ось высоты (ось Z) в SketchUp?',
+                opts: ['Красный', 'Зелёный', 'Синий', 'Оранжевый'],
+                ans: 2,
+                exp: 'Красная ось — X (длина), зелёная — Y (глубина), синяя — Z (высота).'
+            },
+            {
+                q: '2. Какой инструмент превращает плоский 2D-прямоугольник в 3D-объём?',
+                opts: ['Рулетка (T)', 'Тяни / Толкай (P)', 'Заливка (B)', 'Орбита (O)'],
+                ans: 1,
+                exp: 'Инструмент «Тяни/Толкай» (клавиша P) вытягивает или вдавливает любую плоскую грань.'
+            },
+            {
+                q: '3. Что произойдёт, если замкнуть контур из линий в одной плоскости?',
+                opts: ['Линии исчезнут', 'Внутри контура автоматически появится плоская грань', 'Включится 3D-печать', 'Модель сохранится'],
+                ans: 1,
+                exp: 'Замкнутый плоский контур из рёбер в SketchUp автоматически заполняется гранью.'
+            },
+            {
+                q: '4. Какая буква в аббревиатуре STEAM отвечает за расчёт масштаба, площади и объёма?',
+                opts: ['S (Science)', 'A (Art)', 'M (Math)', 'T (Technology)'],
+                ans: 2,
+                exp: 'Math (Математика) отвечает за геометрию, координаты, масштабирование и расчёт объёмов.'
+            },
+            {
+                q: '5. Реальная длина павильона 6 метров. Какой будет длина макета в масштабе 1 : 50?',
+                opts: ['12 сантиметров', '60 сантиметров', '3 сантиметра', '1.2 метра'],
+                ans: 0,
+                exp: '6 метров = 600 см. Делим на 50: 600 / 50 = 12 см (или 120 мм).'
+            },
+            {
+                q: '6. Какая горячая клавиша активирует инструмент «Заливка» для выбора материалов?',
+                opts: ['R', 'P', 'B', 'M'],
+                ans: 2,
+                exp: 'Клавиша B (Bucket — ведёрко) открывает инструмент «Заливка».'
+            }
+        ];
+
+        let qIdx = 0;
+        let qScore = 0;
+        let qLocked = false;
+
+        function renderQuizStep() {
+            qLocked = false;
+            const item = QUIZ_DATA[qIdx];
+            document.getElementById('quiz-step-label').textContent = `Вопрос ${qIdx + 1} из ${QUIZ_DATA.length}`;
+            document.getElementById('quiz-q-text').textContent = item.q;
+            document.getElementById('quiz-explain').style.display = 'none';
+            document.getElementById('quiz-next').style.display = 'none';
+
+            const optsDiv = document.getElementById('quiz-opts');
+            optsDiv.innerHTML = '';
+            item.opts.forEach((txt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt';
+                btn.textContent = `${['A', 'B', 'C', 'D'][i]}) ${txt}`;
+                btn.onclick = () => pickQuizOption(i, btn);
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function pickQuizOption(i, btn) {
+            if (qLocked) return;
+            qLocked = true;
+            const item = QUIZ_DATA[qIdx];
+            const all = document.querySelectorAll('.quiz-opt');
+            all.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === item.ans) b.classList.add('correct');
+                else if (idx === i) b.classList.add('wrong');
+            });
+
+            const exp = document.getElementById('quiz-explain');
+            if (i === item.ans) {
+                qScore++;
+                playTone(680, 'triangle', 0.14);
+                exp.style.background = '#ecfdf5';
+                exp.style.color = '#065f46';
+                exp.innerHTML = `✅ <strong>Верно!</strong> ${item.exp}`;
+            } else {
+                playTone(210, 'sawtooth', 0.16);
+                exp.style.background = '#fef2f2';
+                exp.style.color = '#991b1b';
+                exp.innerHTML = `❌ <strong>Ошибка.</strong> ${item.exp}`;
+            }
+            exp.style.display = 'block';
+
+            const nextBtn = document.getElementById('quiz-next');
+            nextBtn.textContent = qIdx === QUIZ_DATA.length - 1 ? 'Завершить тест 🏆' : 'Следующий вопрос →';
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuizStep() {
+            qIdx++;
+            if (qIdx < QUIZ_DATA.length) {
+                renderQuizStep();
+            } else {
+                document.getElementById('quiz-body').style.display = 'none';
+                document.getElementById('quiz-summary').style.display = 'block';
+                document.getElementById('quiz-res-score').textContent = `${qScore} / ${QUIZ_DATA.length}`;
+                document.getElementById('quiz-res-title').textContent = qScore >= 5 ? 'Отлично! Оценка «5»' : (qScore >= 3 ? 'Хорошо! Оценка «4»' : 'Стоит повторить теорию');
+                document.getElementById('quiz-res-text').textContent = 'Ты прошёл итоговую проверку по 3D-моделированию в SketchUp.';
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            qScore = 0;
+            document.getElementById('quiz-summary').style.display = 'none';
+            document.getElementById('quiz-body').style.display = 'block';
+            renderQuizStep();
+        }
+
+        // ==========================================
+        // 8. ЗАПУСК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderToolsCards();
+            initMaterialsPalette();
+            updateCalculators();
+            renderQuizStep();
+
+            // Отслеживание изменения размеров контейнеров Canvas
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(() => {
+                    resizeCanvas(studioCanvas, studioBox);
+                    renderStudioScene();
+                }).observe(studioBox);
+
+                new ResizeObserver(() => {
+                    resizeCanvas(gameCanvas, gameBox);
+                    renderGameScene();
+                }).observe(gameBox);
+            }
+        });
+    </script>
+</body>
+</html>

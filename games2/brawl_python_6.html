@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brawl Python: Арена Кода (6 класс)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;700&family=Rubik:ital,wght@0,600;0,800;0,900;1,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brawl-bg-dark: #141933;
+            --brawl-bg-card: #222b59;
+            --brawl-yellow: #ffc800;
+            --brawl-yellow-shadow: #c28100;
+            --brawl-blue: #2998ff;
+            --brawl-blue-shadow: #155ba8;
+            --brawl-green: #2ce64b;
+            --brawl-green-shadow: #16942a;
+            --brawl-red: #ff3b5c;
+            --brawl-red-shadow: #a8142e;
+            --brawl-purple: #a335ee;
+            --brawl-purple-shadow: #63139c;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: var(--brawl-bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(41, 152, 255, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(163, 53, 238, 0.28) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 12px, transparent 12px, transparent 24px);
+            color: #ffffff;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Фирменный текст Brawl Stars с обводкой */
+        .brawl-title {
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            text-shadow: 
+                0 3px 0 #000,
+                -2px -2px 0 #000,  
+                2px -2px 0 #000,
+                -2px 2px 0 #000,
+                2px 2px 0 #000,
+                0 6px 12px rgba(0,0,0,0.6);
+        }
+
+        .brawl-stroke-sm {
+            text-shadow: 
+                0 2px 0 #000,
+                -1.5px -1.5px 0 #000,  
+                1.5px -1.5px 0 #000,
+                -1.5px 1.5px 0 #000,
+                1.5px 1.5px 0 #000;
+        }
+
+        /* 3D Аркадные кнопки Brawl Stars */
+        .brawl-btn {
+            position: relative;
+            border: 3px solid #000000;
+            border-radius: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .brawl-btn:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        .brawl-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-yellow {
+            background: linear-gradient(180deg, #ffe033 0%, #ffb700 100%);
+            color: #1c1300;
+            box-shadow: 0 6px 0 var(--brawl-yellow-shadow), 0 8px 15px rgba(0,0,0,0.45);
+        }
+        .btn-yellow:hover:not(:disabled) { filter: brightness(1.07); }
+        .btn-yellow:active:not(:disabled) { box-shadow: 0 2px 0 var(--brawl-yellow-shadow); }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #52b2ff 0%, #1d88f2 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 0 var(--brawl-blue-shadow), 0 8px 15px rgba(0,0,0,0.45);
+        }
+        .btn-blue:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-blue:active:not(:disabled) { box-shadow: 0 2px 0 var(--brawl-blue-shadow); }
+
+        .btn-green {
+            background: linear-gradient(180deg, #4df569 0%, #1ec93b 100%);
+            color: #07290d;
+            box-shadow: 0 6px 0 var(--brawl-green-shadow), 0 8px 15px rgba(0,0,0,0.45);
+        }
+        .btn-green:hover:not(:disabled) { filter: brightness(1.07); }
+        .btn-green:active:not(:disabled) { box-shadow: 0 2px 0 var(--brawl-green-shadow); }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #c55eff 0%, #8e24de 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 0 var(--brawl-purple-shadow), 0 8px 15px rgba(0,0,0,0.45);
+        }
+        .btn-purple:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-purple:active:not(:disabled) { box-shadow: 0 2px 0 var(--brawl-purple-shadow); }
+
+        .btn-red {
+            background: linear-gradient(180deg, #ff637d 0%, #e62243 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 0 var(--brawl-red-shadow), 0 8px 15px rgba(0,0,0,0.45);
+        }
+        .btn-red:active:not(:disabled) { box-shadow: 0 2px 0 var(--brawl-red-shadow); }
+
+        /* Карточки и панели */
+        .brawl-panel {
+            background: linear-gradient(180deg, #27326b 0%, #1a214a 100%);
+            border: 3.5px solid #000000;
+            border-radius: 22px;
+            box-shadow: 0 8px 0 #0b0e24, 0 12px 24px rgba(0,0,0,0.5);
+        }
+
+        .brawler-card {
+            background: linear-gradient(180deg, #2e3b7d 0%, #1c2452 100%);
+            border: 3.5px solid #000000;
+            border-radius: 20px;
+            box-shadow: 0 6px 0 #0b0e24;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .brawler-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .brawler-card.selected {
+            border-color: #ffc800;
+            background: linear-gradient(180deg, #433b8a 0%, #261f5c 100%);
+            box-shadow: 0 0 0 3px #000, 0 0 25px rgba(255, 200, 0, 0.55), 0 7px 0 #8a6400;
+            transform: translateY(-6px) scale(1.03);
+        }
+
+        /* Окно терминала Python */
+        .python-terminal {
+            background-color: #0d1124;
+            border: 3px solid #000;
+            border-radius: 16px;
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.7);
+        }
+
+        /* Варианты ответов */
+        .option-btn {
+            background: linear-gradient(180deg, #324087 0%, #232d63 100%);
+            border: 3px solid #000;
+            border-radius: 15px;
+            box-shadow: 0 5px 0 #0d122e;
+            transition: all 0.12s ease;
+            text-align: left;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #3f50a6 0%, #2d3a7d 100%);
+            transform: translateY(-2px);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0d122e;
+        }
+        .option-btn.correct {
+            background: linear-gradient(180deg, #3de85b 0%, #1cb536 100%) !important;
+            color: #05210a !important;
+            box-shadow: 0 5px 0 #0e6e1e !important;
+        }
+        .option-btn.wrong {
+            background: linear-gradient(180deg, #ff526f 0%, #d41c3b 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 5px 0 #7d0b1e !important;
+        }
+
+        /* Чипы для конструктора и сортировки */
+        .code-chip {
+            background: linear-gradient(180deg, #3b4b9e 0%, #283473 100%);
+            border: 2.5px solid #000;
+            border-radius: 12px;
+            box-shadow: 0 4px 0 #0e1330;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .code-chip:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+        .code-chip:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #0e1330;
+        }
+
+        /* Анимации */
+        @keyframes floatIdle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: floatIdle 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-5">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТУСА (HUD) -->
+    <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 mb-4">
+        <!-- Логотип и текущий ранг -->
+        <div class="flex items-center gap-3">
+            <button onclick="confirmReturnHome()" class="brawl-btn btn-blue px-3 py-2 text-xs sm:text-sm" title="В главное меню">
+                <span>🏠</span> <span class="hidden sm:inline">Меню</span>
+            </button>
+            <div class="bg-[#111630] border-2 border-black rounded-2xl px-3 py-1.5 flex items-center gap-2 shadow-md">
+                <span id="hud-rank-icon" class="text-xl sm:text-2xl">🥉</span>
+                <div>
+                    <div class="text-[10px] uppercase tracking-wider text-blue-300 font-bold leading-none">Ранг бойца</div>
+                    <div id="hud-rank-name" class="text-xs sm:text-sm font-black text-yellow-400 brawl-stroke-sm">БРОНЗА I</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ресурсы: Кубки, Кристаллы, Серия, Звук -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Кубки -->
+            <div class="bg-[#111630] border-2 border-black rounded-2xl px-3 py-1.5 flex items-center gap-1.5 shadow-md" title="Заработанные кубки">
+                <span class="text-lg sm:text-xl">🏆</span>
+                <span id="hud-trophies" class="font-black text-yellow-400 text-sm sm:text-base brawl-stroke-sm">0</span>
+            </div>
+
+            <!-- Кристаллы (Гемы) -->
+            <div class="bg-[#111630] border-2 border-black rounded-2xl px-3 py-1.5 flex items-center gap-1.5 shadow-md" title="Кристаллы знаний (для гаджетов)">
+                <span class="text-lg sm:text-xl">💎</span>
+                <span id="hud-gems" class="font-black text-emerald-400 text-sm sm:text-base brawl-stroke-sm">30</span>
+            </div>
+
+            <!-- Комбо множитель -->
+            <div id="hud-combo-badge" class="hidden bg-gradient-to-r from-orange-500 to-red-600 border-2 border-black rounded-2xl px-2.5 py-1.5 items-center gap-1 shadow-md animate-bounce">
+                <span class="text-sm">🔥</span>
+                <span id="hud-combo-text" class="font-black text-white text-xs sm:text-sm brawl-stroke-sm">x2</span>
+            </div>
+
+            <!-- Кнопка звука -->
+            <button id="sound-toggle-btn" onclick="toggleSound()" class="brawl-btn btn-purple px-3 py-2 text-sm" title="Включить/выключить звук">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР ИГРЫ -->
+    <main class="max-w-5xl w-full mx-auto flex-grow flex flex-col justify-center">
+
+        <!-- ЭКРАН 1: ВЫБОР БОЙЦА И СТАРТ -->
+        <section id="screen-start" class="animate-pop">
+            <div class="text-center mb-6">
+                <div class="inline-block bg-yellow-400 text-black font-black text-xs sm:text-sm px-4 py-1 rounded-full border-2 border-black uppercase tracking-wider mb-2 shadow">
+                    Информатика • 6 класс • Раздел III (СОР 3)
+                </div>
+                <h1 class="text-4xl sm:text-6xl brawl-title text-yellow-400 mb-2">
+                    BRAWL <span class="text-sky-400">PYTHON</span>
+                </h1>
+                <p class="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto font-semibold">
+                    Выбери своего бойца-программиста, сразись в 18 раундах по синтаксису, типам данных, арифметике, линейным алгоритмам и f-строкам!
+                </p>
+            </div>
+
+            <!-- Карточки бойцов -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <!-- Боец 1: Код-Спайк -->
+                <div id="brawler-spike" onclick="selectBrawler('spike')" class="brawler-card selected p-4 flex flex-col items-center text-center relative">
+                    <div class="absolute top-3 right-3 bg-emerald-500 text-black text-[10px] font-black px-2 py-0.5 rounded-lg border-2 border-black uppercase">
+                        Редкий
+                    </div>
+                    <div class="w-24 h-24 mb-2 animate-float flex items-center justify-center">
+                        <!-- SVG Код-Спайк -->
+                        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+                            <circle cx="60" cy="65" r="42" fill="#2ce64b" stroke="#000" stroke-width="5"/>
+                            <!-- Колючки -->
+                            <polygon points="60,10 52,26 68,26" fill="#2ce64b" stroke="#000" stroke-width="4"/>
+                            <polygon points="20,40 33,34 30,48" fill="#2ce64b" stroke="#000" stroke-width="4"/>
+                            <polygon points="100,40 87,34 90,48" fill="#2ce64b" stroke="#000" stroke-width="4"/>
+                            <!-- Цветок-скобка на голове -->
+                            <circle cx="60" cy="22" r="9" fill="#ff3b5c" stroke="#000" stroke-width="3.5"/>
+                            <circle cx="60" cy="22" r="3.5" fill="#ffc800"/>
+                            <!-- Глаза и рот Спайка -->
+                            <circle cx="46" cy="58" r="6" fill="#000"/>
+                            <circle cx="74" cy="58" r="6" fill="#000"/>
+                            <circle cx="44" cy="56" r="2" fill="#fff"/>
+                            <circle cx="72" cy="56" r="2" fill="#fff"/>
+                            <ellipse cx="60" cy="76" rx="10" ry="12" fill="#000"/>
+                            <!-- Жилетка -->
+                            <path d="M 28 88 Q 60 102 92 88 L 86 105 Q 60 115 34 105 Z" fill="#a335ee" stroke="#000" stroke-width="4"/>
+                            <text x="60" y="102" font-family="monospace" font-weight="bold" font-size="13" fill="#ffc800" text-anchor="middle">&lt;/&gt;</text>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-emerald-400 brawl-stroke-sm">КОД-СПАЙК</h3>
+                    <p class="text-xs text-blue-200 mt-1 mb-3">Мастер синтаксиса и экранирования. Молчалив, но пишет идеальный код без единой ошибки!</p>
+                    <div class="mt-auto w-full bg-[#131836] border-2 border-black rounded-xl p-2 text-xs">
+                        <span class="text-yellow-400 font-extrabold">⭐ Пассивка:</span> +10 стартовых кристаллов (💎) для гаджетов!
+                    </div>
+                </div>
+
+                <!-- Боец 2: Пайтон-Ворон -->
+                <div id="brawler-crow" onclick="selectBrawler('crow')" class="brawler-card p-4 flex flex-col items-center text-center relative">
+                    <div class="absolute top-3 right-3 bg-yellow-400 text-black text-[10px] font-black px-2 py-0.5 rounded-lg border-2 border-black uppercase">
+                        Легендарный
+                    </div>
+                    <div class="w-24 h-24 mb-2 animate-float flex items-center justify-center" style="animation-delay: 0.4s;">
+                        <!-- SVG Пайтон-Ворон -->
+                        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+                            <!-- Голова -->
+                            <circle cx="60" cy="62" r="40" fill="#2b324a" stroke="#000" stroke-width="5"/>
+                            <!-- Хохолок -->
+                            <polygon points="45,25 58,8 65,24 78,12 75,28" fill="#2b324a" stroke="#000" stroke-width="4"/>
+                            <!-- Брови и глаза -->
+                            <polygon points="34,52 52,58 36,62" fill="#fff" stroke="#000" stroke-width="2.5"/>
+                            <polygon points="86,52 68,58 84,62" fill="#fff" stroke="#000" stroke-width="2.5"/>
+                            <!-- Клюв -->
+                            <polygon points="48,66 72,66 60,86" fill="#ffc800" stroke="#000" stroke-width="4"/>
+                            <!-- Куртка с символом Python -->
+                            <path d="M 25 90 Q 60 100 95 90 L 90 110 L 30 110 Z" fill="#1e2233" stroke="#000" stroke-width="4"/>
+                            <text x="60" y="105" font-family="monospace" font-weight="bold" font-size="13" fill="#38bdf8" text-anchor="middle">PY // %</text>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-sky-400 brawl-stroke-sm">ПАЙТОН-ВОРОН</h3>
+                    <p class="text-xs text-blue-200 mt-1 mb-3">Молниеносный хакер формул и алгоритмов. Бьёт точно в цель с операциями //, % и **.</p>
+                    <div class="mt-auto w-full bg-[#131836] border-2 border-black rounded-xl p-2 text-xs">
+                        <span class="text-yellow-400 font-extrabold">⭐ Пассивка:</span> +2 бонусных кубка за каждый правильный ответ!
+                    </div>
+                </div>
+
+                <!-- Боец 3: Скрипт-Шелли -->
+                <div id="brawler-shelly" onclick="selectBrawler('shelly')" class="brawler-card p-4 flex flex-col items-center text-center relative">
+                    <div class="absolute top-3 right-3 bg-purple-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg border-2 border-black uppercase">
+                        Стартовый
+                    </div>
+                    <div class="w-24 h-24 mb-2 animate-float flex items-center justify-center" style="animation-delay: 0.8s;">
+                        <!-- SVG Скрипт-Шелли -->
+                        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+                            <!-- Волосы фиолетовые -->
+                            <circle cx="60" cy="58" r="43" fill="#a335ee" stroke="#000" stroke-width="5"/>
+                            <!-- Лицо -->
+                            <circle cx="60" cy="66" r="30" fill="#ffcca8" stroke="#000" stroke-width="4"/>
+                            <!-- Повязка -->
+                            <rect x="26" y="42" width="68" height="11" rx="5" fill="#ffc800" stroke="#000" stroke-width="3.5"/>
+                            <!-- Глаза -->
+                            <circle cx="48" cy="64" r="5" fill="#000"/>
+                            <circle cx="72" cy="64" r="5" fill="#000"/>
+                            <circle cx="47" cy="62" r="1.8" fill="#fff"/>
+                            <circle cx="71" cy="62" r="1.8" fill="#fff"/>
+                            <!-- Улыбка -->
+                            <path d="M 48 78 Q 60 88 72 78" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Пластырь -->
+                            <rect x="73" y="70" width="11" height="5" rx="2" transform="rotate(-20 73 70)" fill="#f59e0b" stroke="#000" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-black text-purple-400 brawl-stroke-sm">СКРИПТ-ШЕЛЛИ</h3>
+                    <p class="text-xs text-blue-200 mt-1 mb-3">Королева f-строк и ввода данных! Пробивает любую задачу супер-выстрелом <code class="text-yellow-300">print()</code>.</p>
+                    <div class="mt-auto w-full bg-[#131836] border-2 border-black rounded-xl p-2 text-xs">
+                        <span class="text-yellow-400 font-extrabold">⭐ Пассивка:</span> +1 дополнительный щит жизни (4 ❤️ вместо 3)!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Темы, включенные в СОР 3 -->
+            <div class="brawl-panel p-4 mb-6">
+                <div class="text-xs uppercase font-black text-yellow-400 tracking-wider mb-2.5 flex items-center gap-2">
+                    <span>🎯</span> Программа испытаний (Цели обучения 6 класса):
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs font-bold">
+                    <div class="bg-[#131836] border-2 border-black rounded-xl p-2.5">
+                        <div class="text-emerald-400 font-black">1. Синтаксис (6.3.1.1)</div>
+                        <div class="text-blue-200 text-[11px] mt-0.5">Экранирование \n, \t, \', \", \\</div>
+                    </div>
+                    <div class="bg-[#131836] border-2 border-black rounded-xl p-2.5">
+                        <div class="text-sky-400 font-black">2. Типы данных (6.2.1.1)</div>
+                        <div class="text-blue-200 text-[11px] mt-0.5">str, int, float, bool и переменные</div>
+                    </div>
+                    <div class="bg-[#131836] border-2 border-black rounded-xl p-2.5">
+                        <div class="text-yellow-400 font-black">3. Арифметика (6.3.1.2)</div>
+                        <div class="text-blue-200 text-[11px] mt-0.5">+, -, *, /, //, %, ** и формулы</div>
+                    </div>
+                    <div class="bg-[#131836] border-2 border-black rounded-xl p-2.5">
+                        <div class="text-orange-400 font-black">4. Алгоритмы (6.3.2.1)</div>
+                        <div class="text-blue-200 text-[11px] mt-0.5">Линейные алгоритмы в Python</div>
+                    </div>
+                    <div class="bg-[#131836] border-2 border-black rounded-xl p-2.5">
+                        <div class="text-purple-400 font-black">5. Ввод/вывод СОР 3</div>
+                        <div class="text-blue-200 text-[11px] mt-0.5">input() и f-strings (6.3.1.3-4)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопка В БОЙ -->
+            <div class="text-center">
+                <button onclick="startBattle(false)" class="brawl-btn btn-yellow text-xl sm:text-2xl px-10 py-4 tracking-wide">
+                    <span>⚔️</span> В БОЙ! (18 РАУНДОВ)
+                </button>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2: АРЕНА СРАЖЕНИЯ (ИГРОВОЙ ПРОЦЕСС) -->
+        <section id="screen-game" class="hidden">
+            <!-- Верхняя полоса боя: Жизни, Прогресс раундов, Тема -->
+            <div class="brawl-panel p-3 sm:p-4 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <!-- Жизни (щиты) -->
+                    <div class="flex items-center gap-1.5" id="lives-container" title="Запас прочности бойца">
+                        <!-- Заполняется через JS -->
+                    </div>
+
+                    <!-- Номер раунда и тема -->
+                    <div class="text-center">
+                        <span id="topic-badge" class="bg-purple-600 border-2 border-black text-white text-[11px] sm:text-xs font-black px-3 py-1 rounded-full uppercase tracking-wide">
+                            Тема 1: Синтаксис
+                        </span>
+                    </div>
+
+                    <!-- Счетчик вопросов -->
+                    <div class="font-black text-sm sm:text-base text-yellow-400 brawl-stroke-sm">
+                        Раунд <span id="q-current">1</span> / <span id="q-total">18</span>
+                    </div>
+                </div>
+
+                <!-- Шкала прогресса боя -->
+                <div class="w-full h-4 bg-[#0d1124] border-2 border-black rounded-full overflow-hidden p-0.5">
+                    <div id="battle-progress-bar" class="h-full bg-gradient-to-r from-yellow-400 via-amber-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- Основная карточка задания -->
+            <div id="question-card" class="brawl-panel p-4 sm:p-6 mb-4 relative">
+                <!-- Заголовок вопроса + Кнопка Гаджет -->
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+                    <div>
+                        <div id="q-goal-code" class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-1">
+                            Цель обучения: 6.3.1.1
+                        </div>
+                        <h2 id="q-prompt" class="text-lg sm:text-2xl font-extrabold text-white leading-snug">
+                            Текст вопроса загружается...
+                        </h2>
+                    </div>
+
+                    <!-- Кнопка Гаджет-подсказка -->
+                    <button id="gadget-btn" onclick="useGadget()" class="brawl-btn btn-green px-3.5 py-2 text-xs sm:text-sm shrink-0 self-start">
+                        <span>⚡</span> Гаджет (<span id="gadget-cost">10</span>💎)
+                    </button>
+                </div>
+
+                <!-- Блок шпаргалки (появляется при активации гаджета) -->
+                <div id="gadget-box" class="hidden mb-4 bg-emerald-950/90 border-2 border-emerald-400 rounded-2xl p-3.5 text-sm text-emerald-100 animate-pop">
+                    <div class="font-black text-emerald-400 uppercase text-xs mb-1 flex items-center gap-1.5">
+                        <span>⚡</span> Шпаргалка активирована:
+                    </div>
+                    <div id="gadget-text" class="leading-relaxed"></div>
+                </div>
+
+                <!-- Блок кода Python (если есть в задании) -->
+                <div id="code-block-container" class="hidden mb-5">
+                    <div class="python-terminal p-3.5 sm:p-4 relative">
+                        <div class="flex items-center gap-1.5 mb-2 border-b border-slate-800 pb-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                            <span class="text-[11px] text-slate-400 code-font ml-2">main.py — Python 3</span>
+                        </div>
+                        <pre id="q-code" class="code-font text-sm sm:text-base text-emerald-300 overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+                    </div>
+                </div>
+
+                <!-- ЗОНА ИНТЕРАКТИВА (зависит от типа вопроса: choice / input / builder / order) -->
+                <div id="interactive-area"></div>
+
+                <!-- Панель обратной связи (после ответа) -->
+                <div id="feedback-panel" class="hidden mt-5 rounded-2xl border-3 border-black p-4 animate-pop">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-avatar" class="w-12 h-12 rounded-xl bg-[#131836] border-2 border-black flex items-center justify-center text-2xl shrink-0">
+                            🌵
+                        </div>
+                        <div class="flex-grow">
+                            <div id="feedback-title" class="text-lg sm:text-xl font-black uppercase brawl-stroke-sm mb-1">
+                                СУПЕР УДАР! ВЕРНО!
+                            </div>
+                            <p id="feedback-brawler-quote" class="text-xs sm:text-sm italic text-yellow-200 font-bold mb-1.5">
+                                «Точно в цель!»
+                            </p>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm text-white/95 leading-relaxed bg-black/25 p-2.5 rounded-xl">
+                                Объяснение...
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-right">
+                        <button id="next-btn" onclick="nextQuestion()" class="brawl-btn btn-yellow px-6 py-3 text-base">
+                            ДАЛЬШЕ ➔
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 3: ИТОГИ БОЯ (СОР 3) -->
+        <section id="screen-results" class="hidden animate-pop">
+            <div class="brawl-panel p-5 sm:p-8 text-center">
+                <div id="result-badge" class="inline-block bg-yellow-400 text-black font-black text-xs sm:text-sm px-4 py-1 rounded-full border-2 border-black uppercase mb-2">
+                    Итоги боя • СОР 3 завершён!
+                </div>
+                <h2 id="result-headline" class="text-3xl sm:text-5xl brawl-title text-yellow-400 mb-2">
+                    ПОБЕДА НА АРЕНЕ!
+                </h2>
+                <p id="result-subtext" class="text-blue-200 text-sm sm:text-base mb-6">
+                    Отличная работа! Ты доказал, что владеешь основами Python на уровне настоящего мастера.
+                </p>
+
+                <!-- Главные награды -->
+                <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto mb-6">
+                    <div class="bg-[#131836] border-3 border-black rounded-2xl p-3">
+                        <div class="text-2xl sm:text-3xl mb-1">🏆</div>
+                        <div class="text-[11px] text-blue-300 uppercase font-bold">Кубки</div>
+                        <div id="res-trophies" class="text-xl sm:text-2xl font-black text-yellow-400 brawl-stroke-sm">+0</div>
+                    </div>
+                    <div class="bg-[#131836] border-3 border-black rounded-2xl p-3">
+                        <div class="text-2xl sm:text-3xl mb-1" id="res-rank-icon">🥇</div>
+                        <div class="text-[11px] text-blue-300 uppercase font-bold">Итоговый ранг</div>
+                        <div id="res-rank-name" class="text-sm sm:text-lg font-black text-sky-400 brawl-stroke-sm">ЗОЛОТО</div>
+                    </div>
+                    <div class="bg-[#131836] border-3 border-black rounded-2xl p-3">
+                        <div class="text-2xl sm:text-3xl mb-1">🎯</div>
+                        <div class="text-[11px] text-blue-300 uppercase font-bold">Точность СОР</div>
+                        <div id="res-accuracy" class="text-xl sm:text-2xl font-black text-emerald-400 brawl-stroke-sm">100%</div>
+                    </div>
+                </div>
+
+                <!-- Детализация по 5 темам программы 6 класса -->
+                <div class="bg-[#131836] border-3 border-black rounded-2xl p-4 max-w-2xl mx-auto mb-6 text-left">
+                    <h3 class="text-sm font-black uppercase text-yellow-400 tracking-wider mb-3 flex items-center gap-2">
+                        <span>📊</span> Статистика по целям обучения (6 класс):
+                    </h3>
+                    <div id="topics-breakdown" class="space-y-3">
+                        <!-- Заполняется через JS -->
+                    </div>
+                </div>
+
+                <!-- Кнопки действий -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button id="retry-mistakes-btn" onclick="startBattle(true)" class="hidden brawl-btn btn-red px-6 py-3.5 text-sm sm:text-base">
+                        <span>🔥</span> Тренировать ошибки (<span id="mistakes-count">0</span>)
+                    </button>
+                    <button onclick="startBattle(false)" class="brawl-btn btn-yellow px-7 py-3.5 text-sm sm:text-base">
+                        <span>🔄</span> Играть заново
+                    </button>
+                    <button onclick="returnHome()" class="brawl-btn btn-blue px-6 py-3.5 text-sm sm:text-base">
+                        <span>🦸</span> Сменить бойца
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ ВЫХОДА (без alert/confirm) -->
+    <div id="exit-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+        <div class="brawl-panel max-w-sm w-full p-6 text-center animate-pop">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 class="text-xl font-black text-yellow-400 brawl-stroke-sm mb-2">ПОКИНУТЬ АРЕНУ?</h3>
+            <p class="text-sm text-blue-100 mb-5">Прогресс текущего боя будет потерян. Вернуться к выбору бойца?</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeExitModal()" class="brawl-btn btn-green px-5 py-2.5 text-sm">Остаться</button>
+                <button onclick="returnHome()" class="brawl-btn btn-red px-5 py-2.5 text-sm">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer class="max-w-5xl w-full mx-auto text-center text-[11px] text-blue-300/70 mt-4 pb-1">
+        Brawl Python • Обучающий тренажёр по информатике (6 класс, Раздел III: Python)
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. ЗВУКОВОЙ ДВИЖОК (WEB AUDIO API — БЕЗ ВНЕШНИХ ФАЙЛОВ)
+           ========================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                initAudio();
+                playTone(523.25, 'sine', 0.1, 0.15);
+            }
+        }
+
+        function playTone(freq, type, duration, volume = 0.15, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {
+                // Игнорируем ограничения автовоспроизведения до клика
+            }
+        }
+
+        const SFX = {
+            click: () => playTone(600, 'triangle', 0.08, 0.12),
+            select: () => {
+                playTone(440, 'triangle', 0.09, 0.14, 0);
+                playTone(660, 'triangle', 0.12, 0.14, 0.06);
+            },
+            correct: () => {
+                playTone(523.25, 'triangle', 0.12, 0.18, 0);     // C5
+                playTone(659.25, 'triangle', 0.12, 0.18, 0.08);  // E5
+                playTone(783.99, 'triangle', 0.14, 0.18, 0.16);  // G5
+                playTone(1046.50, 'sine', 0.28, 0.2, 0.24);      // C6
+            },
+            wrong: () => {
+                playTone(240, 'sawtooth', 0.18, 0.16, 0);
+                playTone(175, 'sawtooth', 0.28, 0.18, 0.14);
+            },
+            gadget: () => {
+                playTone(880, 'sine', 0.08, 0.15, 0);
+                playTone(1174.66, 'sine', 0.08, 0.15, 0.07);
+                playTone(1567.98, 'sine', 0.18, 0.15, 0.14);
+            },
+            victory: () => {
+                const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const times = [0, 0.12, 0.24, 0.36, 0.52, 0.66];
+                notes.forEach((n, i) => playTone(n, 'triangle', 0.22, 0.2, times[i]));
+            }
+        };
+
+        /* ==========================================================================
+           2. ДАННЫЕ БОЙЦОВ И РАНГОВ
+           ========================================================================== */
+        const BRAWLERS = {
+            spike: {
+                id: 'spike',
+                name: 'Код-Спайк',
+                emoji: '🌵',
+                bonusGems: 10,
+                bonusTrophies: 0,
+                maxLives: 3,
+                winQuotes: [
+                    '«...!» (Спайк показывает палец вверх — код скомпилировался чисто!)',
+                    '«🌵✨» (Ни одной синтаксической колючки! Идеально!)',
+                    '«...!!» (Спайк улыбается — ты настоящий мастер Python!)'
+                ],
+                loseQuotes: [
+                    '«🌵💧» (Спайк грустно вздыхает — проверь кавычки и знаки!)',
+                    '«...» (Ничего страшного, даже у кактусов бывают баги!)'
+                ]
+            },
+            crow: {
+                id: 'crow',
+                name: 'Пайтон-Ворон',
+                emoji: '🦅',
+                bonusGems: 0,
+                bonusTrophies: 2,
+                maxLives: 3,
+                winQuotes: [
+                    '«Кар-р! Прямо в яблочко, юный хакер!»',
+                    '«Скорость и точность — вот стиль настоящего Ворона!»',
+                    '«Ни один баг не уйдёт от моего взгляда!»'
+                ],
+                loseQuotes: [
+                    '«Эй, аккуратнее с операторами! В следующий раз точно попадём!»',
+                    '«Кар-р... Ловушка в коде! Прочитай разбор и летим дальше!»'
+                ]
+            },
+            shelly: {
+                id: 'shelly',
+                name: 'Скрипт-Шелли',
+                emoji: '🤠',
+                bonusGems: 0,
+                bonusTrophies: 0,
+                maxLives: 4,
+                winQuotes: [
+                    '«Бум! Супер-выстрел прямо в цель!»',
+                    '«Вот это мощь! Твой код работает как часы!»',
+                    '«Ха-ха! Никто не остановит нашу команду!»'
+                ],
+                loseQuotes: [
+                    '«Упс! Промахнулись, но у нас ещё есть щиты!»',
+                    '«Не сдавайся! Перезаряжаем мозги и идём дальше!»'
+                ]
+            }
+        };
+
+        const RANKS = [
+            { min: 0,   name: 'БРОНЗА I',    icon: '🥉' },
+            { min: 30,  name: 'СЕРЕБРО II',  icon: '🥈' },
+            { min: 70,  name: 'ЗОЛОТО III',  icon: '🥇' },
+            { min: 115, name: 'АЛМАЗ II',    icon: '💎' },
+            { min: 160, name: 'МИФИК I',     icon: '🔮' },
+            { min: 205, name: 'ЛЕГЕНДА ⭐',  icon: '👑' }
+        ];
+
+        /* ==========================================================================
+           3. БАЗА ЗАДАНИЙ (18 ЗАДАНИЙ ПО ВСЕМ 5 ТЕМАМ ПРОГРАММЫ 6 КЛАССА)
+           ========================================================================== */
+        const QUESTIONS = [
+            // --- ТЕМА 1: Алфавит языка. Синтаксис (6.3.1.1) ---
+            {
+                id: 1,
+                topicKey: 'syntax',
+                topicName: '1. Синтаксис',
+                goal: 'Цель 6.3.1.1: Экранированные последовательности (\\n)',
+                type: 'choice',
+                prompt: 'Что выведет на экран эта команда в Python?',
+                code: 'print("Бравл\\nСтарс")',
+                options: [
+                    { text: 'Бравл\\nСтарс (в одну строку)', isCorrect: false },
+                    { text: 'Бравл\nСтарс (в две строки)', isCorrect: true, multiline: true },
+                    { text: 'Бравл Старс (через пробел)', isCorrect: false },
+                    { text: 'Ошибку SyntaxError', isCorrect: false }
+                ],
+                gadget: 'Символ \\n (от английского New line) означает перенос курсора на новую строку.',
+                explanation: 'Последовательность \\n внутри строки не печатается как текст, а переносит слово «Старс» на новую строку!'
+            },
+            {
+                id: 2,
+                topicKey: 'syntax',
+                topicName: '1. Синтаксис',
+                goal: 'Цель 6.3.1.1: Экранирование кавычек и обратного слэша',
+                type: 'choice',
+                prompt: 'Какая строка правильно выведет сообщение: Боец "Ворон" выбрал путь C:\\Games',
+                code: null,
+                options: [
+                    { text: 'print("Боец "Ворон" выбрал путь C:\\Games")', isCorrect: false },
+                    { text: 'print("Боец \\"Ворон\\" выбрал путь C:\\\\Games")', isCorrect: true },
+                    { text: 'print("Боец /"Ворон/" выбрал путь C:/Games")', isCorrect: false },
+                    { text: 'print(\'Боец "Ворон" выбрал путь C:\\Games\')', isCorrect: false }
+                ],
+                gadget: 'Чтобы напечатать двойные кавычки внутри двойных, пиши \\". Чтобы напечатать один обратный слэш \\, его нужно удвоить: \\\\.',
+                explanation: 'Внутри двойных кавычек кавычки вокруг слова «Ворон» экранируются как \\", а одиночный обратный слэш в пути C:\\Games записывается как \\\\.'
+            },
+            {
+                id: 3,
+                topicKey: 'syntax',
+                topicName: '1. Синтаксис',
+                goal: 'Цель 6.3.1.1: Вывод кавычек \' и табуляции \\t',
+                type: 'choice',
+                prompt: 'Что появится в консоли после запуска этого кода?',
+                code: 'print(\'Имя:\\t\\\'Спайк\\\'\')',
+                options: [
+                    { text: 'Имя:    \'Спайк\' (с отступом табуляции и одинарными кавычками)', isCorrect: true },
+                    { text: 'Имя:\\t\'Спайк\'', isCorrect: false },
+                    { text: 'Имя: "Спайк" на новой строке', isCorrect: false },
+                    { text: 'Ошибка: нельзя ставить слэш перед кавычкой', isCorrect: false }
+                ],
+                gadget: '\\t — это горизонтальная табуляция (большой отступ), а \\\' позволяет вывести одинарную кавычку внутри одинарных кавычек.',
+                explanation: '\\t добавляет отступ табуляции после слова «Имя:», а \\\' выводит одинарные кавычки вокруг имени «Спайк».'
+            },
+
+            // --- ТЕМА 2: Типы данных (6.2.1.1) ---
+            {
+                id: 4,
+                topicKey: 'types',
+                topicName: '2. Типы данных',
+                goal: 'Цель 6.2.1.1: Определение типов str, int, float, bool',
+                type: 'choice',
+                prompt: 'Какой тип данных хранится в переменной speed?',
+                code: 'brawler = "Леон"\ntrophies = 550\nspeed = 7.5\nis_legendary = True',
+                options: [
+                    { text: 'int (целое число)', isCorrect: false },
+                    { text: 'str (строка)', isCorrect: false },
+                    { text: 'float (вещественное / дробное число)', isCorrect: true },
+                    { text: 'bool (логический тип)', isCorrect: false }
+                ],
+                gadget: 'int — целые числа (550), float — числа с точкой (7.5), str — текст в кавычках ("Леон"), bool — True или False.',
+                explanation: 'Значение 7.5 записано с десятичной точкой, поэтому в Python оно относится к вещественному типу float.'
+            },
+            {
+                id: 5,
+                topicKey: 'types',
+                topicName: '2. Типы данных',
+                goal: 'Цель 6.2.1.1: Присваивание и переопределение переменных',
+                type: 'choice',
+                prompt: 'В Python тип переменной может меняться при переопределении. Какой тип и значение будут у переменной power в конце программы?',
+                code: 'power = 10\npower = power + 5\npower = "Максимум"',
+                options: [
+                    { text: '15, тип int', isCorrect: false },
+                    { text: '"Максимум", тип str', isCorrect: true },
+                    { text: '"15Максимум", тип str', isCorrect: false },
+                    { text: 'Ошибка: нельзя записать текст в числовую переменную', isCorrect: false }
+                ],
+                gadget: 'Переменная — как коробка: новое присваивание (=) полностью заменяет старое содержимое и его тип.',
+                explanation: 'Сначала power равнялась 10 (int), затем 15 (int), но в 3-й строке ей присвоили строку "Максимум" — теперь её тип str!'
+            },
+            {
+                id: 6,
+                topicKey: 'types',
+                topicName: '2. Типы данных',
+                goal: 'Цель 6.2.1.1: Различие между строкой и числом',
+                type: 'choice',
+                prompt: 'Что выведет программа на экран? Внимательно посмотри на кавычки!',
+                code: 'a = "15"\nb = "25"\nprint(a + b)',
+                options: [
+                    { text: '40', isCorrect: false },
+                    { text: '1525', isCorrect: true },
+                    { text: '15 + 25', isCorrect: false },
+                    { text: 'Ошибку TypeError', isCorrect: false }
+                ],
+                gadget: 'Если числа взяты в кавычки ("15"), Python считает их текстом (тип str). Знак + склеивает строки!',
+                explanation: 'Переменные a и b имеют тип str (строки). Операция + для строк выполняет склеивание (конкатенацию): "15" + "25" = "1525".'
+            },
+            {
+                id: 7,
+                topicKey: 'types',
+                topicName: '2. Типы данных',
+                goal: 'Цель 6.2.1.1: Логический тип bool',
+                type: 'choice',
+                prompt: 'Какое значение относится к логическому типу данных bool в Python?',
+                code: null,
+                options: [
+                    { text: '"True" (в кавычках)', isCorrect: false },
+                    { text: 'False (с большой буквы, без кавычек)', isCorrect: true },
+                    { text: 'true (с маленькой буквы)', isCorrect: false },
+                    { text: '10.0', isCorrect: false }
+                ],
+                gadget: 'В Python логический тип bool имеет только два значения: True (Истина) и False (Ложь) — обязательно с заглавной буквы и без кавычек.',
+                explanation: 'False без кавычек и с заглавной буквы — это логическое значение типа bool. Если добавить кавычки, это станет строкой str.'
+            },
+
+            // --- ТЕМА 3: Правила записи арифметических выражений (6.3.1.2) ---
+            {
+                id: 8,
+                topicKey: 'math',
+                topicName: '3. Арифметика',
+                goal: 'Цель 6.3.1.2: Целочисленное деление (//) и остаток (%)',
+                type: 'input',
+                prompt: 'У игрока 23 кристалла. Один мегаящик стоит 5 кристаллов. Сколько кристаллов ОСТАНЕТСЯ у игрока после покупки максимума ящиков? Введи число, которое выведет код:',
+                code: 'gems = 23\nprice = 5\nleft = gems % price\nprint(left)',
+                placeholder: 'Введи число...',
+                correctAnswers: ['3'],
+                gadget: 'Оператор % находит остаток от деления. Раздели 23 на 5 с остатком: 23 = 5 * 4 + остаток.',
+                explanation: '23 // 5 = 4 ящика можно купить (это 20 кристаллов), а остаток 23 % 5 равен 3 кристаллам!'
+            },
+            {
+                id: 9,
+                topicKey: 'math',
+                topicName: '3. Арифметика',
+                goal: 'Цель 6.3.1.2: Целочисленное деление (//) и степень (**)',
+                type: 'input',
+                prompt: 'Вычисли значение переменной result и впиши ответ (только число):',
+                code: 'result = 2 ** 3 + 17 // 5\nprint(result)',
+                placeholder: 'Например: 10',
+                correctAnswers: ['11'],
+                gadget: '** — это возведение в степень (2 ** 3 = 2 * 2 * 2 = 8). // — деление нацело без дробной части (17 // 5 = 3).',
+                explanation: '2 ** 3 равно 8. Целочисленное деление 17 // 5 даёт 3 (пятёрка помещается в 17 три раза). Складываем: 8 + 3 = 11.'
+            },
+            {
+                id: 10,
+                topicKey: 'math',
+                topicName: '3. Арифметика',
+                goal: 'Цель 6.3.1.2: Запись математических выражений на Python',
+                type: 'choice',
+                prompt: 'Как правильно записать на языке Python математическую формулу расчёта супер-атаки?',
+                code: 'Формула:  (a + b)² / (2 · c)',
+                options: [
+                    { text: '(a + b)^2 / 2c', isCorrect: false },
+                    { text: '(a + b) ** 2 / (2 * c)', isCorrect: true },
+                    { text: 'a + b ** 2 / 2 * c', isCorrect: false },
+                    { text: '(a + b) * 2 // (2 * c)', isCorrect: false }
+                ],
+                gadget: 'В Python нельзя пропускать знак умножения * между 2 и c, степень пишется как **, а знаменатель 2 * c нужно взять в скобки!',
+                explanation: 'Квадрат суммы записывается как (a + b) ** 2, а весь знаменатель (2 * c) берётся в скобки, чтобы деление выполнилось на всё произведение.'
+            },
+            {
+                id: 11,
+                topicKey: 'math',
+                topicName: '3. Арифметика',
+                goal: 'Цель 6.3.1.2: Различие между / и //',
+                type: 'choice',
+                prompt: 'Что выведет на экран выражение print(10 / 2) в Python 3?',
+                code: 'print(10 / 2)',
+                options: [
+                    { text: '5 (целое число int)', isCorrect: false },
+                    { text: '5.0 (вещественное число float)', isCorrect: true },
+                    { text: '0 (остаток)', isCorrect: false },
+                    { text: '2', isCorrect: false }
+                ],
+                gadget: 'Обычное деление / в Python ВСЕГДА возвращает дробное число (float) с точкой, даже если делится нацело!',
+                explanation: 'Оператор / выполняет обычное деление и всегда даёт результат типа float: 10 / 2 = 5.0 (а 10 // 2 дало бы целое 5).'
+            },
+
+            // --- ТЕМА 4: Линейные алгоритмы на языке Python (6.3.2.1) ---
+            {
+                id: 12,
+                topicKey: 'algo',
+                topicName: '4. Алгоритмы',
+                goal: 'Цель 6.3.2.1: Трассировка линейного алгоритма',
+                type: 'input',
+                prompt: 'Проследи за выполнением линейного алгоритма шаг за шагом. Какое число выведет программа в конце?',
+                code: 'hp = 100\ndamage = 35\nhp = hp - damage\nhp = hp + 15\nprint(hp)',
+                placeholder: 'Введи итоговое hp...',
+                correctAnswers: ['80'],
+                gadget: 'Выполняй команды строго сверху вниз: сначала вычти урон из 100, затем прибавь 15 аптечкой.',
+                explanation: 'Шаг 1: hp = 100. Шаг 2: damage = 35. Шаг 3: hp = 100 - 35 = 65. Шаг 4: hp = 65 + 15 = 80.'
+            },
+            {
+                id: 13,
+                topicKey: 'algo',
+                topicName: '4. Алгоритмы',
+                goal: 'Цель 6.3.2.1: Составление линейного алгоритма',
+                type: 'order',
+                prompt: 'Собери линейный алгоритм подсчёта общих кубков в правильном порядке (нажимай на строки по очереди сверху вниз):',
+                code: null,
+                lines: [
+                    'solo = 120',
+                    'duo = 80',
+                    'total = solo + duo',
+                    'print(total)'
+                ],
+                gadget: 'В линейном алгоритме сначала задаются исходные данные (solo и duo), потом вычисляется сумма (total), и в самом конце выводится результат print().',
+                explanation: 'Нельзя вывести или сложить переменные раньше, чем мы присвоим им значения! Правильный порядок: задать solo и duo → вычислить total → вывести print(total).'
+            },
+            {
+                id: 14,
+                topicKey: 'algo',
+                topicName: '4. Алгоритмы',
+                goal: 'Цель 6.3.2.1: Обмен значений в линейном алгоритме',
+                type: 'choice',
+                prompt: 'Чему будет равно значение переменной b после выполнения этого линейного алгоритма?',
+                code: 'a = 4\nb = 9\na = a + b\nb = a - b\na = a - b\nprint(b)',
+                options: [
+                    { text: '9', isCorrect: false },
+                    { text: '4', isCorrect: true },
+                    { text: '13', isCorrect: false },
+                    { text: '5', isCorrect: false }
+                ],
+                gadget: 'Подставляй числа по очереди: a станет 4 + 9 = 13. Потом вычисли b = 13 - 9!',
+                explanation: 'Это классический алгоритм обмена значений! a = 4 + 9 = 13; затем b = 13 - 9 = 4. Переменная b получила старое значение a (число 4).'
+            },
+
+            // --- ТЕМА 5: Ввод и вывод данных. СОР 3 (6.3.1.3 и 6.3.1.4) ---
+            {
+                id: 15,
+                topicKey: 'io',
+                topicName: '5. Ввод/вывод СОР 3',
+                goal: 'Цель 6.3.1.3: Команда ввода данных с клавиатуры input()',
+                type: 'choice',
+                prompt: 'Ученик написал код для сложения двух введённых с клавиатуры чисел, но при вводе 5 и 3 программа вывела 53 вместо 8! Как исправить первую строку?',
+                code: 'x = input("Введи число: ")\ny = int(input("Введи второе: "))\nprint(x + y)',
+                options: [
+                    { text: 'x = str(input("Введи число: "))', isCorrect: false },
+                    { text: 'x = int(input("Введи число: "))', isCorrect: true },
+                    { text: 'x = print(input("Введи число: "))', isCorrect: false },
+                    { text: 'x = input(int("Введи число: "))', isCorrect: false }
+                ],
+                gadget: 'Команда input() всегда считывает текст (строку str). Чтобы превратить ввод в целое число, её оборачивают в функцию int(...).',
+                explanation: 'Функция input() возвращает строку. Чтобы работать с введённым значением как с целым числом, нужно записать int(input("Введи число: ")).'
+            },
+            {
+                id: 16,
+                topicKey: 'io',
+                topicName: '5. Ввод/вывод СОР 3',
+                goal: 'Цель 6.3.1.4: Форматирование строк (f-strings)',
+                type: 'builder',
+                prompt: 'СОР 3 (Задание): Собери правильную команду вывода с помощью f-строки, чтобы получилось: Боец Шелли имеет 10 ранг!',
+                code: 'name = "Шелли"\nrank = 10',
+                tokens: [
+                    'print(',
+                    'f"Боец ',
+                    '{name}',
+                    ' имеет ',
+                    '{rank}',
+                    ' ранг!"',
+                    ')'
+                ],
+                distractors: ['"Боец "', '[name]', 'input('],
+                gadget: 'f-строка начинается с буквы f прямо перед кавычками: f"...", а имена переменных внутри текста ставятся в фигурные скобки {name} и {rank}.',
+                explanation: 'Правильная запись: print(f"Боец {name} имеет {rank} ранг!"). Префикс f указывает Python подставить значения переменных из фигурных скобок.'
+            },
+            {
+                id: 17,
+                topicKey: 'io',
+                topicName: '5. Ввод/вывод СОР 3',
+                goal: 'Цель 6.3.1.4: Поиск синтаксической ошибки в f-string',
+                type: 'choice',
+                prompt: 'Почему этот код выведет текст «Урон: {dmg}», а не число 1500?',
+                code: 'dmg = 1500\nprint("Урон: {dmg}")',
+                options: [
+                    { text: 'Переменную dmg нужно взять в квадратные скобки [dmg]', isCorrect: false },
+                    { text: 'Забыли поставить букву f перед открывающей кавычкой строки', isCorrect: true },
+                    { text: 'Внутри print() нельзя использовать фигурные скобки', isCorrect: false },
+                    { text: 'Число 1500 слишком большое для f-строки', isCorrect: false }
+                ],
+                gadget: 'Без префикса f перед кавычками Python воспринимает {dmg} как обычный текст.',
+                explanation: 'Чтобы сработало форматирование, перед строкой обязательно должна стоять буква f: print(f"Урон: {dmg}").'
+            },
+            {
+                id: 18,
+                topicKey: 'io',
+                topicName: '5. Ввод/вывод СОР 3',
+                goal: 'Цель 6.3.1.3 и 6.3.1.4: Финальный босс СОР 3',
+                type: 'choice',
+                prompt: 'Финальный выстрел СОР 3! Пользователь ввёл с клавиатуры слово Ворон, а затем число 4. Что выведет эта программа?',
+                code: 'hero = input()\nlevel = int(input())\nprint(f"{hero}: сила {level * 100}")',
+                options: [
+                    { text: 'Ворон: сила 400', isCorrect: true },
+                    { text: 'hero: сила level * 100', isCorrect: false },
+                    { text: 'Ворон: сила 4444', isCorrect: false },
+                    { text: 'Ошибку при умножении внутри f-строки', isCorrect: false }
+                ],
+                gadget: 'Внутри фигурных скобок f-строки можно писать даже арифметические выражения, например {level * 100}!',
+                explanation: 'hero = "Ворон" (str), level = 4 (int). Внутри f-строки вычисляется 4 * 100 = 400, и на экран выводится: Ворон: сила 400.'
+            }
+        ];
+
+        /* ==========================================================================
+           4. СОСТОЯНИЕ ИГРЫ
+           ========================================================================== */
+        let state = {
+            selectedBrawler: 'spike',
+            trophies: 0,
+            gems: 30,
+            combo: 0,
+            lives: 3,
+            maxLives: 3,
+            currentQueue: [],
+            currentIndex: 0,
+            answered: false,
+            gadgetUsedThisQ: false,
+            mistakes: [],
+            topicStats: {
+                syntax: { label: '1. Алфавит и синтаксис (6.3.1.1)', correct: 0, total: 0 },
+                types:  { label: '2. Типы данных (6.2.1.1)', correct: 0, total: 0 },
+                math:   { label: '3. Арифметика (6.3.1.2)', correct: 0, total: 0 },
+                algo:   { label: '4. Линейные алгоритмы (6.3.2.1)', correct: 0, total: 0 },
+                io:     { label: '5. Ввод/вывод, СОР 3 (6.3.1.3-4)', correct: 0, total: 0 }
+            },
+            // Временные состояния для интерактивов builder и order
+            builderSelected: [],
+            orderSelected: []
+        };
+
+        /* ==========================================================================
+           5. УПРАВЛЕНИЕ ЭКРАНАМИ И HUD
+           ========================================================================== */
+        function updateHUD() {
+            document.getElementById('hud-trophies').textContent = state.trophies;
+            document.getElementById('hud-gems').textContent = state.gems;
+
+            // Ранг по кубкам
+            let currentRank = RANKS[0];
+            for (const r of RANKS) {
+                if (state.trophies >= r.min) currentRank = r;
+            }
+            document.getElementById('hud-rank-icon').textContent = currentRank.icon;
+            document.getElementById('hud-rank-name').textContent = currentRank.name;
+
+            // Комбо
+            const comboBadge = document.getElementById('hud-combo-badge');
+            if (state.combo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                document.getElementById('hud-combo-text').textContent = `x${Math.min(state.combo, 4)}`;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        function selectBrawler(id) {
+            SFX.select();
+            state.selectedBrawler = id;
+            ['spike', 'crow', 'shelly'].forEach(b => {
+                const el = document.getElementById(`brawler-${b}`);
+                if (b === id) el.classList.add('selected');
+                else el.classList.remove('selected');
+            });
+        }
+
+        function showScreen(screenId) {
+            ['screen-start', 'screen-game', 'screen-results'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function confirmReturnHome() {
+            if (!document.getElementById('screen-game').classList.contains('hidden')) {
+                SFX.click();
+                document.getElementById('exit-modal').classList.remove('hidden');
+            } else {
+                returnHome();
+            }
+        }
+
+        function closeExitModal() {
+            SFX.click();
+            document.getElementById('exit-modal').classList.add('hidden');
+        }
+
+        function returnHome() {
+            SFX.click();
+            document.getElementById('exit-modal').classList.add('hidden');
+            showScreen('screen-start');
+        }
+
+        /* ==========================================================================
+           6. ЗАПУСК БОЯ И РЕНДЕР ЗАДАНИЙ
+           ========================================================================== */
+        function startBattle(onlyMistakes = false) {
+            SFX.select();
+            const brawler = BRAWLERS[state.selectedBrawler];
+
+            if (!onlyMistakes) {
+                state.trophies = 0;
+                state.gems = 30 + brawler.bonusGems;
+                state.currentQueue = [...QUESTIONS];
+                // Сброс статистики по темам
+                Object.keys(state.topicStats).forEach(k => {
+                    state.topicStats[k].correct = 0;
+                    state.topicStats[k].total = 0;
+                });
+            } else {
+                state.currentQueue = [...state.mistakes];
+                state.gems += 15; // Бонус кристаллов на работу над ошибками
+            }
+
+            state.mistakes = [];
+            state.combo = 0;
+            state.maxLives = brawler.maxLives;
+            state.lives = brawler.maxLives;
+            state.currentIndex = 0;
+
+            updateHUD();
+            showScreen('screen-game');
+            renderQuestion();
+        }
+
+        function renderLives() {
+            const container = document.getElementById('lives-container');
+            container.innerHTML = '';
+            for (let i = 0; i < state.maxLives; i++) {
+                const span = document.createElement('span');
+                span.className = 'text-xl sm:text-2xl transition-transform duration-300';
+                if (i < state.lives) {
+                    span.textContent = '🛡️';
+                } else {
+                    span.textContent = '💔';
+                    span.classList.add('opacity-40', 'scale-90');
+                }
+                container.appendChild(span);
+            }
+        }
+
+        function renderQuestion() {
+            const q = state.currentQueue[state.currentIndex];
+            state.answered = false;
+            state.gadgetUsedThisQ = false;
+
+            renderLives();
+
+            // Обновляем шапку карточки
+            document.getElementById('topic-badge').textContent = q.topicName;
+            document.getElementById('q-current').textContent = state.currentIndex + 1;
+            document.getElementById('q-total').textContent = state.currentQueue.length;
+            document.getElementById('q-goal-code').textContent = q.goal;
+            document.getElementById('q-prompt').textContent = q.prompt;
+
+            // Прогресс-бар
+            const pct = ((state.currentIndex) / state.currentQueue.length) * 100;
+            document.getElementById('battle-progress-bar').style.width = `${Math.max(5, pct)}%`;
+
+            // Сброс гаджета и фидбека
+            document.getElementById('gadget-box').classList.add('hidden');
+            document.getElementById('feedback-panel').classList.add('hidden');
+            const gadgetBtn = document.getElementById('gadget-btn');
+            gadgetBtn.disabled = state.gems < 10;
+
+            // Блок кода
+            const codeContainer = document.getElementById('code-block-container');
+            if (q.code) {
+                codeContainer.classList.remove('hidden');
+                document.getElementById('q-code').textContent = q.code;
+            } else {
+                codeContainer.classList.add('hidden');
+            }
+
+            // Отрисовка механики ответа
+            const area = document.getElementById('interactive-area');
+            area.innerHTML = '';
+
+            if (q.type === 'choice') {
+                renderChoiceUI(q, area);
+            } else if (q.type === 'input') {
+                renderInputUI(q, area);
+            } else if (q.type === 'order') {
+                renderOrderUI(q, area);
+            } else if (q.type === 'builder') {
+                renderBuilderUI(q, area);
+            }
+        }
+
+        // Механика 1: Выбор из 4 вариантов
+        function renderChoiceUI(q, area) {
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn p-3.5 sm:p-4 flex items-start gap-3 text-white font-bold text-sm sm:text-base';
+                btn.dataset.index = idx;
+                btn.onclick = () => handleChoiceAnswer(idx, btn);
+
+                const badge = document.createElement('span');
+                badge.className = 'w-7 h-7 rounded-lg bg-[#131836] border-2 border-black text-yellow-400 font-black text-xs flex items-center justify-center shrink-0 mt-0.5';
+                badge.textContent = letters[idx];
+
+                const label = document.createElement('span');
+                label.className = 'code-font text-xs sm:text-sm leading-snug whitespace-pre-line';
+                label.textContent = opt.text;
+
+                btn.appendChild(badge);
+                btn.appendChild(label);
+                grid.appendChild(btn);
+            });
+
+            area.appendChild(grid);
+        }
+
+        function handleChoiceAnswer(selectedIndex, clickedBtn) {
+            if (state.answered) return;
+            const q = state.currentQueue[state.currentIndex];
+            const isCorrect = q.options[selectedIndex].isCorrect;
+
+            // Подсвечиваем кнопки
+            const buttons = document.querySelectorAll('#interactive-area .option-btn');
+            buttons.forEach((b, idx) => {
+                b.disabled = true;
+                if (q.options[idx].isCorrect) {
+                    b.classList.add('correct');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    b.classList.add('wrong');
+                }
+            });
+
+            finalizeAnswer(isCorrect);
+        }
+
+        // Механика 2: Ввод ответа в консоль
+        function renderInputUI(q, area) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col sm:flex-row gap-3 items-stretch sm:items-center';
+
+            const inputBox = document.createElement('div');
+            inputBox.className = 'flex-grow flex items-center bg-[#0d1124] border-3 border-black rounded-2xl px-4 py-3';
+            inputBox.innerHTML = `<span class="text-emerald-400 code-font font-bold mr-2">&gt;&gt;&gt;</span>`;
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.id = 'console-answer-input';
+            input.placeholder = q.placeholder || 'Введи ответ...';
+            input.autocomplete = 'off';
+            input.className = 'bg-transparent text-white code-font font-bold text-base sm:text-lg w-full focus:outline-none';
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleInputAnswer();
+            });
+
+            inputBox.appendChild(input);
+
+            const submitBtn = document.createElement('button');
+            submitBtn.id = 'submit-input-btn';
+            submitBtn.className = 'brawl-btn btn-yellow px-6 py-3.5 text-base shrink-0';
+            submitBtn.innerHTML = '<span>⚡</span> ПРОВЕРИТЬ';
+            submitBtn.onclick = handleInputAnswer;
+
+            wrapper.appendChild(inputBox);
+            wrapper.appendChild(submitBtn);
+            area.appendChild(wrapper);
+
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function handleInputAnswer() {
+            if (state.answered) return;
+            const input = document.getElementById('console-answer-input');
+            const val = input.value.trim();
+            if (!val) {
+                input.parentElement.classList.add('animate-shake');
+                setTimeout(() => input.parentElement.classList.remove('animate-shake'), 400);
+                return;
+            }
+
+            const q = state.currentQueue[state.currentIndex];
+            const isCorrect = q.correctAnswers.some(ans => ans.toLowerCase() === val.toLowerCase());
+
+            input.disabled = true;
+            document.getElementById('submit-input-btn').disabled = true;
+            input.parentElement.style.borderColor = isCorrect ? '#2ce64b' : '#ff3b5c';
+
+            finalizeAnswer(isCorrect);
+        }
+
+        // Механика 3: Сортировка строк линейного алгоритма
+        function renderOrderUI(q, area) {
+            state.orderSelected = [];
+            // Перемешиваем строки так, чтобы они не стояли в исходном порядке
+            let shuffled = [...q.lines];
+            do {
+                shuffled.sort(() => Math.random() - 0.5);
+            } while (shuffled.join('|') === q.lines.join('|'));
+
+            const container = document.createElement('div');
+            container.className = 'space-y-4';
+
+            // Зона сборки алгоритма
+            const dropZone = document.createElement('div');
+            dropZone.id = 'order-dropzone';
+            dropZone.className = 'min-h-[120px] bg-[#0d1124] border-3 border-dashed border-sky-500/60 rounded-2xl p-3 flex flex-col gap-2';
+            dropZone.innerHTML = `<div class="text-xs text-slate-400 text-center my-auto font-bold">Нажимай на блоки кода снизу, чтобы выстроить алгоритм по порядку 👇</div>`;
+
+            // Доступные блоки
+            const pool = document.createElement('div');
+            pool.id = 'order-pool';
+            pool.className = 'flex flex-wrap gap-2';
+
+            shuffled.forEach((lineText, idx) => {
+                const chip = document.createElement('button');
+                chip.className = 'code-chip px-3.5 py-2.5 code-font text-xs sm:text-sm font-bold text-emerald-300';
+                chip.textContent = lineText;
+                chip.dataset.poolIdx = idx;
+                chip.onclick = () => {
+                    if (state.answered) return;
+                    SFX.click();
+                    chip.classList.add('hidden');
+                    state.orderSelected.push({ text: lineText, poolIdx: idx });
+                    updateOrderDropzone(q);
+                };
+                pool.appendChild(chip);
+            });
+
+            // Кнопки управления
+            const controls = document.createElement('div');
+            controls.className = 'flex items-center justify-between gap-2 pt-1';
+            controls.innerHTML = `
+                <button id="order-reset-btn" onclick="resetOrderSelection()" class="brawl-btn btn-red px-4 py-2 text-xs">
+                    ↺ Сбросить
+                </button>
+                <button id="order-check-btn" onclick="checkOrderAnswer()" disabled class="brawl-btn btn-yellow px-6 py-2.5 text-sm">
+                    ⚡ ЗАПУСТИТЬ АЛГОРИТМ
+                </button>
+            `;
+
+            container.appendChild(dropZone);
+            container.appendChild(pool);
+            container.appendChild(controls);
+            area.appendChild(container);
+        }
+
+        function updateOrderDropzone(q) {
+            const dz = document.getElementById('order-dropzone');
+            const checkBtn = document.getElementById('order-check-btn');
+            dz.innerHTML = '';
+
+            if (state.orderSelected.length === 0) {
+                dz.innerHTML = `<div class="text-xs text-slate-400 text-center my-auto font-bold">Нажимай на блоки кода снизу, чтобы выстроить алгоритм по порядку 👇</div>`;
+                checkBtn.disabled = true;
+                return;
+            }
+
+            state.orderSelected.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = 'bg-[#1e2759] border-2 border-black rounded-xl px-3 py-2 flex items-center justify-between code-font text-xs sm:text-sm text-white';
+                row.innerHTML = `
+                    <div><span class="text-yellow-400 font-black mr-2">${index + 1}.</span><span class="text-emerald-300">${item.text}</span></div>
+                    <span class="text-[11px] text-red-400 font-sans font-bold cursor-pointer">✕</span>
+                `;
+                row.onclick = () => {
+                    if (state.answered) return;
+                    SFX.click();
+                    const poolChip = document.querySelector(`#order-pool button[data-pool-idx="${item.poolIdx}"]`);
+                    if (poolChip) poolChip.classList.remove('hidden');
+                    state.orderSelected.splice(index, 1);
+                    updateOrderDropzone(q);
+                };
+                dz.appendChild(row);
+            });
+
+            checkBtn.disabled = state.orderSelected.length !== q.lines.length;
+        }
+
+        function resetOrderSelection() {
+            if (state.answered) return;
+            SFX.click();
+            const q = state.currentQueue[state.currentIndex];
+            state.orderSelected = [];
+            document.querySelectorAll('#order-pool button').forEach(b => b.classList.remove('hidden'));
+            updateOrderDropzone(q);
+        }
+
+        function checkOrderAnswer() {
+            if (state.answered) return;
+            const q = state.currentQueue[state.currentIndex];
+            const userLines = state.orderSelected.map(i => i.text);
+            const isCorrect = userLines.join('\n') === q.lines.join('\n');
+
+            document.getElementById('order-reset-btn').disabled = true;
+            document.getElementById('order-check-btn').disabled = true;
+            document.getElementById('order-dropzone').style.borderColor = isCorrect ? '#2ce64b' : '#ff3b5c';
+
+            finalizeAnswer(isCorrect);
+        }
+
+        // Механика 4: Конструктор f-строки из токенов
+        function renderBuilderUI(q, area) {
+            state.builderSelected = [];
+            const allTokens = [...q.tokens, ...q.distractors].sort(() => Math.random() - 0.5);
+
+            const container = document.createElement('div');
+            container.className = 'space-y-4';
+
+            const preview = document.createElement('div');
+            preview.id = 'builder-preview';
+            preview.className = 'min-h-[64px] bg-[#0d1124] border-3 border-black rounded-2xl p-3.5 flex flex-wrap items-center gap-1.5 code-font text-sm sm:text-base';
+            preview.innerHTML = `<span class="text-slate-500 text-xs font-sans">Собери строку из блоков ниже...</span>`;
+
+            const pool = document.createElement('div');
+            pool.id = 'builder-pool';
+            pool.className = 'flex flex-wrap gap-2';
+
+            allTokens.forEach((tok, idx) => {
+                const chip = document.createElement('button');
+                chip.className = 'code-chip px-3 py-2 code-font text-xs sm:text-sm font-bold text-yellow-300';
+                chip.textContent = tok;
+                chip.dataset.tokIdx = idx;
+                chip.onclick = () => {
+                    if (state.answered) return;
+                    SFX.click();
+                    chip.classList.add('hidden');
+                    state.builderSelected.push({ text: tok, tokIdx: idx });
+                    updateBuilderPreview();
+                };
+                pool.appendChild(chip);
+            });
+
+            const controls = document.createElement('div');
+            controls.className = 'flex items-center justify-between gap-2';
+            controls.innerHTML = `
+                <button id="builder-reset-btn" onclick="resetBuilder()" class="brawl-btn btn-red px-4 py-2 text-xs">
+                    ↺ Очистить
+                </button>
+                <button id="builder-check-btn" onclick="checkBuilderAnswer()" disabled class="brawl-btn btn-yellow px-6 py-2.5 text-sm">
+                    ⚡ ПРОВЕРИТЬ КОД
+                </button>
+            `;
+
+            container.appendChild(preview);
+            container.appendChild(pool);
+            container.appendChild(controls);
+            area.appendChild(container);
+        }
+
+        function updateBuilderPreview() {
+            const prev = document.getElementById('builder-preview');
+            const checkBtn = document.getElementById('builder-check-btn');
+            prev.innerHTML = '';
+
+            if (state.builderSelected.length === 0) {
+                prev.innerHTML = `<span class="text-slate-500 text-xs font-sans">Собери строку из блоков ниже...</span>`;
+                checkBtn.disabled = true;
+                return;
+            }
+
+            state.builderSelected.forEach((item, idx) => {
+                const span = document.createElement('span');
+                span.className = 'bg-purple-700 border-2 border-black px-2.5 py-1 rounded-lg text-white font-bold cursor-pointer hover:bg-red-600 transition';
+                span.textContent = item.text;
+                span.title = 'Нажми, чтобы убрать блок';
+                span.onclick = () => {
+                    if (state.answered) return;
+                    SFX.click();
+                    const chip = document.querySelector(`#builder-pool button[data-tok-idx="${item.tokIdx}"]`);
+                    if (chip) chip.classList.remove('hidden');
+                    state.builderSelected.splice(idx, 1);
+                    updateBuilderPreview();
+                };
+                prev.appendChild(span);
+            });
+
+            checkBtn.disabled = false;
+        }
+
+        function resetBuilder() {
+            if (state.answered) return;
+            SFX.click();
+            state.builderSelected = [];
+            document.querySelectorAll('#builder-pool button').forEach(b => b.classList.remove('hidden'));
+            updateBuilderPreview();
+        }
+
+        function checkBuilderAnswer() {
+            if (state.answered) return;
+            const q = state.currentQueue[state.currentIndex];
+            const assembled = state.builderSelected.map(i => i.text).join('');
+            const target = q.tokens.join('');
+            const isCorrect = assembled === target;
+
+            document.getElementById('builder-reset-btn').disabled = true;
+            document.getElementById('builder-check-btn').disabled = true;
+            document.getElementById('builder-preview').style.borderColor = isCorrect ? '#2ce64b' : '#ff3b5c';
+
+            finalizeAnswer(isCorrect);
+        }
+
+        /* ==========================================================================
+           7. ГАДЖЕТ-ПОДСКАЗКА И ОБРАБОТКА РЕЗУЛЬТАТА ОТВЕТА
+           ========================================================================== */
+        function useGadget() {
+            if (state.answered || state.gadgetUsedThisQ || state.gems < 10) return;
+            SFX.gadget();
+            state.gems -= 10;
+            state.gadgetUsedThisQ = true;
+            updateHUD();
+
+            const gadgetBtn = document.getElementById('gadget-btn');
+            gadgetBtn.disabled = true;
+
+            const q = state.currentQueue[state.currentIndex];
+            document.getElementById('gadget-text').textContent = q.gadget;
+            document.getElementById('gadget-box').classList.remove('hidden');
+        }
+
+        function finalizeAnswer(isCorrect) {
+            state.answered = true;
+            document.getElementById('gadget-btn').disabled = true;
+
+            const q = state.currentQueue[state.currentIndex];
+            const brawler = BRAWLERS[state.selectedBrawler];
+
+            // Записываем статистику по теме
+            state.topicStats[q.topicKey].total += 1;
+
+            const fbPanel = document.getElementById('feedback-panel');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbQuote = document.getElementById('feedback-brawler-quote');
+            const fbExp = document.getElementById('feedback-explanation');
+            document.getElementById('feedback-avatar').textContent = brawler.emoji;
+
+            if (isCorrect) {
+                SFX.correct();
+                state.combo += 1;
+                state.topicStats[q.topicKey].correct += 1;
+
+                // Расчёт кубков с учётом комбо и пассивки Ворона
+                const mult = Math.min(state.combo, 4);
+                const earnedTrophies = (10 + brawler.bonusTrophies) * (mult >= 2 ? 1.5 : 1);
+                state.trophies += Math.round(earnedTrophies);
+                state.gems += 3; // Награда кристаллами
+
+                fbPanel.className = 'mt-5 rounded-2xl border-3 border-black p-4 animate-pop bg-gradient-to-r from-emerald-900/95 to-green-900/95';
+                fbTitle.className = 'text-lg sm:text-xl font-black uppercase brawl-stroke-sm mb-1 text-emerald-400';
+                fbTitle.textContent = `ВЕРНО! +${Math.round(earnedTrophies)} 🏆 И +3 💎`;
+                fbQuote.textContent = brawler.winQuotes[Math.floor(Math.random() * brawler.winQuotes.length)];
+            } else {
+                SFX.wrong();
+                state.combo = 0;
+                state.lives = Math.max(0, state.lives - 1);
+                state.mistakes.push(q);
+                renderLives();
+
+                const qCard = document.getElementById('question-card');
+                qCard.classList.add('animate-shake');
+                setTimeout(() => qCard.classList.remove('animate-shake'), 400);
+
+                fbPanel.className = 'mt-5 rounded-2xl border-3 border-black p-4 animate-pop bg-gradient-to-r from-rose-950/95 to-red-900/95';
+                fbTitle.className = 'text-lg sm:text-xl font-black uppercase brawl-stroke-sm mb-1 text-rose-400';
+                fbTitle.textContent = state.lives > 0 ? 'ПРОМАХ! ЩИТ ПОВРЕЖДЁН (-1 🛡️)' : 'ЩИТЫ ПРОБИТЫ! НО МЫ ДОВЕДЁМ БОЙ ДО КОНЦА!';
+                fbQuote.textContent = brawler.loseQuotes[Math.floor(Math.random() * brawler.loseQuotes.length)];
+            }
+
+            fbExp.textContent = q.explanation;
+            fbPanel.classList.remove('hidden');
+
+            // Меняем текст кнопки на последнем вопросе
+            const nextBtn = document.getElementById('next-btn');
+            if (state.currentIndex === state.currentQueue.length - 1) {
+                nextBtn.textContent = 'ИТОГИ БОЯ (СОР 3) 🏆';
+            } else {
+                nextBtn.textContent = 'ДАЛЬШЕ ➔';
+            }
+
+            updateHUD();
+        }
+
+        function nextQuestion() {
+            SFX.click();
+            if (state.currentIndex < state.currentQueue.length - 1) {
+                state.currentIndex += 1;
+                renderQuestion();
+            } else {
+                finishBattle();
+            }
+        }
+
+        /* ==========================================================================
+           8. ЭКРАН ИТОГОВ БОЯ (СОР 3)
+           ========================================================================== */
+        function finishBattle() {
+            SFX.victory();
+            showScreen('screen-results');
+
+            // Подсчёт общей точности
+            let totalCorrect = 0;
+            let totalAsked = 0;
+            Object.values(state.topicStats).forEach(st => {
+                totalCorrect += st.correct;
+                totalAsked += st.total;
+            });
+
+            const accuracy = totalAsked > 0 ? Math.round((totalCorrect / totalAsked) * 100) : 0;
+
+            // Текущий ранг
+            let currentRank = RANKS[0];
+            for (const r of RANKS) {
+                if (state.trophies >= r.min) currentRank = r;
+            }
+
+            document.getElementById('res-trophies').textContent = `+${state.trophies}`;
+            document.getElementById('res-rank-icon').textContent = currentRank.icon;
+            document.getElementById('res-rank-name').textContent = currentRank.name;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+
+            // Заголовок по результату
+            const headline = document.getElementById('result-headline');
+            const subtext = document.getElementById('result-subtext');
+            if (accuracy >= 85) {
+                headline.textContent = 'ЗВЁЗДНЫЙ ИГРОК! 🏆';
+                headline.className = 'text-3xl sm:text-5xl brawl-title text-yellow-400 mb-2';
+                subtext.textContent = 'Блестящий результат! Ты готов к СОР 3 по информатике на высший балл!';
+            } else if (accuracy >= 60) {
+                headline.textContent = 'ОТЛИЧНЫЙ БОЙ! ⚔️';
+                headline.className = 'text-3xl sm:text-5xl brawl-title text-sky-400 mb-2';
+                subtext.textContent = 'Хорошая подготовка! Потренируй оставшиеся ошибки, чтобы стать Легендой Python.';
+            } else {
+                headline.textContent = 'ТРЕНИРОВКА ПРОЙДЕНА! 🛡️';
+                headline.className = 'text-3xl sm:text-5xl brawl-title text-orange-400 mb-2';
+                subtext.textContent = 'Главное — опыт! Нажми «Тренировать ошибки», чтобы закрепить сложные темы.';
+            }
+
+            // Разбивка по 5 темам
+            const breakdown = document.getElementById('topics-breakdown');
+            breakdown.innerHTML = '';
+
+            Object.values(state.topicStats).forEach(st => {
+                const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+                const barColor = pct >= 80 ? 'bg-emerald-400' : (pct >= 50 ? 'bg-yellow-400' : 'bg-rose-500');
+
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                        <span class="text-blue-100">${st.label}</span>
+                        <span class="text-yellow-300">${st.correct}/${st.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-3 bg-[#0a0d21] border-2 border-black rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                breakdown.appendChild(row);
+            });
+
+            // Кнопка работы над ошибками
+            const retryBtn = document.getElementById('retry-mistakes-btn');
+            if (state.mistakes.length > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('mistakes-count').textContent = state.mistakes.length;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        // Инициализация при загрузке
+        updateHUD();
+    </script>
+</body>
+</html>

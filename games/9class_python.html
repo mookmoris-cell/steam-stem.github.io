@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лаборатория кодов и данных: строки, списки, кортежи и математика</title>
+<meta name="claude:search" content="Интерактивный STEAM-модуль для 9 класса по Python и математике: ДНК-строки (find, rfind, count, replace), срезы и деление с остатком, шифр Цезаря и модульная арифметика, списки (sorted, sort, медиана, квартили, выбросы), кортежи и координатная плоскость (расстояние, середина, площадь треугольника), тест и задания для СОР №3.">
+<style>
+:root{--bg:#f3f0f8;--card:#fff;--ink:#231b33;--mute:#6a6180;--line:#d9d2e6;--acc:#6b47b8;--acc2:#d9831f;--code:#1a1426;--codeink:#e6dff5;--on:#6b47b833;--bad:#c8452f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f20;--card:#201832;--ink:#ece6f7;--mute:#aca1c4;--line:#352a4d;--acc:#a98af0;--acc2:#f2a64b;--code:#0e0a16;--codeink:#e0d8f2;--on:#a98af033;--bad:#ef7a64}}
+:root[data-theme="dark"]{--bg:#150f20;--card:#201832;--ink:#ece6f7;--mute:#aca1c4;--line:#352a4d;--acc:#a98af0;--acc2:#f2a64b;--code:#0e0a16;--codeink:#e0d8f2;--on:#a98af033;--bad:#ef7a64}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+h1{font:700 clamp(1.6rem,5vw,2.4rem)/1.15 Georgia,"Times New Roman",serif;margin:.2em 0 .3em}
+h2{font:700 1.25rem Georgia,serif;margin:.2em 0 .4em}
+p{margin:.4em 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.goals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.goals span{border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:.82rem}
+.sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:8px 0}
+label{display:block;font-size:.9rem;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.val{float:right;font-variant-numeric:tabular-nums;color:var(--acc)}
+.chk{display:inline-flex;gap:6px;align-items:center;margin-right:14px;font-weight:400}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tabs button{flex:1 1 130px}
+button{font:inherit;cursor:pointer;border:1px solid var(--acc);background:transparent;color:var(--ink);border-radius:10px;padding:8px 12px;margin:2px 0}
+button.sel,button.pri{background:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:10px 0;margin:10px 0;overflow-x:auto;font:.88rem/1.6 Consolas,"Courier New",monospace}
+pre .ln{padding:0 14px;white-space:pre;border-left:4px solid transparent}
+pre .ln.on{background:var(--on);border-left-color:var(--acc2);color:#fff}
+.out{border-left:4px solid var(--acc2);padding:6px 12px;background:var(--bg);border-radius:0 8px 8px 0;margin:8px 0}
+.math{border:1px dashed var(--acc);border-radius:10px;padding:6px 12px;margin:8px 0;background:var(--on)}
+.chip{display:inline-block;border:1px solid var(--acc);border-radius:8px;padding:1px 8px;margin:2px;font-variant-numeric:tabular-nums}
+.cells{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.cell{min-width:34px;text-align:center;border:1px solid var(--line);border-radius:6px;font:700 1rem Consolas,monospace;padding:2px 4px}
+.cell small{display:block;font:400 .66rem/1.2 system-ui;color:var(--mute)}
+.cell.hl{background:var(--on);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:.85rem;text-align:center}
+td,th{border:1px solid var(--line);padding:4px}
+.scroll{overflow-x:auto}
+.task{background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.92rem}
+.q{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}.q.good{border-color:var(--acc);background:var(--on)}.q.bad{border-color:var(--bad)}.q label{font-weight:400;padding:2px 0}
+.fb{margin-left:8px;font-weight:600}
+input[type=text],input[type=number],select,textarea{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}textarea{width:100%;min-height:90px}
+.wide{width:100%!important}
+svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Лаборатория кодов и данных</h1>
+<p>Проект на стыке биологии, информатики и математики: разбираем цепочку ДНК, шифруем сообщения, анализируем измерения и строим фигуры по координатам. Строки, списки и кортежи здесь решают математические задачи.</p>
+<div class="goals"><span>9.3.1.1 find, rfind, count, replace</span><span>9.3.1.2 срезы</span><span>9.3.1.3 списки</span><span>9.3.1.4 sorted, sort</span><span>9.3.1.5 кортежи</span></div>
+
+<section class="card" aria-label="Данные лаборатории">
+<h2>Данные лаборатории</h2>
+<div class="sensors">
+<label for="sin">Цепочка ДНК (буквы A, T, G, C, 6–40 символов)<input type="text" id="sin" class="wide"></label>
+<label for="lin">Измерения: список целых чисел (5–20 штук)<input type="text" id="lin" class="wide"></label>
+</div>
+<button id="rs">Случайная ДНК</button> <button id="rl">Случайные измерения</button> <button id="rr">Исходные данные</button>
+</section>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card" id="view"></section>
+</main>
+
+<script>
+var S0='ATGGCGTACGATTAGCCA',L0=[72,85,64,90,78,85,56,91,70,85];
+var S=S0,L=L0.slice(),W=null,tab=0;
+var P={pat:'GC',rf:'T',rt:'U',sa:0,sb:6,sc:1,ck:3,ct:'Привет школа',cdec:0,cnos:0,op:'',lr:'',apv:5,ax:-3,ay:-2,bx:1,by:-2,cx:1,cy:1,err:0};
+var AL='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function attr(v){return esc(v).replace(/"/g,'&quot;')}
+function code(l){return '<pre>'+l.map(function(x){return '<div class="ln'+(x[1]?' on':'')+'">'+esc(x[0])+'</div>'}).join('')+'</pre>'}
+function sl(k,l,mn,mx){return '<label>'+l+' <span class="val" id="sv_'+k+'">'+P[k]+'</span><input type="range" data-k="'+k+'" min="'+mn+'" max="'+mx+'" value="'+P[k]+'"></label>'}
+function tx(k,l){return '<label>'+l+'<input type="text" class="wide" data-k="'+k+'" value="'+attr(P[k])+'"></label>'}
+function sum(a){return a.reduce(function(s,x){return s+x},0)}
+function mean(a){return sum(a)/a.length}
+function r2(v){return Math.round(v*100)/100}
+function num(s){return parseFloat(String(s).replace(',','.'))}
+function cnt(s,p){return p?s.split(p).length-1:0}
+function big(n){return n<1e15?n.toLocaleString('ru-RU'):n.toExponential(2)}
+function med(a){var n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2}
+function asc(a){return a.slice().sort(function(x,y){return x-y})}
+
+/* данные */
+function showH(){$('sin').value=S;$('lin').value=L.join(' ')}
+$('sin').onchange=function(){var v=this.value.trim().toUpperCase().replace(/\s+/g,'');if(v.length>=6&&v.length<=40)S=v;showH();render()};
+$('lin').onchange=function(){var a=this.value.trim().split(/[\s,;]+/).filter(function(s){return s!==''}).map(Number);if(a.length>=5&&a.length<=20&&a.every(isFinite)){L=a.map(Math.round);W=null;P.op='';P.lr=''}showH();render()};
+$('rs').onclick=function(){var s='';for(var i=0;i<18;i++)s+='ATGC'[Math.floor(Math.random()*4)];S=s;showH();render()};
+$('rl').onclick=function(){var a=[];for(var i=0;i<10;i++)a.push(40+Math.floor(Math.random()*61));L=a;W=null;P.op='';P.lr='';showH();render()};
+$('rr').onclick=function(){S=S0;L=L0.slice();W=null;P.op='';P.lr='';showH();render()};
+
+/* 1. строки */
+function c1(){return '<h2>Методы строк на цепочке ДНК</h2><p class="mute">Индексы начинаются с нуля. Подсвечены найденные фрагменты.</p><div class="sensors">'+tx('pat','Искомая подстрока')+tx('rf','replace: что заменить')+tx('rt','replace: на что')+'</div>'}
+function o1(){
+  var s=S,p=P.pat;
+  if(!p)return '<div class="out">Введите непустую подстроку для поиска.</div>';
+  var pos=[],i=0,j,hl={},q;
+  while((j=s.indexOf(p,i))>=0){pos.push(j);for(q=0;q<p.length;q++)hl[j+q]=1;i=j+p.length}
+  var cells='<div class="cells">'+s.split('').map(function(c,k){return '<span class="cell'+(hl[k]?' hl':'')+'">'+esc(c)+'<small>'+k+'</small></span>'}).join('')+'</div>';
+  var f=s.indexOf(p),rf=s.lastIndexOf(p),rep=P.rf?s.split(P.rf).join(P.rt):s,n=s.length;
+  var h=cells+code([['s = "'+s+'"',0],['s.find("'+p+'")      # '+f+'   первое вхождение, -1 если нет',0],['s.rfind("'+p+'")     # '+rf+'   последнее вхождение',0],['s.count("'+p+'")      # '+pos.length+'   сколько раз встречается',0],['s.replace("'+P.rf+'", "'+P.rt+'")   # '+rep,0]]);
+  var a=cnt(s,'A'),t=cnt(s,'T'),g=cnt(s,'G'),c=cnt(s,'C'),gc=(g+c)/n*100;
+  var comp=s.split('').map(function(x){return{A:'T',T:'A',G:'C',C:'G'}[x]||x}).join('');
+  h+='<div class="math"><b>Математика: доли и проценты.</b> Длина n = '+n+'. Доля основания = count ÷ n.<div class="scroll"><table><tr><th>Основание</th><th>count</th><th>Доля</th><th>%</th></tr>'+[['A',a],['T',t],['G',g],['C',c]].map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[1]+'/'+n+' = '+r2(x[1]/n)+'</td><td>'+r2(x[1]/n*100)+'</td></tr>'}).join('')+'</table></div>GC-состав: (G + C) ÷ n × 100 = ('+g+' + '+c+') ÷ '+n+' × 100 = <b>'+r2(gc)+' %</b>. Вероятность случайно выбрать G: <b>'+r2(g/n)+'</b>. Различных цепочек длины '+n+': 4<sup>'+n+'</sup> = <b>'+big(Math.pow(4,n))+'</b>.</div>';
+  h+='<div class="out">Комплементарная цепочка (A↔T, G↔C): <code>'+comp+'</code></div>'+code([['comp = s.replace("A", "t").replace("T", "a")',0],['comp = comp.replace("G", "c").replace("C", "g").upper()',0]]);
+  return h+'<div class="task"><b>Задание.</b> Найдите подстроку, которая встречается ровно 2 раза. Почему count("ГГГ") в «ГГГГ» даёт 1, а не 2? Какой процент GC у вашей цепочки и как он связан с суммой долей?</div>';
+}
+
+/* 2. срезы */
+function sidx(n,a,b,c){
+  function nm(v,lo,hi){if(v<0){v+=n;if(v<lo)v=lo}else if(v>hi)v=hi;return v}
+  var lo=c>0?0:-1,hi=c>0?n:n-1,A=nm(a,lo,hi),B=nm(b,lo,hi),r=[],i;
+  if(c>0)for(i=A;i<B;i+=c)r.push(i);else for(i=A;i>B;i+=c)r.push(i);
+  return{r:r,A:A,B:B};
+}
+function c2(){var n=S.length;P.sa=Math.max(-n,Math.min(n,P.sa));P.sb=Math.max(-n,Math.min(n,P.sb));
+  return '<h2>Срезы</h2><p class="mute">Срез <code>s[старт:стоп:шаг]</code> берёт индексы от старта до стопа (стоп не включается). Отрицательный индекс считается с конца: −1 это последний символ.</p><div class="sensors">'+sl('sa','Старт',-n,n)+sl('sb','Стоп',-n,n)+'<label>Шаг <select data-k="sc">'+[-3,-2,-1,1,2,3].map(function(v){return '<option value="'+v+'"'+(P.sc===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label></div>'}
+function o2(){
+  var n=S.length,x=sidx(n,P.sa,P.sb,P.sc),sel={};x.r.forEach(function(i){sel[i]=1});
+  var cells='<div class="cells">'+S.split('').map(function(c,k){return '<span class="cell'+(sel[k]?' hl':'')+'">'+c+'<small>'+k+'</small><small>'+(k-n)+'</small></span>'}).join('')+'</div>';
+  var res=x.r.map(function(i){return S[i]}).join(''),cc=P.sc>0?(x.B-x.A)/P.sc:(x.A-x.B)/(-P.sc);
+  var h=cells+code([['s = "'+S+'"',0],['print(s['+P.sa+':'+P.sb+':'+P.sc+'])   # "'+res+'"',0],['print(s[::-1])               # "'+S.split('').reverse().join('')+'"   строка наоборот',0]]);
+  h+='<div class="math"><b>Математика: сколько элементов в срезе.</b> Старт A = '+x.A+', стоп B = '+x.B+', шаг '+P.sc+'. Число элементов = ⌈'+(P.sc>0?'(B − A)':'(A − B)')+' ÷ '+Math.abs(P.sc)+'⌉ = ⌈'+r2(cc)+'⌉ = <b>'+x.r.length+'</b> (если значение отрицательно, срез пуст). Индекс слева и справа связаны так: <i>отрицательный = положительный − n</i>.</div>';
+  var q=Math.floor(n/3),r=n%3,cod=[];for(var i=0;i<n-2;i+=3)cod.push(S.slice(i,i+3));
+  h+='<h2 style="margin-top:14px">Кодоны: срезы по три символа</h2>'+code([['for i in range(0, len(s) - 2, 3):',0],['    print(s[i:i+3])',0]])+'<div class="out">'+cod.map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div><div class="math"><b>Деление с остатком:</b> '+n+' = 3 · '+q+' + '+r+'. Целая часть <code>len(s) // 3</code> = '+q+' кодонов, остаток <code>len(s) % 3</code> = '+r+' лишних символа.</div>';
+  return h+'<div class="task"><b>Задание.</b> Получите срез «каждый второй символ с конца». Затем подберите старт, стоп и шаг так, чтобы в срезе было ровно 4 символа, и проверьте формулу.</div>';
+}
+
+/* 3. шифр Цезаря */
+function c3(){return '<h2>Творческая работа: шифр Цезаря</h2><p class="mute">Каждая буква сдвигается на k позиций по алфавиту из 33 букв. Сдвиг по кругу задаёт остаток от деления: <code>(i + k) % 33</code>.</p>'+tx('ct','Сообщение')+'<div class="sensors">'+sl('ck','Ключ k',0,32)+'<div><label class="chk"><input type="checkbox" data-k="cdec"'+(P.cdec?' checked':'')+'> Расшифровать</label><label class="chk"><input type="checkbox" data-k="cnos"'+(P.cnos?' checked':'')+'> Убрать пробелы</label></div></div>'}
+function o3(){
+  var txt=P.ct.toUpperCase();if(P.cnos)txt=txt.split(' ').join('');
+  var k=(((P.cdec?-P.ck:P.ck)%33)+33)%33,sh=AL.slice(k)+AL.slice(0,k);
+  var out=txt.split('').map(function(c){var i=AL.indexOf(c);return i<0?c:sh[i]}).join('');
+  var rows=[],i,c;for(i=0;i<txt.length&&rows.length<8;i++){c=txt[i];var ix=AL.indexOf(c);if(ix>=0)rows.push('<tr><td>'+c+'</td><td>'+ix+'</td><td>('+ix+' '+(P.cdec?'−':'+')+' '+P.ck+') % 33 = '+((ix+(P.cdec?-P.ck:P.ck)+66)%33)+'</td><td>'+sh[ix]+'</td></tr>')}
+  var h=code([['alphabet = "'+AL+'"',0],['shifted = alphabet['+k+':] + alphabet[:'+k+']',0],['# каждая буква: i = alphabet.find(ch), новая буква = shifted[i]',0],['text.replace(" ", "")   # убрать пробелы, если нужно',0]]);
+  h+='<div class="cells" style="font-size:.8rem"><span class="cell" style="min-width:auto">алфавит<small>'+AL+'</small></span></div><div class="cells"><span class="cell" style="min-width:auto">сдвиг<small>'+sh+'</small></span></div>';
+  h+='<div class="out">'+(P.cdec?'Расшифровка':'Шифртекст')+': <b>'+esc(out)+'</b></div><div class="scroll"><table><tr><th>буква</th><th>i = find</th><th>новый индекс</th><th>итог</th></tr>'+rows.join('')+'</table></div>';
+  var best='',bn=0,l;AL.split('').forEach(function(a){var m=cnt(out,a);if(m>bn){bn=m;best=a}});
+  if(!P.cdec&&bn>0){var g=(AL.indexOf(best)-AL.indexOf('О')+33)%33;h+='<div class="math"><b>Математика: частотный анализ.</b> В русских текстах чаще всего встречается «О». Самая частая буква шифртекста «'+best+'» (count = '+bn+'), её индекс '+AL.indexOf(best)+'. Предполагаемый ключ: ('+AL.indexOf(best)+' − '+AL.indexOf('О')+') % 33 = <b>'+g+'</b>'+(g===P.ck?' — совпало с настоящим ключом!':'. На коротком тексте частоты могут обмануть.')+'<br>Всего возможных ключей: 32. Взломать шифр перебором легко.</div>'}
+  return h+'<div class="task"><b>Задание.</b> Зашифруйте слово ключом 3, затем расшифруйте результат. Каким ключом расшифровка совпадёт с шифрованием ключом 10? (Подсказка: k₁ + k₂ = 33.)</div>';
+}
+
+/* 4. списки */
+function wk(){if(!W)W=L.slice();return W}
+function c4(){wk();return '<h2>Списки и сортировка</h2><p class="mute">Сравните <code>sorted()</code>, который создаёт новый список, и <code>.sort()</code>, который меняет исходный и возвращает <code>None</code>.</p><button id="b1">data.sort()</button> <button id="b2">sorted(data)</button> <button id="b3">data.sort(reverse=True)</button> <button id="b4">Сбросить</button> <input type="number" id="apv" value="'+P.apv+'" style="width:80px" aria-label="Число для append"> <button id="b5">data.append(число)</button>'}
+function o4(){
+  var d=wk(),o=P.op,s=asc(d),n=s.length,mx=s[n-1],mn=s[0],m=med(s),q1=med(s.slice(0,Math.floor(n/2))),q3=med(s.slice(Math.ceil(n/2))),iqr=q3-q1,lo=q1-1.5*iqr,hi=q3+1.5*iqr;
+  var outl=s.filter(function(v){return v<lo||v>hi});
+  var h=code([['data = ['+L.join(', ')+']      # объявление списка',0],['data.sort()                     # data меняется, результат None',o==='sort'],['new = sorted(data)              # data не меняется',o==='sorted'],['data.sort(reverse=True)         # по убыванию',o==='rev'],['data.append('+P.apv+')                # добавить в конец',o==='app']]);
+  h+='<div class="out">data = ['+d.join(', ')+']<br>Результат последнего вызова: <b>'+esc(P.lr||'—')+'</b></div>';
+  h+='<div class="math"><b>Математика: статистика по отсортированному списку</b> s = ['+s.join(', ')+'], n = '+n+'.<br>Минимум s[0] = '+mn+', максимум s[-1] = '+mx+', размах = '+(mx-mn)+'. Среднее = '+sum(s)+' ÷ '+n+' = '+r2(mean(s))+'.<br>Медиана: '+(n%2?'n нечётно, берём s['+(n-1)/2+'] = ':'n чётно, среднее s['+(n/2-1)+'] и s['+n/2+'] = ')+'<b>'+m+'</b>.<br>Нижняя половина <code>s[:'+Math.floor(n/2)+']</code> → Q1 = '+q1+'. Верхняя половина <code>s['+Math.ceil(n/2)+':]</code> → Q3 = '+q3+'. IQR = Q3 − Q1 = '+iqr+'.<br>Границы выбросов: '+r2(lo)+' … '+r2(hi)+'. Выбросы: <b>'+(outl.length?outl.join(', '):'нет')+'</b>.<br>Три лучших <code>s[-3:]</code> = ['+s.slice(-3).join(', ')+'], три худших <code>s[:3]</code> = ['+s.slice(0,3).join(', ')+'].</div>';
+  var W2=360,sx=function(v){return 20+(v-mn+4)*(W2-40)/(mx-mn+8)};
+  h+='<svg viewBox="0 0 360 70" role="img" aria-label="Ящик с усами"><line x1="'+sx(mn)+'" x2="'+sx(mx)+'" y1="35" y2="35" stroke="var(--mute)" stroke-width="2"/><rect x="'+sx(q1)+'" y="15" width="'+Math.max(2,sx(q3)-sx(q1))+'" height="40" fill="var(--on)" stroke="var(--acc)" stroke-width="2"/><line x1="'+sx(m)+'" x2="'+sx(m)+'" y1="15" y2="55" stroke="var(--acc2)" stroke-width="3"/>'+s.map(function(v){return '<circle cx="'+sx(v)+'" cy="35" r="3" fill="var(--acc)"/>'}).join('')+'<text x="'+sx(mn)+'" y="12" font-size="10" fill="var(--mute)" text-anchor="middle">'+mn+'</text><text x="'+sx(mx)+'" y="12" font-size="10" fill="var(--mute)" text-anchor="middle">'+mx+'</text><text x="'+sx(m)+'" y="68" font-size="10" fill="var(--mute)" text-anchor="middle">медиана '+m+'</text></svg>';
+  return h+'<div class="task"><b>Задание.</b> Нажмите data.sort() и sorted(data) по очереди: чем различается результат? Добавьте через append число 5 или 200 и посмотрите, как изменятся среднее и медиана. Какая величина устойчивее к выбросам?</div>';
+}
+function bc4(){
+  var d=function(){return wk()};
+  $('b1').onclick=function(){d().sort(function(a,b){return a-b});P.op='sort';P.lr='None';redo()};
+  $('b2').onclick=function(){P.op='sorted';P.lr='['+asc(d()).join(', ')+'] (новый список)';redo()};
+  $('b3').onclick=function(){d().sort(function(a,b){return b-a});P.op='rev';P.lr='None';redo()};
+  $('b4').onclick=function(){W=null;P.op='';P.lr='';render()};
+  $('b5').onclick=function(){var v=Math.round(+$('apv').value);if(isFinite(v)){P.apv=v;d().push(v);P.op='app';P.lr='None'}redo()};
+}
+
+/* 5. кортежи */
+function c5(){return '<h2>Кортежи и координаты</h2><p class="mute">Точка на плоскости — кортеж <code>(x, y)</code>. Кортеж нельзя изменить, зато его удобно возвращать из функции и распаковывать.</p><div class="sensors">'+sl('ax','A: x',-5,5)+sl('ay','A: y',-5,5)+sl('bx','B: x',-5,5)+sl('by','B: y',-5,5)+sl('cx','C: x',-5,5)+sl('cy','C: y',-5,5)+'</div><button id="te">Попробовать изменить A[0] = 9</button>'}
+function o5(){
+  var A=[P.ax,P.ay],B=[P.bx,P.by],C=[P.cx,P.cy],f=function(p){return '('+p[0]+', '+p[1]+')'},fm=function(x,y){return '('+r2(x)+', '+r2(y)+')'};
+  var d2=function(p,q){return Math.pow(q[0]-p[0],2)+Math.pow(q[1]-p[1],2)};
+  var ab=d2(A,B),bc=d2(B,C),ca=d2(C,A),dAB=Math.sqrt(ab),per=dAB+Math.sqrt(bc)+Math.sqrt(ca);
+  var ar=Math.abs(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]))/2,sq=[ab,bc,ca].sort(function(x,y){return x-y}),right=ar>0&&sq[0]+sq[1]===sq[2];
+  var sx=function(x){return 165+x*30},sy=function(y){return 165-y*30},g='',i;
+  for(i=-5;i<=5;i++)g+='<line x1="'+sx(i)+'" x2="'+sx(i)+'" y1="15" y2="315" stroke="var(--line)"/><line y1="'+sy(i)+'" y2="'+sy(i)+'" x1="15" x2="315" stroke="var(--line)"/>';
+  var lab=function(p,n){return '<circle cx="'+sx(p[0])+'" cy="'+sy(p[1])+'" r="4" fill="var(--acc2)"/><text x="'+(sx(p[0])+7)+'" y="'+(sy(p[1])-7)+'" font-size="13" fill="var(--ink)">'+n+f(p)+'</text>'};
+  var svg='<svg viewBox="0 0 330 330" style="max-width:380px;margin:auto" role="img" aria-label="Координатная плоскость">'+g+'<line x1="15" x2="315" y1="165" y2="165" stroke="var(--mute)" stroke-width="2"/><line x1="165" x2="165" y1="15" y2="315" stroke="var(--mute)" stroke-width="2"/><polygon points="'+sx(A[0])+','+sy(A[1])+' '+sx(B[0])+','+sy(B[1])+' '+sx(C[0])+','+sy(C[1])+'" fill="var(--on)" stroke="var(--acc)" stroke-width="2"/>'+lab(A,'A')+lab(B,'B')+lab(C,'C')+'</svg>';
+  var h=svg+code([['A = '+f(A)+'; B = '+f(B)+'; C = '+f(C),0],['def segment(p, q):',0],['    d = ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** 0.5',0],['    m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)',0],['    return d, m                # функция возвращает кортеж',0],['d, m = segment(A, B)          # распаковка: d = '+r2(dAB)+', m = '+fm((A[0]+B[0])/2,(A[1]+B[1])/2),0],['tri = (A, B, C)',0],['print(tri[1:])                # '+f(B)+', '+f(C)+' — срез кортежа',0],['print(tri[::-1])              # '+f(C)+', '+f(B)+', '+f(A),0]]);
+  if(P.err)h+='<div class="out" style="border-color:var(--bad)">TypeError: \'tuple\' object does not support item assignment. Чтобы «изменить» точку, создают новый кортеж: <code>A = (9, '+A[1]+')</code>.</div>';
+  h+='<div class="math"><b>Математика.</b> Расстояние (теорема Пифагора): |AB|² = ('+B[0]+' − '+A[0]+')² + ('+B[1]+' − '+A[1]+')² = '+ab+', |AB| = √'+ab+' = <b>'+r2(dAB)+'</b>. Квадраты сторон: AB² = '+ab+', BC² = '+bc+', CA² = '+ca+'. Периметр = <b>'+r2(per)+'</b>.<br>Середина AB: ((x₁ + x₂) ÷ 2; (y₁ + y₂) ÷ 2) = <b>'+fm((A[0]+B[0])/2,(A[1]+B[1])/2)+'</b>.<br>Площадь по координатам: |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| ÷ 2 = <b>'+r2(ar)+'</b>'+(ar===0?' (точки лежат на одной прямой)':'')+'.<br>'+(right?'Сумма двух меньших квадратов '+sq[0]+' + '+sq[1]+' = '+sq[2]+': треугольник <b>прямоугольный</b> (обратная теорема Пифагора).':ar>0?'Сумма двух меньших квадратов '+sq[0]+' + '+sq[1]+' ≠ '+sq[2]+': треугольник не прямоугольный.':'')+'</div>';
+  return h+'<div class="task"><b>Задание.</b> Передвиньте точки так, чтобы получился прямоугольный треугольник со сторонами 3, 4, 5. Затем найдите точки, при которых площадь равна 0. Что это значит геометрически?</div>';
+}
+function bc5(){$('te').onclick=function(){P.err=1;redo()}}
+
+/* 6. тест и задания */
+var quiz={ans:{},done:false};
+var QS=[
+['Что вернёт <code>"banana".find("an")</code>?',['0','1','2','-1'],1,'Первое вхождение «an» начинается с индекса 1.'],
+['Что вернёт <code>"banana".count("ana")</code>?',['0','1','2','3'],1,'count считает без перекрытий: после «ana» (индексы 1–3) остаётся «na».'],
+['Что выведет программа?'+code([['s = "кот"',0],['s.replace("о", "ы")',0],['print(s)',0]]),['кыт','кот','ошибка','ы'],1,'Строки неизменяемы: replace возвращает новую строку, а s остаётся прежней.'],
+['Чему равно <code>"PYTHON"[1:5:2]</code>?',['YH','YTH','YT','PTO'],0,'Индексы 1 и 3: Y и H.'],
+['Сколько элементов в срезе <code>s[2:12:3]</code>, если len(s) ≥ 12?',['3','4','5','10'],1,'⌈(12 − 2) ÷ 3⌉ = ⌈3,33⌉ = 4: индексы 2, 5, 8, 11.'],
+['Что выведет <code>print(a.sort())</code> при a = [4, 1, 3]?',['[1, 3, 4]','None','[4, 1, 3]','ошибка'],1,'Метод sort() меняет список на месте и возвращает None.'],
+['Чему равно <code>sorted([7, 3, 9, 1])[-2:]</code>?',['[7, 9]','[1, 3]','[9, 7]','[3, 9]'],0,'sorted даёт [1, 3, 7, 9]; срез [-2:] — последние два элемента.'],
+['Чему равна медиана списка [2, 4, 6, 8, 10, 12]?',['6','7','8','9'],1,'n чётно: (6 + 8) ÷ 2 = 7.'],
+['Как создать кортеж из одного элемента?',['(5)','(5,)','[5]','{5}'],1,'Запятая делает кортеж: (5,). Запись (5) — это просто число в скобках.'],
+['Что произойдёт при <code>t = (1, 2, 3); t[0] = 9</code>?',['t станет (9, 2, 3)','TypeError','t станет (9,)','ничего'],1,'Кортежи неизменяемы, присваивание элементу вызывает TypeError.']
+];
+function quizHtml(){
+  var sc=0,h=QS.map(function(q,i){
+    var ok=quiz.ans[i]===q[2];if(ok)sc++;
+    return '<div class="q'+(quiz.done?(ok?' good':' bad'):'')+'"><p><b>'+(i+1)+'.</b> '+q[0]+'</p>'+q[1].map(function(o,j){return '<label><input type="radio" name="q'+i+'" value="'+j+'"'+(quiz.ans[i]===j?' checked':'')+(quiz.done?' disabled':'')+'> '+esc(o)+'</label>'}).join('')+(quiz.done?'<p class="mute">'+(ok?'✅ Верно. ':'❌ Правильный ответ: '+esc(q[1][q[2]])+'. ')+q[3]+'</p>':'')+'</div>';
+  }).join('');
+  return h+(quiz.done?'<div class="out">Результат: <b>'+sc+' из '+QS.length+'</b>. '+(sc>=9?'Отлично!':sc>=7?'Хорошо, разберите ошибки.':'Вернитесь к вкладкам 1–5 и попробуйте снова.')+'</div>':'')+'<button class="pri" id="qc"'+(quiz.done?' disabled':'')+'>Проверить тест</button> <button id="qr">Пройти заново</button>';
+}
+function c6(){return '<h2>Закрепление и СОР №3</h2><p class="mute">Проверяются строковые методы, срезы, списки и сортировка, кортежи, а также математика, которая стоит за ними. Сначала пройдите тест, затем выполните задания.</p>'}
+function o6(){return ''}
+function e6(){
+  return '<h2>Часть 1. Тест</h2><div id="qz">'+quizHtml()+'</div><h2 style="margin-top:22px">Часть 2. Задания</h2>'+
+  '<div class="q"><p><b>Задание 1. Строки.</b> <code>s = "MATHEMATICS"</code></p><p><code>s.count("MA")</code> = <input type="text" id="a1a"> <code>s.rfind("T")</code> = <input type="text" id="a1b"> <code>s[2:8:2]</code> = <input type="text" id="a1c"><span class="fb" id="f1"></span></p></div>'+
+  '<div class="q"><p><b>Задание 2. Списки.</b> <code>a = [5, 2, 9, 1, 7]</code>; <code>b = sorted(a)</code>; <code>a.sort(reverse=True)</code></p><p><code>b[1:4]</code> = <input type="text" id="a2a" placeholder="числа через пробел"> <code>a[0]</code> = <input type="text" id="a2b"> медиана a = <input type="text" id="a2c"><span class="fb" id="f2"></span></p></div>'+
+  '<div class="q"><p><b>Задание 3. Кортежи и геометрия.</b> <code>A = (1, 2)</code>, <code>B = (4, 6)</code></p><p>Расстояние |AB| = <input type="text" id="a3a"> Середина: x = <input type="text" id="a3b"> y = <input type="text" id="a3c"><span class="fb" id="f3"></span></p></div>'+
+  '<div class="q"><p><b>Задание 4. Допишите код.</b></p>'+code([['d = ((x2 - x1) ** __ + (y2 - y1) ** __) ** 0.5     # одинаковая степень',0],['back = s[::__]                                     # строка наоборот',0],['data.____()                                        # сортировка на месте',0]])+'<p>1: <input type="text" id="a4a"> 2: <input type="text" id="a4b"> 3: <input type="text" id="a4c"><span class="fb" id="f4"></span></p></div>'+
+  '<button class="pri" id="tc">Проверить задания 1–4</button>'+
+  '<div class="q" style="margin-top:14px"><p><b>Задание 5. Творческая работа.</b> Придумайте мини-программу «Секретная лаборатория»: пользователь вводит слово, программа шифрует его сдвигом по алфавиту, считает частоты букв и выводит самую частую. Опишите алгоритм и запишите код.</p><textarea id="a5" placeholder="alphabet = ..."></textarea><p class="mute">Самооценка:</p>'+
+  ['Использованы find() или count() и replace()','Использован срез для сдвига алфавита или обработки строки','Есть вычисление с % или проценты, объяснённые в комментарии','Программа проверена на двух примерах'].map(function(c){return '<label><input type="checkbox" class="cr"> '+c+'</label>'}).join('')+'<p><span class="fb" id="f5"></span></p></div>';
+}
+function bq(){
+  Array.prototype.forEach.call($('qz').querySelectorAll('input[type=radio]'),function(x){x.onchange=function(){quiz.ans[+x.name.slice(1)]=+x.value}});
+  $('qc').onclick=function(){quiz.done=true;$('qz').innerHTML=quizHtml();bq()};
+  $('qr').onclick=function(){quiz={ans:{},done:false};$('qz').innerHTML=quizHtml();bq()};
+}
+function bc6(){
+  bq();
+  var v=function(i){return $(i).value.trim()},ok=function(b){return b?' ✅ Верно':' ❌ Проверьте ещё раз'};
+  $('tc').onclick=function(){
+    $('f1').textContent=(num(v('a1a'))===2&&num(v('a1b'))===7&&v('a1c').toUpperCase().replace(/["'\s]/g,'')==='TEA')?' ✅ Верно':' ❌ Выпишите индексы: M0 A1 T2 H3 E4 M5 A6 T7 I8 C9 S10';
+    $('f2').textContent=((v('a2a').match(/-?\d+/g)||[]).join(',')==='2,5,7'&&num(v('a2b'))===9&&num(v('a2c'))===5)?' ✅ Верно':' ❌ b = [1, 2, 5, 7, 9], a после сортировки по убыванию начинается с наибольшего.';
+    $('f3').textContent=(num(v('a3a'))===5&&num(v('a3b'))===2.5&&num(v('a3c'))===4)?' ✅ Верно':' ❌ Разности координат: 3 и 4. Середина: полусумма координат.';
+    $('f4').textContent=(v('a4a')==='2'&&v('a4b')==='-1'&&v('a4c')==='sort')?' ✅ Верно':' ❌ Подумайте: теорема Пифагора, шаг назад, метод на месте.';
+  };
+  var cr=$('view').querySelectorAll('.cr');
+  Array.prototype.forEach.call(cr,function(x){x.onchange=function(){var n=0;Array.prototype.forEach.call(cr,function(y){if(y.checked)n++});$('f5').textContent='Баллы: '+n+' из 4'}});
+}
+
+var T=[{c:c1,o:o1},{c:c2,o:o2},{c:c3,o:o3},{c:c4,o:o4,bc:bc4},{c:c5,o:o5,bc:bc5},{c:c6,o:o6,e:e6,bc:bc6}];
+var names=['Методы строк','Срезы','Шифр Цезаря','Списки','Кортежи','Закрепление · СОР №3'];
+function drawTabs(){
+  $('tabs').innerHTML=names.map(function(n,i){return '<button role="tab" class="'+(i===tab?'sel':'')+'" data-i="'+i+'">'+(i+1)+'. '+n+'</button>'}).join('');
+  Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){tab=+b.dataset.i;drawTabs();render()}});
+}
+function redo(){$('o').innerHTML=T[tab].o()}
+function render(){
+  var t=T[tab];
+  $('view').innerHTML=t.c()+'<div id="o"></div>'+(t.e?t.e():'');
+  redo();
+  Array.prototype.forEach.call($('view').querySelectorAll('[data-k]'),function(x){
+    var h=function(){var k=x.dataset.k;P[k]=x.type==='text'?x.value:x.type==='checkbox'?(x.checked?1:0):+x.value;var s=$('sv_'+k);if(s)s.textContent=P[k];redo()};
+    x.oninput=h;x.onchange=h;
+  });
+  if(t.bc)t.bc();
+}
+showH();drawTabs();render();
+</script>
+</body>
+</html>

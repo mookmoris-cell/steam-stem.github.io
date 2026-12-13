@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM & STEAM Информатика — Мини-игры</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --primary: #3b82f6;
+            --accent: #8b5cf6;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background: var(--primary);
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .game-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(96, 165, 250, 0.45);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.18);
+            color: #c4b5fd;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .game-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .game-card p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 18px;
+        }
+
+        .file-hint {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #93c5fd;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .open-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 10px;
+        }
+
+        .open-btn:hover {
+            opacity: 0.92;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">STEM/STEAM • Информатика 5–9</a>
+        <nav>
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="modules.html" class="nav-link">Модули</a>
+            <a href="minigames.html" class="nav-link active">Мини-игры</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="page-header">
+        <h1>Мини-игры</h1>
+        <p>Интерактивные игры для разминки, практики и закрепления материала.</p>
+    </div>
+
+    <div class="games-grid">
+        <!-- Пример карточки 1: замените имя файла на свой из папки games2/ -->
+        <article class="game-card">
+            <div>
+                <span class="badge">Мини-игра • 5- классы</span>
+                <h3> Minecraft</h3>
+                <p>Растровая и векторная графика</p>
+                <div class="file-hint"></div>
+            </div>
+            <a href="games2/minecarft.html" class="open-btn">Запустить игру →</a>
+        </article>
+
+        <!-- Пример карточки 2: замените имя файла на свой из папки games2/ -->
+        <article class="game-card">
+            <div>
+                <span class="badge">Мини-игра • 6 - классы</span>
+                <h3>Brawl Stars</h3>
+                <p>Динамичный раунд с вопросами по Python</p>
+                <div class="file-hint"></div>
+            </div>
+            <a href="games2/brawl_python_6.html" class="open-btn">Запустить игру →</a>
+        </article>
+
+        <!-- Пример карточки 3: шаблон под следующую игру в games2/ -->
+        <article class="game-card">
+            <div>
+                <span class="badge">Мини-игра • 7 - классы</span>
+                <h3>Roblox</h3>
+                <p> 3D-моделирование</p>
+                <div class="file-hint"></div>
+            </div>
+            <a href="games2/roblox_studio_3d_7.html" class="open-btn">Запустить игру →</a>
+        </article>
+    </div>
+</main>
+
+<footer>
+    Образовательный проект по информатике • STEM & STEAM-модули (5–9 классы)
+</footer>
+
+</body>
+</html>

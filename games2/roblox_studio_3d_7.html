@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBLOX STUDIO: 3D ОББИ АРЕНА (7 класс)</title>
+    <style>
+        /* ==========================================================================
+           1. ПЕРЕМЕННЫЕ И БАЗОВЫЙ СТИЛЬ ROBLOX STUDIO
+           ========================================================================== */
+        :root {
+            --rbx-bg-dark: #191B1D;
+            --rbx-panel: #232527;
+            --rbx-panel-light: #2E3134;
+            --rbx-border: #393B3D;
+            --rbx-border-dark: #111214;
+            --rbx-green: #00B06F;
+            --rbx-green-dark: #008553;
+            --rbx-blue: #00A2FF;
+            --rbx-blue-dark: #0077BD;
+            --rbx-orange: #FF9D00;
+            --rbx-orange-dark: #C77A00;
+            --rbx-red: #F63E3E;
+            --rbx-red-dark: #B82323;
+            --rbx-text: #FFFFFF;
+            --rbx-muted: #BDBEBE;
+            --font-main: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--rbx-bg-dark);
+            /* Фирменный пол Baseplate Roblox с сеткой шипов (studs) */
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.06) 2px, transparent 2.5px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px, 28px 28px, 28px 28px;
+            color: var(--rbx-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px;
+            overflow-x: hidden;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ==========================================================================
+           2. БЛОЧНЫЕ КНОПКИ И ПАНЕЛИ ROBLOX STUDIO
+           ========================================================================== */
+        .rbx-panel {
+            background-color: var(--rbx-panel);
+            border: 2px solid var(--rbx-border);
+            border-radius: 10px;
+            box-shadow: 0 6px 0 var(--rbx-border-dark), 0 10px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .rbx-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            font-family: var(--font-main);
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #fff;
+            border: 2px solid var(--rbx-border-dark);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.08s ease, filter 0.15s ease, box-shadow 0.08s ease;
+        }
+
+        .rbx-btn:active:not(:disabled) {
+            transform: translateY(3px);
+        }
+
+        .rbx-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #00C87E 0%, var(--rbx-green) 100%);
+            box-shadow: 0 4px 0 var(--rbx-green-dark);
+        }
+        .btn-green:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 var(--rbx-green-dark); }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #29B2FF 0%, var(--rbx-blue) 100%);
+            box-shadow: 0 4px 0 var(--rbx-blue-dark);
+        }
+        .btn-blue:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 var(--rbx-blue-dark); }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #FFB338 0%, var(--rbx-orange) 100%);
+            color: #191B1D;
+            box-shadow: 0 4px 0 var(--rbx-orange-dark);
+        }
+        .btn-orange:hover:not(:disabled) { filter: brightness(1.06); }
+        .btn-orange:active:not(:disabled) { box-shadow: 0 1px 0 var(--rbx-orange-dark); }
+
+        .btn-red {
+            background: linear-gradient(180deg, #FF5C5C 0%, var(--rbx-red) 100%);
+            box-shadow: 0 4px 0 var(--rbx-red-dark);
+        }
+        .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 var(--rbx-red-dark); }
+
+        .btn-gray {
+            background: linear-gradient(180deg, #3D4145 0%, #2E3134 100%);
+            box-shadow: 0 4px 0 #151618;
+        }
+        .btn-gray:hover:not(:disabled) { filter: brightness(1.12); }
+
+        /* ==========================================================================
+           3. ВЕРХНЯЯ ПАНЕЛЬ STUDIO RIBBON (HUD)
+           ========================================================================== */
+        .studio-header {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto 14px auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Значок наклоненного квадрата Roblox Studio */
+        .rbx-logo-sq {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #00A2FF, #0077BD);
+            border: 2px solid #fff;
+            border-radius: 6px;
+            transform: rotate(12deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 #004975;
+            flex-shrink: 0;
+        }
+        .rbx-logo-inner {
+            width: 11px;
+            height: 11px;
+            background: var(--rbx-bg-dark);
+            border: 2px solid #fff;
+        }
+
+        .hud-stats {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hud-pill {
+            background: #18191B;
+            border: 2px solid var(--rbx-border);
+            border-radius: 8px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .robux-badge {
+            color: var(--rbx-orange);
+        }
+
+        .xp-badge {
+            color: var(--rbx-blue);
+        }
+
+        /* ==========================================================================
+           4. КОНТЕЙНЕР ЭКРАНОВ И СТАРТОВЫЙ ЭКРАН
+           ========================================================================== */
+        .main-container {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-banner {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: rgba(0, 162, 255, 0.16);
+            border: 1.5px solid var(--rbx-blue);
+            color: #66C7FF;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: clamp(26px, 4.5vw, 44px);
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 0 #0D0E10;
+            margin-bottom: 6px;
+        }
+        .hero-title span {
+            color: var(--rbx-blue);
+        }
+
+        .hero-subtitle {
+            color: var(--rbx-muted);
+            font-size: 14px;
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.45;
+        }
+
+        /* Сетка выбора аватара разработчика */
+        .avatars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .avatar-card {
+            background: var(--rbx-panel);
+            border: 2.5px solid var(--rbx-border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            position: relative;
+            box-shadow: 0 5px 0 var(--rbx-border-dark);
+        }
+
+        .avatar-card:hover {
+            transform: translateY(-4px);
+            border-color: #5C6166;
+        }
+
+        .avatar-card.selected {
+            border-color: var(--rbx-green);
+            background: linear-gradient(180deg, #24332E 0%, #1F2422 100%);
+            box-shadow: 0 0 0 2px rgba(0, 176, 111, 0.35), 0 6px 0 #005938;
+        }
+
+        .avatar-rarity {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            border: 1px solid #000;
+        }
+
+        .avatar-svg-wrap {
+            width: 86px;
+            height: 86px;
+            margin: 4px auto 10px auto;
+        }
+
+        .avatar-name {
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .avatar-desc {
+            font-size: 12.5px;
+            color: var(--rbx-muted);
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .avatar-perk {
+            background: #17181A;
+            border: 1.5px solid var(--rbx-border);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #FFD166;
+        }
+
+        /* Карточка целей обучения */
+        .curriculum-box {
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .curriculum-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--rbx-blue);
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .goal-item {
+            background: #191B1D;
+            border: 1.5px solid var(--rbx-border);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .goal-code {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .goal-desc {
+            font-size: 12px;
+            color: var(--rbx-muted);
+            line-height: 1.35;
+        }
+
+        /* ==========================================================================
+           5. ИГРОВОЙ ЭКРАН (STUDIO WORKSPACE + OBBY PROGRESS)
+           ========================================================================== */
+        .obby-bar-panel {
+            padding: 12px 16px;
+            margin-bottom: 14px;
+        }
+
+        .obby-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .anchors-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .level-pill {
+            background: var(--rbx-blue);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Чекпоинты Obby (1..16) */
+        .obby-track {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .checkpoint-node {
+            flex: 1;
+            min-width: 14px;
+            height: 12px;
+            background: #151618;
+            border: 1.5px solid var(--rbx-border);
+            border-radius: 4px;
+            transition: all 0.25s ease;
+        }
+        .checkpoint-node.passed {
+            background: var(--rbx-green);
+            border-color: #52FFB8;
+        }
+        .checkpoint-node.failed {
+            background: var(--rbx-red);
+            border-color: #FF8A8A;
+        }
+        .checkpoint-node.current {
+            background: var(--rbx-orange);
+            border-color: #FFF;
+            transform: scaleY(1.25);
+        }
+
+        /* Рабочая область: слева 3D Viewport, справа Explorer/Properties и задание */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 880px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Панель 3D Viewport */
+        .viewport-panel {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background: #1B1D1F;
+            border-bottom: 2px solid var(--rbx-border);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--rbx-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 290px;
+            background: radial-gradient(circle at center, #262B33 0%, #15171A 100%);
+            cursor: grab;
+            touch-action: none;
+        }
+        .canvas-wrapper:active {
+            cursor: grabbing;
+        }
+
+        #viewport-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .viewport-overlay-top {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        .axis-legend {
+            background: rgba(20, 22, 24, 0.82);
+            border: 1px solid var(--rbx-border);
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .viewport-controls-bar {
+            background: #1B1D1F;
+            border-top: 2px solid var(--rbx-border);
+            padding: 8px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        /* Панель Properties / Задание */
+        .task-panel {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .task-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .goal-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--rbx-blue);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.38;
+            color: #fff;
+        }
+
+        /* Шпаргалка Studio Docs */
+        .docs-box {
+            background: rgba(0, 162, 255, 0.12);
+            border: 1.5px solid var(--rbx-blue);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #D6F0FF;
+            animation: popIn 0.25s ease;
+        }
+
+        /* Варианты ответов */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 6px;
+        }
+
+        .option-card {
+            background: var(--rbx-panel-light);
+            border: 2px solid var(--rbx-border);
+            border-radius: 9px;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #141517;
+            transition: all 0.12s ease;
+        }
+        .option-card:hover:not(:disabled) {
+            background: #373B3F;
+            border-color: var(--rbx-blue);
+            transform: translateY(-1px);
+        }
+        .option-card:disabled {
+            cursor: default;
+        }
+        .option-card.correct {
+            background: rgba(0, 176, 111, 0.28) !important;
+            border-color: var(--rbx-green) !important;
+            box-shadow: 0 3px 0 #005938 !important;
+        }
+        .option-card.wrong {
+            background: rgba(246, 62, 62, 0.28) !important;
+            border-color: var(--rbx-red) !important;
+            box-shadow: 0 3px 0 #7D1717 !important;
+        }
+
+        .opt-key {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #191B1D;
+            border: 1.5px solid var(--rbx-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--rbx-orange);
+            flex-shrink: 0;
+        }
+
+        /* Интерактив: Timeline ключевых кадров (7.3.2.2) */
+        .timeline-editor {
+            background: #17181A;
+            border: 2px solid var(--rbx-border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 6px;
+        }
+
+        .timeline-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .keyframe-diamonds {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #232527;
+            border: 1.5px solid var(--rbx-border);
+            border-radius: 6px;
+            padding: 6px 12px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .kf-marker {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--rbx-orange);
+        }
+
+        .diamond-icon {
+            width: 11px;
+            height: 11px;
+            background: var(--rbx-orange);
+            border: 1.5px solid #000;
+            transform: rotate(45deg);
+            display: inline-block;
+        }
+
+        .timeline-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .prop-field {
+            background: #232527;
+            border: 1.5px solid var(--rbx-border);
+            border-radius: 7px;
+            padding: 7px 9px;
+        }
+        .prop-field label {
+            display: block;
+            font-size: 11px;
+            color: var(--rbx-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .prop-field select, .prop-field input[type="range"] {
+            width: 100%;
+            background: #151618;
+            color: #fff;
+            border: 1px solid var(--rbx-border);
+            border-radius: 5px;
+            padding: 4px 6px;
+            font-weight: 700;
+            font-size: 12.5px;
+        }
+
+        /* Интерактив: Сопоставление (7.3.2.1 и 7.1.1.1) */
+        .match-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .match-row {
+            background: #18191B;
+            border: 1.5px solid var(--rbx-border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .match-row select {
+            background: #2B2E31;
+            color: #fff;
+            border: 1.5px solid var(--rbx-blue);
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-weight: 700;
+            font-size: 12.5px;
+            min-width: 185px;
+        }
+
+        /* Блок обратной связи */
+        .feedback-box {
+            margin-top: 14px;
+            border-radius: 10px;
+            padding: 12px 14px;
+            border: 2px solid #000;
+            animation: popIn 0.25s ease;
+        }
+        .feedback-box.win {
+            background: linear-gradient(135deg, rgba(0, 176, 111, 0.24), rgba(0, 110, 68, 0.35));
+            border-color: var(--rbx-green);
+        }
+        .feedback-box.lose {
+            background: linear-gradient(135deg, rgba(246, 62, 62, 0.24), rgba(145, 24, 24, 0.35));
+            border-color: var(--rbx-red);
+        }
+
+        .feedback-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .feedback-title {
+            font-size: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .feedback-explain {
+            font-size: 13px;
+            color: #EAEAEA;
+            line-height: 1.42;
+            background: rgba(0, 0, 0, 0.28);
+            padding: 8px 10px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================================================
+           6. ЭКРАН ИТОГОВ СОР №2
+           ========================================================================== */
+        .results-panel {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stats-cards-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            max-width: 680px;
+            margin: 18px auto;
+        }
+
+        .stat-box {
+            background: #18191B;
+            border: 2px solid var(--rbx-border);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: 900;
+            margin-top: 4px;
+        }
+
+        .goals-report {
+            max-width: 680px;
+            margin: 0 auto 20px auto;
+            background: #18191B;
+            border: 2px solid var(--rbx-border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .report-bar-item {
+            margin-bottom: 12px;
+        }
+        .report-bar-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .report-bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 12px;
+            background: #101113;
+            border: 1.5px solid var(--rbx-border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        /* Модальное окно выхода */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-card {
+            max-width: 380px;
+            width: 100%;
+            padding: 22px;
+            text-align: center;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: popIn 0.25s ease forwards; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shake 0.35s ease; }
+
+        footer {
+            text-align: center;
+            font-size: 11.5px;
+            color: #7D8287;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         ВЕРХНЯЯ ПАНЕЛЬ ROBLOX STUDIO (HUD)
+         ========================================================================== -->
+    <header class="rbx-panel studio-header">
+        <div class="brand-box">
+            <button onclick="confirmExitToMenu()" class="rbx-btn btn-gray" style="padding: 7px 12px; font-size: 12px;" title="Вернуться в лобби">
+                🏠 Лобби
+            </button>
+            <div class="rbx-logo-sq" aria-hidden="true">
+                <div class="rbx-logo-inner"></div>
+            </div>
+            <div>
+                <div style="font-weight: 900; font-size: 15px; letter-spacing: 0.4px;">ROBLOX STUDIO</div>
+                <div style="font-size: 11px; color: var(--rbx-blue); font-weight: 700;">3D Обби Арена • 7 класс</div>
+            </div>
+        </div>
+
+        <div class="hud-stats">
+            <div class="hud-pill" title="Текущий ранг разработчика">
+                <span id="hud-badge-icon">🧱</span>
+                <span id="hud-badge-name" style="color: #fff;">NOOB BUILDER</span>
+            </div>
+
+            <div class="hud-pill xp-badge" title="Опыт 3D-моделирования">
+                <span>⚡</span>
+                <span id="hud-xp">0 XP</span>
+            </div>
+
+            <div class="hud-pill robux-badge" title="Robux для открытия Studio Docs (подсказок)">
+                <span>R$</span>
+                <span id="hud-robux">30</span>
+            </div>
+
+            <button id="sound-btn" onclick="toggleSound()" class="rbx-btn btn-blue" style="padding: 7px 11px; font-size: 13px;" title="Включить/выключить звук">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ
+         ========================================================================== -->
+    <main class="main-container">
+
+        <!-- ЭКРАН 1: СТАРТОВОЕ ЛОББИ И ВЫБОР АВАТАРА -->
+        <section id="screen-start" class="animate-pop">
+            <div class="hero-banner">
+                <div class="tag-pill">Информатика • 7 класс • Раздел «3D моделирование» (СОР №2)</div>
+                <h1 class="hero-title">ROBLOX STUDIO: <span>3D ОББИ АРЕНА</span></h1>
+                <p class="hero-subtitle">
+                    Стань создателем собственной 3D-игры! Пройди 16 чекпоинтов в интерактивном 3D-вьюпорте: освой компьютерные модели, графические примитивы, тела вращения и анимацию по ключевым кадрам.
+                </p>
+            </div>
+
+            <!-- Выбор аватара-разработчика -->
+            <div class="avatars-grid">
+                <!-- Аватар 1: Noob Builder -->
+                <div id="avatar-noob" onclick="selectAvatar('noob')" class="avatar-card selected">
+                    <span class="avatar-rarity" style="background: var(--rbx-orange); color: #000;">Классика</span>
+                    <div class="avatar-svg-wrap">
+                        <svg viewBox="0 0 100 100" width="100%" height="100%">
+                            <!-- Голова Нуба -->
+                            <rect x="24" y="10" width="52" height="44" rx="10" fill="#F5CD30" stroke="#000" stroke-width="4"/>
+                            <circle cx="40" cy="30" r="4" fill="#000"/>
+                            <circle cx="60" cy="30" r="4" fill="#000"/>
+                            <path d="M 40 41 Q 50 48 60 41" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Торс синий -->
+                            <rect x="18" y="56" width="64" height="36" rx="6" fill="#0D69AC" stroke="#000" stroke-width="4"/>
+                            <!-- Руки жёлтые -->
+                            <rect x="4" y="58" width="14" height="30" rx="4" fill="#F5CD30" stroke="#000" stroke-width="3.5"/>
+                            <rect x="82" y="58" width="14" height="30" rx="4" fill="#F5CD30" stroke="#000" stroke-width="3.5"/>
+                            <!-- Значок кубика -->
+                            <text x="50" y="79" fill="#fff" font-size="13" font-weight="900" text-anchor="middle">PART</text>
+                        </svg>
+                    </div>
+                    <div class="avatar-name" style="color: #F5CD30;">NOOB BUILDER</div>
+                    <div class="avatar-desc">Легенда Roblox! Строит мосты и башни из примитивов быстрее всех на сервере.</div>
+                    <div class="avatar-perk">⭐ Бонус: +15 стартовых R$ для подсказок Studio Docs!</div>
+                </div>
+
+                <!-- Аватар 2: 3D Artist -->
+                <div id="avatar-artist" onclick="selectAvatar('artist')" class="avatar-card">
+                    <span class="avatar-rarity" style="background: var(--rbx-blue); color: #fff;">Профи</span>
+                    <div class="avatar-svg-wrap">
+                        <svg viewBox="0 0 100 100" width="100%" height="100%">
+                            <!-- Кепка -->
+                            <rect x="22" y="8" width="56" height="14" rx="5" fill="#00A2FF" stroke="#000" stroke-width="3.5"/>
+                            <rect x="48" y="16" width="38" height="6" rx="3" fill="#0077BD" stroke="#000" stroke-width="2.5"/>
+                            <!-- Голова -->
+                            <rect x="25" y="20" width="50" height="36" rx="9" fill="#FFCC99" stroke="#000" stroke-width="4"/>
+                            <!-- VR / 3D очки -->
+                            <rect x="28" y="29" width="44" height="13" rx="4" fill="#191B1D" stroke="#000" stroke-width="2.5"/>
+                            <rect x="32" y="32" width="15" height="7" rx="2" fill="#00E5FF"/>
+                            <rect x="53" y="32" width="15" height="7" rx="2" fill="#FF4D8D"/>
+                            <!-- Худи -->
+                            <rect x="18" y="58" width="64" height="34" rx="6" fill="#2E3134" stroke="#000" stroke-width="4"/>
+                            <text x="50" y="80" fill="#00E5FF" font-size="12" font-weight="900" text-anchor="middle">X Y Z</text>
+                        </svg>
+                    </div>
+                    <div class="avatar-name" style="color: var(--rbx-blue);">3D ARTIST</div>
+                    <div class="avatar-desc">Мастер тел вращения и ключевых кадров. Настраивает идеальную анимацию на таймлайне.</div>
+                    <div class="avatar-perk">⭐ Бонус: +5 бонусных XP за каждый пройденный чекпоинт!</div>
+                </div>
+
+                <!-- Аватар 3: Anchor Admin -->
+                <div id="avatar-admin" onclick="selectAvatar('admin')" class="avatar-card">
+                    <span class="avatar-rarity" style="background: var(--rbx-green); color: #000;">Защита</span>
+                    <div class="avatar-svg-wrap">
+                        <svg viewBox="0 0 100 100" width="100%" height="100%">
+                            <!-- Корона-якорь -->
+                            <polygon points="28,16 36,6 50,14 64,6 72,16" fill="#FF9D00" stroke="#000" stroke-width="3"/>
+                            <!-- Голова -->
+                            <rect x="25" y="16" width="50" height="38" rx="9" fill="#E8B892" stroke="#000" stroke-width="4"/>
+                            <circle cx="40" cy="33" r="4" fill="#000"/>
+                            <circle cx="60" cy="33" r="4" fill="#000"/>
+                            <rect x="41" y="43" width="18" height="4" rx="2" fill="#000"/>
+                            <!-- Броня -->
+                            <rect x="18" y="56" width="64" height="36" rx="6" fill="#00B06F" stroke="#000" stroke-width="4"/>
+                            <text x="50" y="79" fill="#fff" font-size="12" font-weight="900" text-anchor="middle">ANCHOR</text>
+                        </svg>
+                    </div>
+                    <div class="avatar-name" style="color: var(--rbx-green);">ANCHOR ADMIN</div>
+                    <div class="avatar-desc">Хранитель стабильности сцены! Закрепляет блоки так, чтобы они не падали в пропасть.</div>
+                    <div class="avatar-perk">⭐ Бонус: 4 щита Anchor ⚓ вместо 3 (доп. защита от ошибок)!</div>
+                </div>
+            </div>
+
+            <!-- Учебные цели программы 7 класса -->
+            <div class="rbx-panel curriculum-box">
+                <div class="curriculum-title">🎯 Учебные цели программы 7 класса (Подготовка к СОР №2):</div>
+                <div class="curriculum-grid">
+                    <div class="goal-item">
+                        <div class="goal-code" style="color: var(--rbx-orange);">1. Редактор 3D-графики (7.3.2.1)</div>
+                        <div class="goal-desc">Применение компьютерных моделей (медицина, архитектура, симуляторы, кино) и отличие от материальных моделей.</div>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-code" style="color: var(--rbx-blue);">2. 3D модели объектов (7.1.1.1)</div>
+                        <div class="goal-desc">Графические примитивы (Куб, Сфера, Цилиндр, Конус, Тор, Клин), тела вращения и инструменты Move, Rotate, Scale.</div>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-code" style="color: var(--rbx-green);">3. 3D анимация и СОР №2 (7.3.2.2)</div>
+                        <div class="goal-desc">Положение, вращение и масштаб в ключевых кадрах (Keyframes), интерполяция и шкала кадров Timeline (FPS).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button onclick="startGame(false)" class="rbx-btn btn-green" style="font-size: 18px; padding: 14px 36px;">
+                    ▶ PLAY STUDIO (16 ЧЕКПОИНТОВ)
+                </button>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2: ИГРОВОЕ РАБОЧЕЕ ПРОСТРАНСТВО ROBLOX STUDIO -->
+        <section id="screen-game" class="hidden">
+            <!-- Верхняя шкала чекпоинтов Obby -->
+            <div class="rbx-panel obby-bar-panel">
+                <div class="obby-top-row">
+                    <div class="anchors-box" id="anchors-container" title="Запас прочности (Якоря Anchor)">
+                        <!-- Заполняется через JS -->
+                    </div>
+
+                    <div id="stage-badge" class="level-pill">
+                        Уровень 1 • Компьютерные модели
+                    </div>
+
+                    <div style="font-weight: 900; font-size: 14px;">
+                        Чекпоинт <span id="cp-current" style="color: var(--rbx-orange);">1</span> / <span id="cp-total">16</span>
+                    </div>
+                </div>
+
+                <!-- Полоса чекпоинтов -->
+                <div class="obby-track" id="obby-track">
+                    <!-- Заполняется через JS -->
+                </div>
+            </div>
+
+            <!-- Двухколоночный интерфейс Studio: 3D Viewport + Properties/Задание -->
+            <div class="workspace-grid">
+                <!-- ЛЕВАЯ ПАНЕЛЬ: ИНТЕРАКТИВНЫЙ 3D VIEWPORT -->
+                <div class="rbx-panel viewport-panel">
+                    <div class="panel-header">
+                        <span>🧊 3D Viewport — Workspace</span>
+                        <span id="viewport-mode-label" style="color: var(--rbx-blue);">Интерактивный 3D</span>
+                    </div>
+
+                    <div class="canvas-wrapper" id="canvas-wrapper">
+                        <canvas id="viewport-canvas"></canvas>
+
+                        <div class="viewport-overlay-top">
+                            <div class="axis-legend">
+                                <span style="color: #FF5252; font-weight: 900;">X</span>
+                                <span style="color: #4DFF88; font-weight: 900;">Y</span>
+                                <span style="color: #4DB8FF; font-weight: 900;">Z</span>
+                            </div>
+                            <div id="viewport-hint-pill" style="background: rgba(20,22,24,0.82); border: 1px solid var(--rbx-border); padding: 4px 8px; border-radius: 6px; color: #BDBEBE;">
+                                🖱️ Тяни, чтобы вращать 3D
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Нижняя панель инструментов Viewport -->
+                    <div class="viewport-controls-bar">
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span style="color: var(--rbx-muted); font-weight: 700;">Угол обзора:</span>
+                            <button onclick="resetCamera()" class="rbx-btn btn-gray" style="padding: 4px 9px; font-size: 11px;">
+                                🎥 Сброс камеры
+                            </button>
+                        </div>
+                        <div id="viewport-extra-ctrl">
+                            <!-- Дополнительная кнопка (например, вращение тела вращения или запуск анимации) -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПРАВАЯ ПАНЕЛЬ: PROPERTIES И ЗАДАНИЕ -->
+                <div class="rbx-panel task-panel" id="task-panel">
+                    <div>
+                        <div class="task-header-row">
+                            <div>
+                                <div id="q-goal" class="goal-tag">Цель обучения: 7.3.2.1</div>
+                                <h2 id="q-prompt" class="question-text">Загрузка задания...</h2>
+                            </div>
+                            <button id="docs-btn" onclick="useStudioDocs()" class="rbx-btn btn-orange" style="padding: 8px 12px; font-size: 12px; flex-shrink: 0;">
+                                📘 Docs (10 R$)
+                            </button>
+                        </div>
+
+                        <!-- Шпаргалка Studio Docs -->
+                        <div id="docs-box" class="docs-box hidden">
+                            <strong style="color: var(--rbx-blue);">📘 Studio Docs (Шпаргалка):</strong>
+                            <div id="docs-text" style="margin-top: 4px;"></div>
+                        </div>
+
+                        <!-- Зона ответа (зависит от типа вопроса) -->
+                        <div id="answer-zone"></div>
+                    </div>
+
+                    <!-- Панель результата ответа -->
+                    <div id="feedback-box" class="feedback-box hidden">
+                        <div class="feedback-top">
+                            <span id="fb-icon" style="font-size: 22px;">✅</span>
+                            <div id="fb-title" class="feedback-title">ЧЕКПОИНТ ПРОЙДЕН!</div>
+                        </div>
+                        <div id="fb-explain" class="feedback-explain"></div>
+                        <div style="text-align: right;">
+                            <button id="next-cp-btn" onclick="nextCheckpoint()" class="rbx-btn btn-green">
+                                СЛЕДУЮЩИЙ ЧЕКПОИНТ ➔
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 3: ИТОГИ СОР №2 -->
+        <section id="screen-results" class="hidden animate-pop">
+            <div class="rbx-panel results-panel">
+                <div class="tag-pill">Отчёт Roblox Studio • СОР №2 завершён</div>
+                <h2 id="res-title" class="hero-title" style="margin-bottom: 6px;">МИССИЯ ВЫПОЛНЕНА!</h2>
+                <p id="res-subtitle" class="hero-subtitle">Ты успешно прошёл 3D-арену и закрепил все ключевые инструменты моделирования и анимации.</p>
+
+                <div class="stats-cards-row">
+                    <div class="stat-box">
+                        <div style="font-size: 11px; color: var(--rbx-muted); font-weight: 800; text-transform: uppercase;">Заработано опыта</div>
+                        <div id="res-xp" class="stat-val" style="color: var(--rbx-blue);">0 XP</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="font-size: 11px; color: var(--rbx-muted); font-weight: 800; text-transform: uppercase;">Присвоен бейдж</div>
+                        <div id="res-badge" class="stat-val" style="color: var(--rbx-orange); font-size: 18px;">🏆 3D MASTER</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="font-size: 11px; color: var(--rbx-muted); font-weight: 800; text-transform: uppercase;">Результат СОР №2</div>
+                        <div id="res-accuracy" class="stat-val" style="color: var(--rbx-green);">100%</div>
+                    </div>
+                </div>
+
+                <!-- Детализация по 3 целям обучения 7 класса -->
+                <div class="goals-report">
+                    <div style="font-size: 13px; font-weight: 900; color: var(--rbx-blue); text-transform: uppercase; margin-bottom: 12px;">
+                        📊 Статистика по целям обучения 7 класса:
+                    </div>
+                    <div id="goals-report-list"></div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                    <button id="retry-mistakes-btn" onclick="startGame(true)" class="rbx-btn btn-red hidden">
+                        🔧 Исправить ошибки (<span id="mistakes-count">0</span>)
+                    </button>
+                    <button onclick="startGame(false)" class="rbx-btn btn-green">
+                        🔄 Пройти Обби заново
+                    </button>
+                    <button onclick="goToLobby()" class="rbx-btn btn-blue">
+                        🦸 Сменить аватар
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ВЫХОДА -->
+    <div id="exit-modal" class="modal-backdrop hidden">
+        <div class="rbx-panel modal-card animate-pop">
+            <div style="font-size: 34px; margin-bottom: 8px;">⚠️</div>
+            <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 8px;">ОСТАНОВИТЬ ТЕСТ В STUDIO?</h3>
+            <p style="font-size: 13px; color: var(--rbx-muted); margin-bottom: 16px;">
+                Текущий прогресс чекпоинтов будет сброшен. Вернуться в стартовое лобби?
+            </p>
+            <div style="display: flex; justify-content: center; gap: 10px;">
+                <button onclick="closeExitModal()" class="rbx-btn btn-green">Продолжить</button>
+                <button onclick="goToLobby()" class="rbx-btn btn-red">В лобби</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        ROBLOX STUDIO: 3D Обби Арена • Информатика 7 класс • Раздел «3D моделирование» (Цели 7.3.2.1, 7.1.1.1, 7.3.2.2)
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. ЗВУКОВОЙ СИНТЕЗАТОР WEB AUDIO API (БЕЗ ВНЕШНИХ ФАЙЛОВ)
+           ========================================================================== */
+        let soundOn = true;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+            if (soundOn) {
+                ensureAudio();
+                beep(580, 'triangle', 0.08, 0.12);
+            }
+        }
+
+        function beep(freq, type, dur, vol = 0.14, delay = 0) {
+            if (!soundOn) return;
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        const SFX = {
+            click: () => beep(520, 'square', 0.05, 0.08),
+            snap: () => {
+                // Классический звук стыковки деталей в Roblox Studio
+                beep(320, 'triangle', 0.06, 0.14, 0);
+                beep(640, 'triangle', 0.08, 0.14, 0.04);
+            },
+            checkpoint: () => {
+                beep(523.25, 'triangle', 0.11, 0.16, 0);
+                beep(659.25, 'triangle', 0.11, 0.16, 0.08);
+                beep(783.99, 'triangle', 0.13, 0.16, 0.16);
+                beep(1046.5, 'sine', 0.24, 0.18, 0.24);
+            },
+            error: () => {
+                beep(210, 'sawtooth', 0.16, 0.15, 0);
+                beep(155, 'sawtooth', 0.25, 0.16, 0.13);
+            },
+            docs: () => {
+                beep(740, 'sine', 0.08, 0.13, 0);
+                beep(987.77, 'sine', 0.15, 0.14, 0.07);
+            },
+            win: () => {
+                const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const times = [0, 0.11, 0.22, 0.33, 0.48, 0.62];
+                notes.forEach((f, i) => beep(f, 'triangle', 0.2, 0.18, times[i]));
+            }
+        };
+
+        /* ==========================================================================
+           2. ДАННЫЕ АВАТАРОВ И БЕЙДЖЕЙ
+           ========================================================================== */
+        const AVATARS = {
+            noob: {
+                id: 'noob',
+                name: 'Noob Builder',
+                bonusRobux: 15,
+                bonusXP: 0,
+                maxAnchors: 3
+            },
+            artist: {
+                id: 'artist',
+                name: '3D Artist',
+                bonusRobux: 0,
+                bonusXP: 5,
+                maxAnchors: 3
+            },
+            admin: {
+                id: 'admin',
+                name: 'Anchor Admin',
+                bonusRobux: 0,
+                bonusXP: 0,
+                maxAnchors: 4
+            }
+        };
+
+        const RANKS = [
+            { minXP: 0,   name: 'NOOB BUILDER',    icon: '🧱' },
+            { minXP: 45,  name: 'JUNIOR MODELER',  icon: '📐' },
+            { minXP: 95,  name: 'OBBY CREATOR',    icon: '🏗️' },
+            { minXP: 145, name: 'ANIMATION PRO',   icon: '🎬' },
+            { minXP: 190, name: 'ROBLOX 3D MASTER',icon: '👑' }
+        ];
+
+        /* ==========================================================================
+           3. БАЗА ИЗ 16 ЧЕКПОИНТОВ (ВСЕ ЦЕЛИ 7 КЛАССА + СОР №2)
+           ========================================================================== */
+        const CHECKPOINTS = [
+            // --- УРОВЕНЬ 1: РЕДАКТОР ТРЕХМЕРНОЙ ГРАФИКИ (7.3.2.1) ---
+            {
+                id: 1,
+                goalKey: 'models',
+                stageTitle: 'Уровень 1 • Компьютерные модели',
+                goalLabel: 'Цель 7.3.2.1: Применение компьютерных моделей',
+                type: 'choice',
+                scene: { mode: 'crash_sim' },
+                prompt: 'Автомобильный завод хочет проверить прочность нового кузова при ударе, не разбивая десятки дорогих настоящих машин. Какой вид моделирования для этого используют?',
+                options: [
+                    { text: 'Компьютерную 3D-модель и виртуальный краш-тест (симуляцию)', correct: true },
+                    { text: 'Материальную модель из пластилина в натуральную величину', correct: false },
+                    { text: 'Словесное описание автомобиля в текстовом редакторе', correct: false },
+                    { text: 'Бумажный макет оригами', correct: false }
+                ],
+                docs: 'Компьютерные 3D-модели позволяют проводить виртуальные испытания (краш-тесты, аэродинамику), экономя время и ресурсы без разрушения реальных объектов.',
+                explanation: 'Верно! Компьютерное 3D-моделирование позволяет безопасно и дёшево рассчитать деформацию кузова при ударе до сборки реального автомобиля.'
+            },
+            {
+                id: 2,
+                goalKey: 'models',
+                stageTitle: 'Уровень 1 • Компьютерные модели',
+                goalLabel: 'Цель 7.3.2.1: Компьютерные и материальные модели',
+                type: 'match',
+                scene: { mode: 'architecture' },
+                prompt: 'Установи соответствие между примером модели и её типом (Компьютерная или Материальная):',
+                pairs: [
+                    { left: '3D-проект дома в программе (BIM / SketchUp)', answer: 'Компьютерная модель' },
+                    { left: 'Макет здания из картона и клея на столе', answer: 'Материальная модель' },
+                    { left: 'Виртуальный тренажёр-симулятор полёта пилота', answer: 'Компьютерная модель' }
+                ],
+                choices: ['Компьютерная модель', 'Материальная модель'],
+                docs: 'Материальные (натурные) модели можно потрогать руками (макет, глобус, муляж). Компьютерные (информационные) создаются с помощью программ на ПК.',
+                explanation: 'Отлично! Цифровой 3D-проект здания и авиасимулятор существуют в памяти компьютера (компьютерные модели), а картонный макет — это физическая (материальная) модель.'
+            },
+            {
+                id: 3,
+                goalKey: 'models',
+                stageTitle: 'Уровень 1 • Компьютерные модели',
+                goalLabel: 'Цель 7.3.2.1: Сферы применения 3D-моделирования',
+                type: 'choice',
+                scene: { mode: 'medical' },
+                prompt: 'В современной медицине перед сложной операцией врачи строят точную 3D-модель кости или органа пациента по снимкам томографа. Зачем это нужно?',
+                options: [
+                    { text: 'Чтобы заранее спланировать ход операции и распечатать точный протез на 3D-принтере', correct: true },
+                    { text: 'Только для создания мультфильмов о врачах', correct: false },
+                    { text: 'Чтобы заменить компьютерную диагностику бумажной анкетой', correct: false },
+                    { text: '3D-модели в медицине вообще не применяются', correct: false }
+                ],
+                docs: 'В медицине 3D-модели используются для хирургического планирования, протезирования и биопечати.',
+                explanation: 'Точно! 3D-модель по данным МРТ/КТ помогает хирургам изучить строение органа и изготовить индивидуальный имплант.'
+            },
+
+            // --- УРОВЕНЬ 2: ГРАФИЧЕСКИЕ ПРИМИТИВЫ И ПРЕОБРАЗОВАНИЯ (7.1.1.1) ---
+            {
+                id: 4,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 2 • Примитивы и оси X, Y, Z',
+                goalLabel: 'Цель 7.1.1.1: Графические примитивы 3D-редактора',
+                type: 'choice',
+                scene: { mode: 'primitive_showcase', shape: 'torus' },
+                prompt: 'Посмотри на 3D-вьюпорт слева! Какой графический примитив сейчас вращается на сцене (он часто используется как спасательный круг или портал в Obby)?',
+                options: [
+                    { text: 'Тор (Torus)', correct: true },
+                    { text: 'Конус (Cone)', correct: false },
+                    { text: 'Цилиндр (Cylinder)', correct: false },
+                    { text: 'Клин (Wedge)', correct: false }
+                ],
+                docs: 'Основные 3D-примитивы: Куб (Cube/Box), Сфера (Sphere), Цилиндр (Cylinder), Конус (Cone), Тор (Torus — форма бублика/кольца) и Клин (Wedge).',
+                explanation: 'Это Тор (Torus) — геометрическое тело в форме кольца или бублика, получаемое вращением окружности вокруг оси.'
+            },
+            {
+                id: 5,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 2 • Примитивы и оси X, Y, Z',
+                goalLabel: 'Цель 7.1.1.1: Инструменты преобразования объектов',
+                type: 'choice',
+                scene: { mode: 'transform_demo', tool: 'scale' },
+                prompt: 'Ты добавил в Roblox Studio стандартный куб (Part), и тебе нужно вытянуть его в длинный мост через лаву, не меняя его положение. Какой инструмент 3D-редактора нужно выбрать?',
+                options: [
+                    { text: 'Scale (Масштабирование)', correct: true },
+                    { text: 'Rotate (Вращение)', correct: false },
+                    { text: 'Move (Перемещение)', correct: false },
+                    { text: 'Color (Цвет)', correct: false }
+                ],
+                docs: 'Три главных инструмента преобразования в 3D-редакторе: Move (перемещение), Rotate (поворот вокруг осей), Scale (изменение размеров / масштабирование).',
+                explanation: 'Инструмент Scale (Масштабирование) растягивает или сжимает 3D-объект вдоль выбранной оси, превращая куб в длинную платформу-мост!'
+            },
+            {
+                id: 6,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 2 • Примитивы и оси X, Y, Z',
+                goalLabel: 'Цель 7.1.1.1: Ориентация по осям X, Y, Z',
+                type: 'choice',
+                scene: { mode: 'axes_lift' },
+                prompt: 'В Roblox Studio и многих 3D-редакторах вертикальная ось высоты обозначается зелёной стрелкой. Какая это буква оси, если нужно поднять платформу Obby высоко вверх?',
+                options: [
+                    { text: 'Ось Y (зелёная)', correct: true },
+                    { text: 'Ось X (красная)', correct: false },
+                    { text: 'Ось Z (синяя)', correct: false },
+                    { text: 'Ось W (жёлтая)', correct: false }
+                ],
+                docs: 'Цветовая схема осей (RGB = XYZ): X — красная (влево/вправо), Y — зелёная (вверх/вниз в Roblox Studio), Z — синяя (вперёд/назад).',
+                explanation: 'В системе координат Roblox Studio ось Y (зелёная) отвечает за высоту (вверх/вниз). Поднимая объект по Y, ты поднимаешь его над землёй!'
+            },
+            {
+                id: 7,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 2 • Примитивы и оси X, Y, Z',
+                goalLabel: 'Цель 7.1.1.1: Преобразование примитивов',
+                type: 'choice',
+                scene: { mode: 'ramp_wedge' },
+                prompt: 'Игроку нужно забраться на высокую стену в Obby. Какой графический примитив представляет собой прямоугольный блок со скошенной гранью (горку/трамплин)?',
+                options: [
+                    { text: 'Клин (Wedge)', correct: true },
+                    { text: 'Сфера (Sphere)', correct: false },
+                    { text: 'Тор (Torus)', correct: false },
+                    { text: 'Цилиндр (Cylinder)', correct: false }
+                ],
+                docs: 'Клин (Wedge) — базовый примитив в Roblox Studio и 3D-редакторах, имеющий треугольное сечение и наклонную плоскость.',
+                explanation: 'Клин (Wedge) идеально подходит для создания трамплинов, крыш домов и наклонных подъёмов!'
+            },
+            {
+                id: 8,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 2 • Примитивы и оси X, Y, Z',
+                goalLabel: 'Цель 7.1.1.1: Редактирование сетки (Extrude / Bevel)',
+                type: 'choice',
+                scene: { mode: 'extrude_demo' },
+                prompt: 'Какой инструмент 3D-моделирования позволяет «выдавить» выделенную грань полигонального объекта, чтобы создать новый выступ или башню из крыши куба?',
+                options: [
+                    { text: 'Extrude (Экструдирование / Выдавливание)', correct: true },
+                    { text: 'Delete (Удаление)', correct: false },
+                    { text: 'Render (Рендеринг)', correct: false },
+                    { text: 'Keyframe (Ключевой кадр)', correct: false }
+                ],
+                docs: 'Extrude (Выдавливание) — базовый инструмент полигонального моделирования, вытягивающий грань или ребро для создания новой геометрии.',
+                explanation: 'Extrude (Выдавливание) вытягивает выбранную грань, добавляя новые боковые стенки — так строят сложные здания из простого куба.'
+            },
+
+            // --- УРОВЕНЬ 3: ТЕЛА ВРАЩЕНИЯ (7.1.1.1) ---
+            {
+                id: 9,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 3 • Тела вращения (Spin / Lathe)',
+                goalLabel: 'Цель 7.1.1.1: Создание тел вращения',
+                type: 'lathe_interactive',
+                scene: { mode: 'lathe', profile: 'triangle' },
+                prompt: 'ИНТЕРАКТИВ: Нажми кнопку «🔄 Вращать профиль на 360°» под 3D-окном! Какое тело вращения получится при вращении прямоугольного треугольника вокруг его вертикального катета?',
+                options: [
+                    { text: 'Конус (Cone)', correct: true },
+                    { text: 'Цилиндр (Cylinder)', correct: false },
+                    { text: 'Сфера (Sphere)', correct: false },
+                    { text: 'Куб (Cube)', correct: false }
+                ],
+                docs: 'Тело вращения образуется при вращении плоской фигуры (профиля) вокруг неподвижной оси на 360°. Прямоугольный треугольник образует конус.',
+                explanation: 'При вращении прямоугольного треугольника вокруг катета гипотенуза описывает боковую поверхность Конуса!'
+            },
+            {
+                id: 10,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 3 • Тела вращения (Spin / Lathe)',
+                goalLabel: 'Цель 7.1.1.1: Профили тел вращения',
+                type: 'lathe_interactive',
+                scene: { mode: 'lathe', profile: 'vase' },
+                prompt: 'Посмотри на изогнутый 2D-профиль на 3D-сцене (нажми вращение для проверки). Какой объект для украшения замка в Roblox получится при его вращении вокруг оси Y?',
+                options: [
+                    { text: 'Кубок / Ваза (симметричный сосуд)', correct: true },
+                    { text: 'Пирамида с квадратным основанием', correct: false },
+                    { text: 'Плоский треугольный клин', correct: false },
+                    { text: 'Прямоугольный кирпич', correct: false }
+                ],
+                docs: 'Любое тело вращения всегда имеет круговое поперечное сечение (симметрично относительно оси вращения) — так создают вазы, колонны, шахматные фигуры и кубки.',
+                explanation: 'Вращение плавной кривой линии вокруг вертикальной оси создаёт симметричный кубок или вазу.'
+            },
+            {
+                id: 11,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 3 • Тела вращения (Spin / Lathe)',
+                goalLabel: 'Цель 7.1.1.1: Свойства тел вращения',
+                type: 'match',
+                scene: { mode: 'lathe', profile: 'rect' },
+                prompt: 'Сопоставь плоскую 2D-фигуру и тело вращения, которое из неё получится при повороте на 360° вокруг оси:',
+                pairs: [
+                    { left: 'Прямоугольник (вокруг одной из сторон)', answer: 'Цилиндр' },
+                    { left: 'Полукруг (вокруг своего диаметра)', answer: 'Сфера (Шар)' },
+                    { left: 'Окружность (вокруг оси, не пересекающей её)', answer: 'Тор (Кольцо)' }
+                ],
+                choices: ['Цилиндр', 'Сфера (Шар)', 'Тор (Кольцо)'],
+                docs: 'Прямоугольник → Цилиндр; Треугольник → Конус; Полукруг → Сфера; Окружность со смещением от оси → Тор.',
+                explanation: 'Отличная работа! Все три классических тела вращения определены абсолютно верно.'
+            },
+
+            // --- УРОВЕНЬ 4: 3D АНИМАЦИЯ И КЛЮЧЕВЫЕ КАДРЫ (7.3.2.2) ---
+            {
+                id: 12,
+                goalKey: 'animation',
+                stageTitle: 'Уровень 4 • 3D Анимация (Keyframes)',
+                goalLabel: 'Цель 7.3.2.2: Ключевые кадры и интерполяция',
+                type: 'choice',
+                scene: { mode: 'anim_preview', animType: 'move' },
+                prompt: 'Аниматор установил платформу в точке A в 1-м кадре (Keyframe 1) и в точке B в 30-м кадре (Keyframe 30). Как программа заполняет кадры со 2-го по 29-й?',
+                options: [
+                    { text: 'Автоматически вычисляет промежуточные положения (это называется интерполяцией)', correct: true },
+                    { text: 'Оставляет экран пустым со 2-го по 29-й кадр', correct: false },
+                    { text: 'Аниматор обязан рисовать каждый из 28 кадров вручную карандашом', correct: false },
+                    { text: 'Удаляет объект после 1-го кадра', correct: false }
+                ],
+                docs: 'Ключевой кадр (Keyframe) фиксирует параметры объекта (Положение, Вращение, Масштаб) в конкретный момент времени. Промежуточные кадры программа строит сама (интерполяция).',
+                explanation: 'В этом главная сила 3D-анимации: достаточно задать ключевые кадры (Keyframes), а плавное движение между ними компьютер рассчитывает с помощью интерполяции!'
+            },
+            {
+                id: 13,
+                goalKey: 'animation',
+                stageTitle: 'Уровень 4 • 3D Анимация (Keyframes)',
+                goalLabel: 'Цель 7.3.2.2: Настройка Keyframes на Timeline',
+                type: 'timeline_task',
+                scene: { mode: 'timeline_interactive' },
+                prompt: 'ПРАКТИКА НА TIMELINE: Настрой анимацию для 30-го ключевого кадра так, чтобы ловушка-платформа поднялась вверх (Положение Y = +4), повернулась (Вращение = 180°) и увеличилась (Масштаб = 1.5x), затем нажми «▶ ПРОВЕРИТЬ АНИМАЦИЮ»!',
+                targetPos: 'up',
+                targetRot: '180',
+                targetScale: '1.5',
+                docs: 'В ключевом кадре (Keyframe) можно одновременно записать три группы трансформаций: Положение (Location/Position), Вращение (Rotation) и Масштаб (Scale).',
+                explanation: 'Браво! Ты задал в 30-м ключевом кадре новое положение, вращение и масштаб, и 3D-редактор построил плавную анимацию!'
+            },
+            {
+                id: 14,
+                goalKey: 'animation',
+                stageTitle: 'Уровень 4 • 3D Анимация (Keyframes)',
+                goalLabel: 'Цель 7.3.2.2: Частота кадров (FPS) и длительность',
+                type: 'choice',
+                scene: { mode: 'anim_preview', animType: 'spin' },
+                prompt: 'Анимация вращающегося барьера в Roblox настроена с частотой 30 FPS (30 кадров в секунду). Сколько секунд будет длиться анимация из 90 кадров?',
+                options: [
+                    { text: '3 секунды (90 / 30 = 3)', correct: true },
+                    { text: '30 секунд', correct: false },
+                    { text: '90 секунд', correct: false },
+                    { text: '0.3 секунды', correct: false }
+                ],
+                docs: 'FPS (Frames Per Second) — количество кадров в секунду. Чтобы узнать время анимации, раздели общее число кадров на FPS.',
+                explanation: '90 кадров при скорости 30 кадров в секунду (30 FPS) проиграются ровно за 90 : 30 = 3 секунды.'
+            },
+
+            // --- УРОВЕНЬ 5: ФИНАЛЬНЫЙ БОСС — СОР №2 (КОМПЛЕКСНЫЕ ЗАДАНИЯ) ---
+            {
+                id: 15,
+                goalKey: 'animation',
+                stageTitle: 'Уровень 5 • Финальный Босс СОР №2',
+                goalLabel: 'СОР №2 (Цель 7.3.2.2): Параметры ключевых кадров',
+                type: 'choice',
+                scene: { mode: 'anim_preview', animType: 'pulse' },
+                prompt: 'СОР №2: Блок-батут в 1-м кадре имеет масштаб (Scale) = 1.0, а в 15-м кадре — масштаб (Scale) = 2.0, в 30-м снова 1.0. Что увидит игрок при запуске цикла?',
+                options: [
+                    { text: 'Блок будет плавно увеличиваться вдвое, а затем сжиматься обратно (пульсировать)', correct: true },
+                    { text: 'Блок будет вращаться вокруг оси X без изменения размера', correct: false },
+                    { text: 'Блок исчезнет на 15-м кадре', correct: false },
+                    { text: 'Блок изменит только свой цвет', correct: false }
+                ],
+                docs: 'Параметр Scale (Масштаб) в ключевых кадрах отвечает исключительно за изменение размеров объекта.',
+                explanation: 'Изменение Scale от 1.0 до 2.0 и обратно создаёт эффект пульсации или «дыхания» платформы.'
+            },
+            {
+                id: 16,
+                goalKey: 'objects',
+                stageTitle: 'Уровень 5 • Финальный Босс СОР №2',
+                goalLabel: 'СОР №2 (Цель 7.1.1.1): Комплексное моделирование сцены',
+                type: 'choice',
+                scene: { mode: 'final_castle' },
+                prompt: 'ФИНАЛЬНЫЙ ЧЕКПОИНТ СОР №2! Для создания башни замка ты поставил высокий Цилиндр, сверху добавил Конус (крышу), а вокруг башни надел кольцо — Тор. Какие инструменты понадобились, чтобы поднять крышу на вершину цилиндра и расширить кольцо?',
+                options: [
+                    { text: 'Move (перемещение крыши вверх по оси Y) и Scale (увеличение масштаба тора)', correct: true },
+                    { text: 'Только Rotate (вращение вокруг оси Z)', correct: false },
+                    { text: 'Инструмент «Заливка» из 2D-редактора Paint', correct: false },
+                    { text: 'Удаление всех ключевых кадров на Timeline', correct: false }
+                ],
+                docs: 'Сборка сложной 3D-модели из примитивов всегда сочетает перемещение (Move) деталей на нужную высоту и подгонку их размеров (Scale).',
+                explanation: 'Поздравляем! Move поднимает крышу-конус на вершину башни по оси Y, а Scale подгоняет диаметр кольца-тора под толщину башни. СОР №2 пройден!'
+            }
+        ];
+
+        /* ==========================================================================
+           4. СОСТОЯНИЕ ИГРЫ
+           ========================================================================== */
+        let state = {
+            avatar: 'noob',
+            xp: 0,
+            robux: 30,
+            anchors: 3,
+            maxAnchors: 3,
+            queue: [],
+            index: 0,
+            answered: false,
+            docsUsed: false,
+            checkpointResults: [], // 'passed' | 'failed' | null
+            mistakes: [],
+            goalStats: {
+                models:    { label: '7.3.2.1 Применение компьютерных моделей', ok: 0, total: 0 },
+                objects:   { label: '7.1.1.1 Примитивы, тела вращения, преобразования', ok: 0, total: 0 },
+                animation: { label: '7.3.2.2 3D-анимация и ключевые кадры (СОР №2)', ok: 0, total: 0 }
+            }
+        };
+
+        /* ==========================================================================
+           5. 3D-ДВИЖОК VIEWPORT НА HTML5 CANVAS (ПЕРСПЕКТИВА + ОСИ + АНИМАЦИЯ)
+           ========================================================================== */
+        const canvas = document.getElementById('viewport-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let cam = {
+            yaw: 0.65,
+            pitch: 0.42,
+            zoom: 1,
+            dragging: false,
+            lastX: 0,
+            lastY: 0
+        };
+
+        let animState = {
+            time: 0,
+            latheAngle: 0.35, // По умолчанию виден 2D-профиль, при нажатии крутится до 2*PI
+            latheSpinning: false,
+            timelinePlaying: false,
+            timelineFrame: 1,
+            userPos: 'center',
+            userRot: '0',
+            userScale: '1.0'
+        };
+
+        function resizeCanvas() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.max(300, rect.width * dpr);
+            canvas.height = Math.max(240, rect.height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // Вращение 3D-камеры мышью и пальцем
+        const wrapperEl = document.getElementById('canvas-wrapper');
+        wrapperEl.addEventListener('mousedown', (e) => {
+            cam.dragging = true;
+            cam.lastX = e.clientX;
+            cam.lastY = e.clientY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!cam.dragging) return;
+            const dx = e.clientX - cam.lastX;
+            const dy = e.clientY - cam.lastY;
+            cam.yaw += dx * 0.01;
+            cam.pitch = Math.max(0.12, Math.min(1.25, cam.pitch + dy * 0.01));
+            cam.lastX = e.clientX;
+            cam.lastY = e.clientY;
+        });
+        window.addEventListener('mouseup', () => { cam.dragging = false; });
+
+        wrapperEl.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                cam.dragging = true;
+                cam.lastX = e.touches[0].clientX;
+                cam.lastY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+        wrapperEl.addEventListener('touchmove', (e) => {
+            if (!cam.dragging || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - cam.lastX;
+            const dy = e.touches[0].clientY - cam.lastY;
+            cam.yaw += dx * 0.012;
+            cam.pitch = Math.max(0.12, Math.min(1.25, cam.pitch + dy * 0.012));
+            cam.lastX = e.touches[0].clientX;
+            cam.lastY = e.touches[0].clientY;
+        }, { passive: true });
+        wrapperEl.addEventListener('touchend', () => { cam.dragging = false; });
+
+        function resetCamera() {
+            SFX.click();
+            cam.yaw = 0.65;
+            cam.pitch = 0.42;
+        }
+
+        // 3D -> 2D проекция
+        function project3D(x, y, z, w, h) {
+            // Поворот вокруг Y (yaw)
+            const cosY = Math.cos(cam.yaw);
+            const sinY = Math.sin(cam.yaw);
+            const x1 = x * cosY - z * sinY;
+            const z1 = x * sinY + z * cosY;
+
+            // Поворот вокруг X (pitch)
+            const cosP = Math.cos(cam.pitch);
+            const sinP = Math.sin(cam.pitch);
+            const y2 = y * cosP - z1 * sinP;
+            const z2 = y * sinP + z1 * cosP;
+
+            const fov = 360;
+            const dist = 6.2;
+            const scale = fov / (dist + z2);
+
+            return {
+                x: w / 2 + x1 * scale,
+                y: h / 2 - y2 * scale + 18,
+                z: z2
+            };
+        }
+
+        function drawLine3D(p1, p2, color, width = 2, dash = []) {
+            const w = canvas.clientWidth || 400;
+            const h = canvas.clientHeight || 280;
+            const a = project3D(p1[0], p1[1], p1[2], w, h);
+            const b = project3D(p2[0], p2[1], p2[2], w, h);
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.setLineDash(dash);
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawPoly3D(pts, fill, stroke = '#000', lineWidth = 1.6) {
+            const w = canvas.clientWidth || 400;
+            const h = canvas.clientHeight || 280;
+            const proj = pts.map(p => project3D(p[0], p[1], p[2], w, h));
+            ctx.save();
+            ctx.fillStyle = fill;
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineWidth;
+            ctx.beginPath();
+            proj.forEach((p, idx) => {
+                if (idx === 0) ctx.moveTo(p.x, p.y);
+                else ctx.lineTo(p.x, p.y);
+            });
+            ctx.closePath();
+            ctx.fill();
+            if (stroke) ctx.stroke();
+            ctx.restore();
+        }
+
+        // Рисуем Baseplate сетку и оси X, Y, Z
+        function drawBaseplateAndAxes() {
+            const gridSize = 3;
+            for (let i = -gridSize; i <= gridSize; i++) {
+                drawLine3D([i, 0, -gridSize], [i, 0, gridSize], 'rgba(255,255,255,0.08)', 1);
+                drawLine3D([-gridSize, 0, i], [gridSize, 0, i], 'rgba(255,255,255,0.08)', 1);
+            }
+
+            // Ось X (красная)
+            drawLine3D([0, 0.02, 0], [2.4, 0.02, 0], '#FF4D4D', 2.8);
+            // Ось Y (зелёная - высота в Roblox)
+            drawLine3D([0, 0, 0], [0, 2.4, 0], '#2CE67B', 2.8);
+            // Ось Z (синяя)
+            drawLine3D([0, 0.02, 0], [0, 0.02, 2.4], '#33B5FF', 2.8);
+        }
+
+        // Рисуем 3D параллелепипед (Part)
+        function drawBox3D(cx, cy, cz, sx, sy, sz, colors, rotY = 0) {
+            const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+            const raw = [
+                [-hx, -hy, -hz], [hx, -hy, -hz], [hx, hy, -hz], [-hx, hy, -hz],
+                [-hx, -hy,  hz], [hx, -hy,  hz], [hx, hy,  hz], [-hx, hy,  hz]
+            ];
+            const c = Math.cos(rotY), s = Math.sin(rotY);
+            const v = raw.map(([x, y, z]) => [
+                cx + x * c - z * s,
+                cy + y,
+                cz + x * s + z * c
+            ]);
+
+            const faces = [
+                { idx: [0, 1, 2, 3], col: colors.side },
+                { idx: [4, 5, 6, 7], col: colors.front },
+                { idx: [0, 3, 7, 4], col: colors.side },
+                { idx: [1, 2, 6, 5], col: colors.side },
+                { idx: [3, 2, 6, 7], col: colors.top },
+                { idx: [0, 1, 5, 4], col: colors.bottom || colors.side }
+            ];
+
+            // Сортировка граней по глубине (алгоритм художника)
+            const w = canvas.clientWidth || 400;
+            const h = canvas.clientHeight || 280;
+            faces.sort((a, b) => {
+                const za = a.idx.reduce((sum, i) => sum + project3D(v[i][0], v[i][1], v[i][2], w, h).z, 0) / 4;
+                const zb = b.idx.reduce((sum, i) => sum + project3D(v[i][0], v[i][1], v[i][2], w, h).z, 0) / 4;
+                return zb - za;
+            });
+
+            faces.forEach(f => {
+                drawPoly3D(f.idx.map(i => v[i]), f.col, '#111214', 1.5);
+            });
+        }
+
+        // Рисуем Тор (кольцо)
+        function drawTorus3D(cx, cy, cz, R, r, rotAngle) {
+            const segs = 22;
+            const rings = 10;
+            for (let i = 0; i < segs; i++) {
+                const a1 = (i / segs) * Math.PI * 2 + rotAngle;
+                const a2 = ((i + 1) / segs) * Math.PI * 2 + rotAngle;
+                for (let j = 0; j < rings; j++) {
+                    const b1 = (j / rings) * Math.PI * 2;
+                    const b2 = ((j + 1) / rings) * Math.PI * 2;
+
+                    const pt = (a, b) => {
+                        const rad = R + r * Math.cos(b);
+                        return [
+                            cx + rad * Math.cos(a),
+                            cy + r * Math.sin(b),
+                            cz + rad * Math.sin(a)
+                        ];
+                    };
+                    const shade = 140 + Math.round(70 * Math.sin(b1));
+                    drawPoly3D([pt(a1, b1), pt(a2, b1), pt(a2, b2), pt(a1, b2)], `rgb(0, ${shade}, 255)`, 'rgba(0,0,0,0.45)', 0.9);
+                }
+            }
+        }
+
+        // Рисуем Клин (Wedge)
+        function drawWedge3D(cx, cy, cz, sx, sy, sz) {
+            const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+            const v = [
+                [cx - hx, cy - hy, cz - hz], // 0 зад низ лев
+                [cx + hx, cy - hy, cz - hz], // 1 зад низ прав
+                [cx + hx, cy + hy, cz - hz], // 2 зад верх прав
+                [cx - hx, cy + hy, cz - hz], // 3 зад верх лев
+                [cx - hx, cy - hy, cz + hz], // 4 перед низ лев
+                [cx + hx, cy - hy, cz + hz]  // 5 перед низ прав
+            ];
+            drawPoly3D([v[0], v[1], v[5], v[4]], '#0077BD', '#000');
+            drawPoly3D([v[0], v[3], v[4]], '#0095EB', '#000');
+            drawPoly3D([v[1], v[2], v[5]], '#0095EB', '#000');
+            drawPoly3D([v[0], v[1], v[2], v[3]], '#00629C', '#000');
+            drawPoly3D([v[3], v[2], v[5], v[4]], '#38B6FF', '#000'); // Наклонная грань
+        }
+
+        // Рисуем Тело вращения по массиву точек профиля [[r, y], ...]
+        function drawLathe3D(profilePts, sweepAngle, colorBase) {
+            const steps = Math.max(1, Math.round((sweepAngle / (Math.PI * 2)) * 24));
+            // Рисуем сам 2D-контур яркой линией
+            for (let k = 0; k < profilePts.length - 1; k++) {
+                const [r1, y1] = profilePts[k];
+                const [r2, y2] = profilePts[k + 1];
+                drawLine3D([r1, y1, 0], [r2, y2, 0], '#FF9D00', 3.5);
+            }
+
+            if (sweepAngle <= 0.05) return;
+
+            for (let s = 0; s < steps; s++) {
+                const a1 = (s / steps) * sweepAngle;
+                const a2 = ((s + 1) / steps) * sweepAngle;
+                const light = Math.round(180 + 65 * Math.cos(a1));
+                const fill = colorBase === 'cone'
+                    ? `rgba(${light}, 95, 45, 0.88)`
+                    : `rgba(40, ${light}, 235, 0.88)`;
+
+                for (let k = 0; k < profilePts.length - 1; k++) {
+                    const [r1, y1] = profilePts[k];
+                    const [r2, y2] = profilePts[k + 1];
+                    const p1 = [r1 * Math.cos(a1), y1, r1 * Math.sin(a1)];
+                    const p2 = [r1 * Math.cos(a2), y1, r1 * Math.sin(a2)];
+                    const p3 = [r2 * Math.cos(a2), y2, r2 * Math.sin(a2)];
+                    const p4 = [r2 * Math.cos(a1), y2, r2 * Math.sin(a1)];
+                    drawPoly3D([p1, p2, p3, p4], fill, 'rgba(0,0,0,0.4)', 0.9);
+                }
+            }
+        }
+
+        // Цикл рендера 3D Viewport
+        function renderViewportLoop() {
+            const w = canvas.clientWidth || 400;
+            const h = canvas.clientHeight || 280;
+            ctx.clearRect(0, 0, w, h);
+
+            drawBaseplateAndAxes();
+            animState.time += 0.03;
+
+            const currentQ = state.queue[state.index];
+            const scene = currentQ ? currentQ.scene : { mode: 'primitive_showcase' };
+
+            if (scene.mode === 'crash_sim') {
+                // Виртуальный краш-тест автомобиля о барьер
+                const phase = (Math.sin(animState.time * 1.4) + 1) / 2;
+                const carX = -1.6 + phase * 1.15;
+                drawBox3D(0.5, 0.6, 0, 0.4, 1.2, 1.6, { top: '#FF5252', front: '#D62828', side: '#9E1B1B' });
+                drawBox3D(carX, 0.45, 0, 1.2, 0.55, 0.85, { top: '#4DB8FF', front: '#00A2FF', side: '#0077BD' });
+                if (phase > 0.85) {
+                    drawLine3D([0.25, 0.3, -0.5], [0.25, 1.1, 0.5], '#FF9D00', 3);
+                }
+            } else if (scene.mode === 'architecture') {
+                // 3D модель здания
+                drawBox3D(0, 0.6, 0, 1.3, 1.2, 1.3, { top: '#4DB8FF', front: '#0088D6', side: '#005F96' });
+                drawBox3D(0, 1.45, 0, 0.85, 0.5, 0.85, { top: '#00E693', front: '#00B06F', side: '#007D4F' });
+            } else if (scene.mode === 'medical') {
+                // 3D-скан сегментов
+                for (let i = 0; i < 4; i++) {
+                    const offset = Math.sin(animState.time * 2 + i) * 0.12;
+                    drawBox3D(offset, 0.3 + i * 0.42, 0, 0.8 - i * 0.08, 0.3, 0.8 - i * 0.08, {
+                        top: '#66FFCC', front: '#00C896', side: '#008F6B'
+                    });
+                }
+            } else if (scene.mode === 'primitive_showcase') {
+                drawTorus3D(0, 1.0, 0, 0.95, 0.32, animState.time * 0.7);
+            } else if (scene.mode === 'transform_demo') {
+                // Демонстрация Scale (вытягивание в мост)
+                const stretch = 1.0 + ((Math.sin(animState.time * 1.5) + 1) / 2) * 1.8;
+                drawBox3D(0, 0.35, 0, stretch, 0.35, 0.9, { top: '#FFB84D', front: '#FF9D00', side: '#C77A00' });
+            } else if (scene.mode === 'axes_lift') {
+                // Платформа поднимается по оси Y
+                const liftY = 0.3 + ((Math.sin(animState.time * 1.6) + 1) / 2) * 1.4;
+                drawBox3D(0, liftY, 0, 1.2, 0.28, 1.2, { top: '#4DFF94', front: '#00B06F', side: '#007A4D' });
+            } else if (scene.mode === 'ramp_wedge') {
+                drawWedge3D(0, 0.65, 0, 1.3, 1.3, 1.5);
+            } else if (scene.mode === 'extrude_demo') {
+                // Базовый куб + выдавленная верхняя секция
+                const extH = 0.2 + ((Math.sin(animState.time * 1.5) + 1) / 2) * 0.8;
+                drawBox3D(0, 0.45, 0, 1.3, 0.9, 1.3, { top: '#4DB8FF', front: '#0088D6', side: '#005F96' });
+                drawBox3D(0, 0.9 + extH / 2, 0, 0.7, extH, 0.7, { top: '#FFD166', front: '#FF9D00', side: '#B87100' });
+            } else if (scene.mode === 'lathe') {
+                if (animState.latheSpinning && animState.latheAngle < Math.PI * 2) {
+                    animState.latheAngle = Math.min(Math.PI * 2, animState.latheAngle + 0.08);
+                }
+                if (scene.profile === 'triangle') {
+                    drawLathe3D([[0, 1.8], [1.05, 0.1], [0, 0.1]], animState.latheAngle, 'cone');
+                } else if (scene.profile === 'vase') {
+                    drawLathe3D([
+                        [0.55, 0.1], [0.35, 0.4], [0.85, 0.95], [0.4, 1.45], [0.7, 1.85]
+                    ], animState.latheAngle, 'vase');
+                } else {
+                    drawLathe3D([[0, 0.1], [0.85, 0.1], [0.85, 1.6], [0, 1.6]], animState.latheAngle, 'vase');
+                }
+            } else if (scene.mode === 'anim_preview') {
+                const t = (Math.sin(animState.time * 1.8) + 1) / 2;
+                if (scene.animType === 'move') {
+                    const px = -1.2 + t * 2.4;
+                    drawBox3D(px, 0.5, 0, 0.9, 0.35, 0.9, { top: '#4DB8FF', front: '#00A2FF', side: '#006BA8' });
+                } else if (scene.animType === 'spin') {
+                    drawBox3D(0, 0.65, 0, 1.8, 0.3, 0.35, { top: '#FF6B6B', front: '#F63E3E', side: '#A81D1D' }, animState.time * 1.6);
+                } else {
+                    const sc = 0.7 + t * 0.7;
+                    drawBox3D(0, 0.5 * sc, 0, 1.0 * sc, 0.6 * sc, 1.0 * sc, { top: '#52FFB8', front: '#00B06F', side: '#007348' });
+                }
+            } else if (scene.mode === 'timeline_interactive') {
+                if (animState.timelinePlaying) {
+                    animState.timelineFrame += 0.5;
+                    if (animState.timelineFrame > 30) {
+                        animState.timelineFrame = 30;
+                        animState.timelinePlaying = false;
+                    }
+                    const fDisplay = document.getElementById('tl-frame-num');
+                    if (fDisplay) fDisplay.textContent = Math.round(animState.timelineFrame);
+                }
+                const prog = (animState.timelineFrame - 1) / 29; // 0..1
+                const targetY = animState.userPos === 'up' ? 1.55 : (animState.userPos === 'down' ? 0.2 : 0.45);
+                const curY = 0.45 + (targetY - 0.45) * prog;
+
+                const targetRad = (parseFloat(animState.userRot) * Math.PI) / 180;
+                const curRot = targetRad * prog;
+
+                const targetSc = parseFloat(animState.userScale);
+                const curSc = 1.0 + (targetSc - 1.0) * prog;
+
+                drawBox3D(0, curY, 0, 1.1 * curSc, 0.32 * curSc, 0.75 * curSc, {
+                    top: '#FFD166', front: '#FF9D00', side: '#B87100'
+                }, curRot);
+            } else if (scene.mode === 'final_castle') {
+                // Башня: цилиндр + крыша-конус + тор
+                drawLathe3D([[0.65, 0.05], [0.65, 1.25]], Math.PI * 2, 'vase');
+                drawLathe3D([[0, 2.05], [0.85, 1.25]], Math.PI * 2, 'cone');
+                drawTorus3D(0, 0.75, 0, 0.9, 0.16, animState.time * 0.5);
+            }
+
+            requestAnimationFrame(renderViewportLoop);
+        }
+
+        /* ==========================================================================
+           6. УПРАВЛЕНИЕ ИГРОВЫМ ПРОЦЕССОМ И UI
+           ========================================================================== */
+        function updateHUD() {
+            document.getElementById('hud-xp').textContent = `${state.xp} XP`;
+            document.getElementById('hud-robux').textContent = state.robux;
+
+            let badge = RANKS[0];
+            for (const r of RANKS) {
+                if (state.xp >= r.minXP) badge = r;
+            }
+            document.getElementById('hud-badge-icon').textContent = badge.icon;
+            document.getElementById('hud-badge-name').textContent = badge.name;
+        }
+
+        function selectAvatar(id) {
+            SFX.snap();
+            state.avatar = id;
+            ['noob', 'artist', 'admin'].forEach(key => {
+                const card = document.getElementById(`avatar-${key}`);
+                if (key === id) card.classList.add('selected');
+                else card.classList.remove('selected');
+            });
+        }
+
+        function showScreen(id) {
+            ['screen-start', 'screen-game', 'screen-results'].forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+            if (id === 'screen-game') {
+                setTimeout(resizeCanvas, 30);
+            }
+        }
+
+        function confirmExitToMenu() {
+            if (!document.getElementById('screen-game').classList.contains('hidden')) {
+                SFX.click();
+                document.getElementById('exit-modal').classList.remove('hidden');
+            } else {
+                goToLobby();
+            }
+        }
+
+        function closeExitModal() {
+            SFX.click();
+            document.getElementById('exit-modal').classList.add('hidden');
+        }
+
+        function goToLobby() {
+            SFX.click();
+            document.getElementById('exit-modal').classList.add('hidden');
+            showScreen('screen-start');
+        }
+
+        function startGame(onlyMistakes = false) {
+            SFX.snap();
+            const av = AVATARS[state.avatar];
+
+            if (!onlyMistakes) {
+                state.xp = 0;
+                state.robux = 30 + av.bonusRobux;
+                state.queue = [...CHECKPOINTS];
+                Object.keys(state.goalStats).forEach(k => {
+                    state.goalStats[k].ok = 0;
+                    state.goalStats[k].total = 0;
+                });
+            } else {
+                state.queue = [...state.mistakes];
+                state.robux += 15;
+            }
+
+            state.mistakes = [];
+            state.maxAnchors = av.maxAnchors;
+            state.anchors = av.maxAnchors;
+            state.index = 0;
+            state.checkpointResults = new Array(state.queue.length).fill(null);
+
+            updateHUD();
+            showScreen('screen-game');
+            renderCheckpoint();
+        }
+
+        function renderAnchorsAndTrack() {
+            // Щиты Anchor
+            const ancBox = document.getElementById('anchors-container');
+            ancBox.innerHTML = `<span style="color: var(--rbx-muted); margin-right: 4px;">Anchor:</span>`;
+            for (let i = 0; i < state.maxAnchors; i++) {
+                const sp = document.createElement('span');
+                sp.style.fontSize = '18px';
+                if (i < state.anchors) {
+                    sp.textContent = '⚓';
+                } else {
+                    sp.textContent = '💥';
+                    sp.style.opacity = '0.4';
+                }
+                ancBox.appendChild(sp);
+            }
+
+            // Полоса чекпоинтов Obby
+            const track = document.getElementById('obby-track');
+            track.innerHTML = '';
+            state.queue.forEach((_, idx) => {
+                const node = document.createElement('div');
+                node.className = 'checkpoint-node';
+                if (state.checkpointResults[idx] === 'passed') node.classList.add('passed');
+                else if (state.checkpointResults[idx] === 'failed') node.classList.add('failed');
+                else if (idx === state.index) node.classList.add('current');
+                track.appendChild(node);
+            });
+        }
+
+        function renderCheckpoint() {
+            const q = state.queue[state.index];
+            state.answered = false;
+            state.docsUsed = false;
+
+            // Сброс анимаций сцены
+            animState.latheAngle = 0.02;
+            animState.latheSpinning = false;
+            animState.timelinePlaying = false;
+            animState.timelineFrame = 1;
+            animState.userPos = 'center';
+            animState.userRot = '0';
+            animState.userScale = '1.0';
+
+            renderAnchorsAndTrack();
+
+            document.getElementById('stage-badge').textContent = q.stageTitle;
+            document.getElementById('cp-current').textContent = state.index + 1;
+            document.getElementById('cp-total').textContent = state.queue.length;
+            document.getElementById('q-goal').textContent = q.goalLabel;
+            document.getElementById('q-prompt').textContent = q.prompt;
+
+            document.getElementById('docs-box').classList.add('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('docs-btn').disabled = state.robux < 10;
+
+            // Дополнительная кнопка под 3D Viewport
+            const extraCtrl = document.getElementById('viewport-extra-ctrl');
+            extraCtrl.innerHTML = '';
+            if (q.type === 'lathe_interactive') {
+                const spinBtn = document.createElement('button');
+                spinBtn.className = 'rbx-btn btn-orange';
+                spinBtn.style.padding = '4px 10px';
+                spinBtn.style.fontSize = '11px';
+                spinBtn.textContent = '🔄 Вращать профиль на 360°';
+                spinBtn.onclick = () => {
+                    SFX.snap();
+                    animState.latheAngle = 0.06;
+                    animState.latheSpinning = true;
+                };
+                extraCtrl.appendChild(spinBtn);
+            }
+
+            // Отрисовка зоны ответа
+            const zone = document.getElementById('answer-zone');
+            zone.innerHTML = '';
+
+            if (q.type === 'choice' || q.type === 'lathe_interactive') {
+                renderChoiceOptions(q, zone);
+            } else if (q.type === 'match') {
+                renderMatchTask(q, zone);
+            } else if (q.type === 'timeline_task') {
+                renderTimelineTask(q, zone);
+            }
+        }
+
+        function renderChoiceOptions(q, zone) {
+            const list = document.createElement('div');
+            list.className = 'options-list';
+            const keys = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-card';
+                btn.innerHTML = `
+                    <span class="opt-key">${keys[idx]}</span>
+                    <span>${opt.text}</span>
+                `;
+                btn.onclick = () => {
+                    if (state.answered) return;
+                    if (q.type === 'lathe_interactive') {
+                        animState.latheSpinning = true;
+                    }
+                    const isOk = opt.correct;
+                    const allBtns = list.querySelectorAll('.option-card');
+                    allBtns.forEach((b, i) => {
+                        b.disabled = true;
+                        if (q.options[i].correct) b.classList.add('correct');
+                        else if (i === idx && !isOk) b.classList.add('wrong');
+                    });
+                    completeCheckpoint(isOk);
+                };
+                list.appendChild(btn);
+            });
+
+            zone.appendChild(list);
+        }
+
+        function renderMatchTask(q, zone) {
+            const wrap = document.createElement('div');
+            wrap.className = 'match-grid';
+
+            q.pairs.forEach((pair, idx) => {
+                const row = document.createElement('div');
+                row.className = 'match-row';
+
+                const leftLabel = document.createElement('span');
+                leftLabel.textContent = `${idx + 1}. ${pair.left}`;
+
+                const select = document.createElement('select');
+                select.id = `match-sel-${idx}`;
+                const defOpt = document.createElement('option');
+                defOpt.value = '';
+                defOpt.textContent = '-- Выбери ответ --';
+                select.appendChild(defOpt);
+
+                q.choices.forEach(ch => {
+                    const o = document.createElement('option');
+                    o.value = ch;
+                    o.textContent = ch;
+                    select.appendChild(o);
+                });
+
+                row.appendChild(leftLabel);
+                row.appendChild(select);
+                wrap.appendChild(row);
+            });
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'rbx-btn btn-blue';
+            checkBtn.style.marginTop = '8px';
+            checkBtn.textContent = '✔ ПРОВЕРИТЬ СООТВЕТСТВИЕ';
+            checkBtn.onclick = () => {
+                if (state.answered) return;
+                let allFilled = true;
+                let allCorrect = true;
+                q.pairs.forEach((pair, idx) => {
+                    const sel = document.getElementById(`match-sel-${idx}`);
+                    if (!sel.value) allFilled = false;
+                    if (sel.value !== pair.answer) allCorrect = false;
+                });
+
+                if (!allFilled) {
+                    wrap.classList.add('animate-shake');
+                    setTimeout(() => wrap.classList.remove('animate-shake'), 350);
+                    return;
+                }
+
+                q.pairs.forEach((pair, idx) => {
+                    const sel = document.getElementById(`match-sel-${idx}`);
+                    sel.disabled = true;
+                    sel.style.borderColor = sel.value === pair.answer ? '#00B06F' : '#F63E3E';
+                });
+                checkBtn.disabled = true;
+                completeCheckpoint(allCorrect);
+            };
+
+            wrap.appendChild(checkBtn);
+            zone.appendChild(wrap);
+        }
+
+        function renderTimelineTask(q, zone) {
+            const editor = document.createElement('div');
+            editor.className = 'timeline-editor';
+            editor.innerHTML = `
+                <div class="timeline-header">
+                    <span style="color: var(--rbx-blue);">🎬 ANIMATION TIMELINE (30 FPS)</span>
+                    <span>Текущий кадр: <strong id="tl-frame-num" style="color: var(--rbx-orange);">1</strong> / 30</span>
+                </div>
+                <div class="keyframe-diamonds">
+                    <div class="kf-marker"><span class="diamond-icon"></span> Кадр 1 (Старт: Y=0, Rot=0°, Scale=1.0)</div>
+                    <div class="kf-marker"><span class="diamond-icon"></span> Кадр 30 (Цель)</div>
+                </div>
+                <div class="timeline-controls-grid">
+                    <div class="prop-field">
+                        <label>Положение (Location Y):</label>
+                        <select id="tl-pos" onchange="updateTimelinePreview()">
+                            <option value="center">0 (На месте)</option>
+                            <option value="up">+4 (Поднять вверх)</option>
+                            <option value="down">-2 (Опустить вниз)</option>
+                        </select>
+                    </div>
+                    <div class="prop-field">
+                        <label>Вращение (Rotation Y):</label>
+                        <select id="tl-rot" onchange="updateTimelinePreview()">
+                            <option value="0">0° (Без поворота)</option>
+                            <option value="90">90°</option>
+                            <option value="180">180° (Разворот)</option>
+                        </select>
+                    </div>
+                    <div class="prop-field">
+                        <label>Масштаб (Scale):</label>
+                        <select id="tl-scale" onchange="updateTimelinePreview()">
+                            <option value="1.0">1.0x (Обычный)</option>
+                            <option value="0.5">0.5x (Уменьшить)</option>
+                            <option value="1.5">1.5x (Увеличить)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;">
+                    <button type="button" onclick="previewTimelineAnim()" class="rbx-btn btn-gray" style="font-size: 12px; padding: 8px 12px;">
+                        👁️ Предпросмотр кадров 1→30
+                    </button>
+                    <button id="tl-submit-btn" type="button" onclick="submitTimelineTask()" class="rbx-btn btn-green" style="font-size: 12px; padding: 8px 14px;">
+                        ▶ ПРОВЕРИТЬ АНИМАЦИЮ
+                    </button>
+                </div>
+            `;
+            zone.appendChild(editor);
+        }
+
+        function updateTimelinePreview() {
+            animState.userPos = document.getElementById('tl-pos').value;
+            animState.userRot = document.getElementById('tl-rot').value;
+            animState.userScale = document.getElementById('tl-scale').value;
+            animState.timelineFrame = 30;
+            document.getElementById('tl-frame-num').textContent = '30';
+        }
+
+        function previewTimelineAnim() {
+            SFX.snap();
+            animState.userPos = document.getElementById('tl-pos').value;
+            animState.userRot = document.getElementById('tl-rot').value;
+            animState.userScale = document.getElementById('tl-scale').value;
+            animState.timelineFrame = 1;
+            animState.timelinePlaying = true;
+        }
+
+        function submitTimelineTask() {
+            if (state.answered) return;
+            const q = state.queue[state.index];
+            previewTimelineAnim();
+
+            const pos = document.getElementById('tl-pos').value;
+            const rot = document.getElementById('tl-rot').value;
+            const sc = document.getElementById('tl-scale').value;
+
+            const isOk = (pos === q.targetPos && rot === q.targetRot && sc === q.targetScale);
+
+            document.getElementById('tl-pos').disabled = true;
+            document.getElementById('tl-rot').disabled = true;
+            document.getElementById('tl-scale').disabled = true;
+            document.getElementById('tl-submit-btn').disabled = true;
+
+            completeCheckpoint(isOk);
+        }
+
+        /* ==========================================================================
+           7. ПОДСКАЗКА STUDIO DOCS И ЗАВЕРШЕНИЕ ЧЕКПОИНТА
+           ========================================================================== */
+        function useStudioDocs() {
+            if (state.answered || state.docsUsed || state.robux < 10) return;
+            SFX.docs();
+            state.robux -= 10;
+            state.docsUsed = true;
+            updateHUD();
+
+            document.getElementById('docs-btn').disabled = true;
+            const q = state.queue[state.index];
+            document.getElementById('docs-text').textContent = q.docs;
+            document.getElementById('docs-box').classList.remove('hidden');
+        }
+
+        function completeCheckpoint(isCorrect) {
+            state.answered = true;
+            document.getElementById('docs-btn').disabled = true;
+
+            const q = state.queue[state.index];
+            const av = AVATARS[state.avatar];
+
+            state.goalStats[q.goalKey].total += 1;
+
+            const fbBox = document.getElementById('feedback-box');
+            const fbIcon = document.getElementById('fb-icon');
+            const fbTitle = document.getElementById('fb-title');
+            const fbExplain = document.getElementById('fb-explain');
+
+            if (isCorrect) {
+                SFX.checkpoint();
+                state.checkpointResults[state.index] = 'passed';
+                state.goalStats[q.goalKey].ok += 1;
+
+                const gainedXP = 15 + av.bonusXP;
+                state.xp += gainedXP;
+                state.robux += 4;
+
+                fbBox.className = 'feedback-box win';
+                fbIcon.textContent = '✅';
+                fbTitle.style.color = '#52FFB8';
+                fbTitle.textContent = `ЧЕКПОИНТ СОХРАНЁН! +${gainedXP} XP И +4 R$`;
+            } else {
+                SFX.error();
+                state.checkpointResults[state.index] = 'failed';
+                state.anchors = Math.max(0, state.anchors - 1);
+                state.mistakes.push(q);
+
+                const taskPanel = document.getElementById('task-panel');
+                taskPanel.classList.add('animate-shake');
+                setTimeout(() => taskPanel.classList.remove('animate-shake'), 350);
+
+                fbBox.className = 'feedback-box lose';
+                fbIcon.textContent = '❌';
+                fbTitle.style.color = '#FF8A8A';
+                fbTitle.textContent = state.anchors > 0
+                    ? 'ОШИБКА СБОРКИ! ПОТЕРЯН 1 ЯКОРЬ (-1 ⚓)'
+                    : 'ВСЕ ЯКОРЯ СБИТЫ! ПРОДОЛЖАЕМ ДО ФИНИША!';
+            }
+
+            renderAnchorsAndTrack();
+            updateHUD();
+
+            fbExplain.textContent = q.explanation;
+            fbBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-cp-btn');
+            nextBtn.textContent = state.index === state.queue.length - 1
+                ? 'ЗАВЕРШИТЬ СОР №2 🏆'
+                : 'СЛЕДУЮЩИЙ ЧЕКПОИНТ ➔';
+        }
+
+        function nextCheckpoint() {
+            SFX.click();
+            if (state.index < state.queue.length - 1) {
+                state.index += 1;
+                renderCheckpoint();
+            } else {
+                showResults();
+            }
+        }
+
+        /* ==========================================================================
+           8. ЭКРАН ИТОГОВ СОР №2
+           ========================================================================== */
+        function showResults() {
+            SFX.win();
+            showScreen('screen-results');
+
+            let totalOk = 0;
+            let totalAll = 0;
+            Object.values(state.goalStats).forEach(g => {
+                totalOk += g.ok;
+                totalAll += g.total;
+            });
+
+            const pct = totalAll > 0 ? Math.round((totalOk / totalAll) * 100) : 0;
+
+            let badge = RANKS[0];
+            for (const r of RANKS) {
+                if (state.xp >= r.minXP) badge = r;
+            }
+
+            document.getElementById('res-xp').textContent = `${state.xp} XP`;
+            document.getElementById('res-badge').textContent = `${badge.icon} ${badge.name}`;
+            document.getElementById('res-accuracy').textContent = `${pct}%`;
+
+            const titleEl = document.getElementById('res-title');
+            const subEl = document.getElementById('res-subtitle');
+            if (pct >= 85) {
+                titleEl.innerHTML = '🏆 <span>ROBLOX 3D MASTER!</span>';
+                subEl.textContent = 'Превосходный результат! Ты полностью готов к СОР №2 по разделу «3D моделирование».';
+            } else if (pct >= 60) {
+                titleEl.innerHTML = '🏗️ <span>ОТЛИЧНАЯ СБОРКА!</span>';
+                subEl.textContent = 'Хороший уровень! Нажми «Исправить ошибки», чтобы довести результат до 100%.';
+            } else {
+                titleEl.innerHTML = '🔧 <span>ТРЕНИРОВКА ЗАВЕРШЕНА</span>';
+                subEl.textContent = 'Повтори сложные чекпоинты с помощью подсказок Studio Docs — у тебя обязательно получится!';
+            }
+
+            // Отчёт по 3 целям обучения 7 класса
+            const list = document.getElementById('goals-report-list');
+            list.innerHTML = '';
+
+            Object.values(state.goalStats).forEach(g => {
+                const gPct = g.total > 0 ? Math.round((g.ok / g.total) * 100) : 0;
+                const col = gPct >= 80 ? 'var(--rbx-green)' : (gPct >= 50 ? 'var(--rbx-orange)' : 'var(--rbx-red)');
+
+                const item = document.createElement('div');
+                item.className = 'report-bar-item';
+                item.innerHTML = `
+                    <div class="report-bar-labels">
+                        <span>${g.label}</span>
+                        <span style="color: ${col};">${g.ok}/${g.total} (${gPct}%)</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: ${gPct}%; background: ${col};"></div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+
+            const retryBtn = document.getElementById('retry-mistakes-btn');
+            if (state.mistakes.length > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('mistakes-count').textContent = state.mistakes.length;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        // Инициализация
+        updateHUD();
+        resizeCanvas();
+        renderViewportLoop();
+    </script>
+</body>
+</html>

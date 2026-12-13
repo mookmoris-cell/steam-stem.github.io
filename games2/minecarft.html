@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ПиксельКрафт: игра про цифровые изображения</title>
+<meta name="claude:search" content="Обучающая игра для 5 класса в блочном стиле, похожем на майнкрафт: растровая и векторная графика, цветовые модели RGB и CMYK, рисование фигур и текста, векторный редактор, слои, выделение, перемещение и кадрирование, нейросеть рисует по запросу. Шесть уровней, сердца, изумруды и итоговый тест СОР №2.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#bfe3ff;--panel:#efe8d6;--card:#f8f4e8;--ink:#2a2118;--line:#3a2f22;--grass:#5da130;--dirt:#8b5a2b;--acc:#3b8f2a;--acc2:#e8a317;--bad:#c0392b;--mute:#6b5d49}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a26;--panel:#2d2b27;--card:#3a372f;--ink:#f0e9d8;--line:#0a0a0a;--mute:#b8ad94;--acc:#6cc24a}}
+:root[data-theme="dark"]{--bg:#101a26;--panel:#2d2b27;--card:#3a372f;--ink:#f0e9d8;--line:#0a0a0a;--mute:#b8ad94;--acc:#6cc24a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:12px 12px 40px}
+h1,h2,h3{font-family:"Press Start 2P","Courier New",monospace;line-height:1.5}
+h1{font-size:clamp(.95rem,3.5vw,1.4rem);margin:0}
+h2{font-size:1rem;margin:.2em 0 .6em}h3{font-size:.8rem;margin:.2em 0 .5em}
+p{margin:.4em 0}.mute{color:var(--mute);font-size:.9rem}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--dirt);border:4px solid var(--line);border-top:12px solid var(--grass);padding:8px 12px;color:#fff}
+.hud #hud span{margin-right:12px;font-weight:700}
+.msg{margin:10px 0;padding:8px 12px;border:3px solid var(--line);background:var(--card);min-height:44px;font-weight:700}.msg.bad{border-color:var(--bad);color:var(--bad)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.lv{font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink);background:var(--card);border:3px solid var(--line);box-shadow:inset -4px -4px 0 #0003,inset 4px 4px 0 #fff4;padding:8px;text-align:center}
+.lv b{display:block;font:700 1.3rem "Press Start 2P","Courier New",monospace;color:var(--acc)}
+.lv.cur{outline:4px solid var(--acc2)}.lv.dn{background:#cfe8b8;color:#1d3a10}
+.panel{background:var(--panel);border:4px solid var(--line);padding:14px;margin-top:10px}
+.task{background:var(--card);border:3px solid var(--line);padding:10px 12px;margin:12px 0}
+.btn{font:inherit;font-weight:700;cursor:pointer;color:var(--ink);background:var(--card);border:3px solid var(--line);box-shadow:inset -3px -3px 0 #0003,inset 3px 3px 0 #fff5;padding:6px 12px;margin:2px}
+.btn.g{background:var(--acc);color:#fff}.btn.on{background:var(--acc2);color:#2a2118}
+.btn:focus-visible,.lv:focus-visible,input:focus-visible,select:focus-visible,.sw:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0;border-bottom:2px dotted var(--line)}.row span:first-child{flex:1 1 200px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.zb{height:210px;overflow:hidden;display:grid;place-items:center;border:3px solid var(--line);background:repeating-conic-gradient(#0001 0 25%,transparent 0 50%) 0 0/16px 16px}
+#rc{width:64px;height:64px;image-rendering:pixelated}
+.sw{width:26px;height:26px;border:3px solid var(--line);padding:0;margin:2px;cursor:pointer}.sw.on{outline:3px solid var(--acc2)}
+canvas.paint{width:100%;max-width:540px;border:4px solid var(--line);touch-action:none;background:#fff;cursor:crosshair;display:block}
+.vwrap{overflow:auto;border:4px solid var(--line);max-height:320px;background:#fff;max-width:560px}
+.vo{cursor:move}
+.qs{list-style:none;padding:0;margin:6px 0}.qs li{padding:2px 0}.qs li.ok{color:var(--acc);font-weight:700}
+label{font-weight:700;font-size:.9rem}input[type=range]{accent-color:var(--acc);max-width:100%}
+select,input[type=text]{font:inherit;padding:4px 6px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.sw3{display:inline-block;width:70px;height:36px;border:3px solid var(--line);vertical-align:middle}
+.lyr{display:flex;gap:4px;align-items:center;padding:3px;border:3px solid var(--line);margin:3px 0;background:var(--card)}.lyr.on{background:var(--acc2);color:#2a2118}.lyr span{flex:1}
+.q{border:3px solid var(--line);padding:6px 10px;margin:8px 0;background:var(--card)}.q.good{border-color:var(--acc)}.q.bad{border-color:var(--bad)}.q label{font-weight:400;display:block}
+.cols{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.cols>div{flex:1 1 260px}
+svg.sv{display:block}
+</style>
+</head>
+<body>
+<main>
+<header class="hud"><h1>ПиксельКрафт</h1><div id="hud" aria-live="polite"></div></header>
+<div class="msg" id="msg" aria-live="polite">Выбери уровень. Можно идти по порядку 1–6.</div>
+<nav class="map" id="map" aria-label="Уровни"></nav>
+<section class="panel" id="stage"></section>
+</main>
+
+<script>
+const $=i=>document.getElementById(i);
+const PAL=['#5da130','#8b5a2b','#8a8a8a','#e6d690','#3b6fd1','#e8571a','#a9743c','#f2c744','#ffffff','#000000'];
+const G={hp:3,xp:0,done:{},lv:0};
+const NAMES=['Растр и вектор','Мастерская рисунка','Вектор-кузня','Слои и инструменты','Лаборатория ИИ','Башня знаний (СОР №2)'];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function say(t,b){const m=$('msg');m.textContent=t;m.className='msg'+(b?' bad':'')}
+function hud(){$('hud').innerHTML=`<span>${'❤️'.repeat(G.hp)}${'🖤'.repeat(3-G.hp)}</span><span>💎 ${G.xp}</span><span>⭐ ${Object.keys(G.done).length}/6</span>`}
+function hurt(t){G.hp--;if(G.hp<=0){G.hp=3;say('Сердца закончились! Отдохни: жизни восстановлены, прогресс сохранён.',1)}else say('Ой! '+t,1);hud()}
+function good(t){say('✅ '+t)}
+function fin(l,r){if(G.done[l])return;G.done[l]=1;G.xp+=r;hud();map();say(`🎉 Уровень ${l} пройден! +${r} изумрудов`)}
+function map(){$('map').innerHTML=NAMES.map((n,i)=>`<button class="lv${G.lv===i+1?' cur':''}${G.done[i+1]?' dn':''}" data-l="${i+1}"><b>${G.done[i+1]?'✔':i+1}</b>${n}</button>`).join('');$('map').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.l))}
+function go(l){G.lv=l;map();[null,L1,L2,L3,L4,L5,L6][l]();hud()}
+function qs(list,f){return '<ul class="qs">'+list.map(([k,t])=>`<li class="${f[k]?'ok':''}">${f[k]?'✅':'⬜'} ${t}</li>`).join('')+'</ul>'}
+function sws(k,cur){return PAL.map(c=>`<button class="sw${c===cur?' on':''}" style="background:${c}" data-sw="${k}" data-c="${c}" aria-label="цвет ${c}"></button>`).join('')}
+
+/* ===== Уровень 1 ===== */
+const I1=[['Фотография питомца','r'],['Логотип игры','v'],['Скриншот из игры','r'],['Чертёж дома','v'],['Рисунок в Paint','r'],['Схема метро','v']];
+const C1=[['Афиша для печати в типографии','c'],['Экран планшета','r'],['Анимация на сайте','r'],['Визитки, напечатанные на принтере','c']];
+const GEM='<polygon points="32,6 56,26 32,58 8,26" fill="#3ee0e0" stroke="#0a6f8f" stroke-width="2"/><polygon points="8,26 56,26 32,58" fill="#2bb5c9" opacity=".6"/>';
+function L1(){
+  const S=G.s1||(G.s1={a:0,b:{},c:{},m:0});
+  const chk=()=>{if(S.a&&Object.keys(S.b).length===6&&Object.keys(S.c).length===4&&S.m)fin(1,30)};
+  $('stage').innerHTML=`<h2>Уровень 1. Растр и вектор</h2>
+  <div class="task"><h3>Задание 1. Волшебная лупа</h3><p>Растровая картинка состоит из пикселей, похожих на блоки. Векторная состоит из фигур, которые считает компьютер. Приблизь обе картинки.</p>
+  <label>Увеличение: <b id="zv">1</b>× <input type="range" id="z" min="1" max="8" step="0.5" value="1"></label>
+  <div class="two"><div><div class="zb"><canvas id="rc" width="64" height="64"></canvas></div>Левая картинка</div><div><div class="zb"><svg id="vs" width="64" height="64" viewBox="0 0 64 64">${GEM}</svg></div>Правая картинка</div></div>
+  <p>Какая картинка осталась гладкой? <button class="btn" data-a="0">Левая</button> <button class="btn" data-a="1">Правая</button> <b id="ra">${S.a?'✅ Правая — векторная':''}</b></p></div>
+  <div class="task"><h3>Задание 2. Сортировка добычи</h3><p class="mute">Выбери тип графики. Подсказка: векторную можно увеличивать без потери качества.</p>${I1.map((x,i)=>`<div class="row"><span>${x[0]}</span><button class="btn" data-b="${i}" data-v="r">Растр</button><button class="btn" data-b="${i}" data-v="v">Вектор</button><b id="rb${i}">${S.b[i]?'✅':''}</b></div>`).join('')}</div>
+  <div class="task"><h3>Задание 3. Цветовая модель</h3><p><b>RGB</b> — красный, зелёный, синий свет: для экранов. <b>CMYK</b> — голубая, пурпурная, жёлтая и чёрная краски: для печати.</p>${C1.map((x,i)=>`<div class="row"><span>${x[0]}</span><button class="btn" data-c="${i}" data-v="r">RGB</button><button class="btn" data-c="${i}" data-v="c">CMYK</button><b id="rc${i}">${S.c[i]?'✅':''}</b></div>`).join('')}</div>
+  <div class="task"><h3>Задание 4. Смешай изумрудный цвет</h3><p>Цель: R около 0, G около 200, B около 80 (допуск ±40).</p><span class="sw3" style="background:rgb(0,200,80)"></span> цель &nbsp; <span class="sw3" id="mx"></span> твой цвет
+  <p><label>R <input type="range" id="mr" min="0" max="255" value="128"></label> <label>G <input type="range" id="mg" min="0" max="255" value="128"></label> <label>B <input type="range" id="mb" min="0" max="255" value="128"></label></p><button class="btn g" id="mk">Проверить цвет</button> <b id="rm">${S.m?'✅ Цвет получен':''}</b></div>`;
+  const c=$('rc').getContext('2d');c.beginPath();[[32,6],[56,26],[32,58],[8,26]].forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle='#3ee0e0';c.fill();c.lineWidth=2;c.strokeStyle='#0a6f8f';c.stroke();
+  $('z').oninput=e=>{const z=e.target.value;$('zv').textContent=z;$('rc').style.transform=$('vs').style.transform=`scale(${z})`};
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='1'){S.a=1;$('ra').textContent='✅ Правая — векторная';good('Верно! Вектор остаётся чётким.');chk()}else hurt('Левая стала «кубиками»: это пиксели растра.')});
+  document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(I1[i][1]===b.dataset.v){S.b[i]=1;$('rb'+i).textContent='✅';good('Верно!');chk()}else hurt('Подумай: можно ли увеличить это без «кубиков»?')});
+  document.querySelectorAll('[data-c]').forEach(b=>{if(b.dataset.c!==undefined&&b.tagName==='BUTTON'&&b.dataset.v&&!b.dataset.b)b.onclick=()=>{const i=+b.dataset.c;if(C1[i][1]===b.dataset.v){S.c[i]=1;$('rc'+i).textContent='✅';good('Верно!');chk()}else hurt('Экран светится (RGB), а на бумаге краски (CMYK).')}});
+  const mx=()=>{$('mx').style.background=`rgb(${$('mr').value},${$('mg').value},${$('mb').value})`};['mr','mg','mb'].forEach(i=>$(i).oninput=mx);mx();
+  $('mk').onclick=()=>{const r=+$('mr').value,g=+$('mg').value,b=+$('mb').value;if(r<=40&&Math.abs(g-200)<=40&&Math.abs(b-80)<=40){S.m=1;$('rm').textContent='✅ Цвет получен';good('Изумруд готов!');chk()}else hurt(`Получилось RGB(${r}, ${g}, ${b}). Почти нет красного, много зелёного.`)};
+}
+
+/* ===== Уровень 2: растровый рисунок ===== */
+function L2(){
+  const R={tool:'pen',fill:PAL[0],stroke:PAL[9],lw:4,df:1,ds:1,f:{},poly:[],snap:null,st:null};
+  const Q=[['rect','Прямоугольник с заливкой (стены)'],['poly','Треугольник или многоугольник (крыша)'],['ell','Эллипс (солнце)'],['line','Линия (дорожка)'],['text','Текст (название)'],['col','Контур другого цвета, чем заливка']];
+  const T=[['pen','✏️ Карандаш'],['line','╱ Линия'],['rect','▭ Прямоугольник'],['rrect','▢ Скруглённый'],['ell','◯ Эллипс'],['tri','△ Треугольник'],['poly','⬠ Многоугольник'],['text','T Текст']];
+  $('stage').innerHTML=`<h2>Уровень 2. Мастерская рисунка</h2><p>Нарисуй растровую картинку «Мой дом». Выбери инструмент, цвета и рисуй. Растр запоминает цвет каждого пикселя, поэтому готовую фигуру двигать нельзя.</p>
+  <div class="cols"><div><div id="tl">${T.map(t=>`<button class="btn${t[0]==='pen'?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <p>Заливка: <span id="sf">${sws('fill',R.fill)}</span><br>Контур: <span id="ss">${sws('stroke',R.stroke)}</span></p>
+  <label><input type="checkbox" id="df" checked> с заливкой</label> <label><input type="checkbox" id="ds" checked> с контуром</label> <label>Толщина <select id="lw"><option>2</option><option selected>4</option><option>8</option></select></label>
+  <p><label>Текст: <input type="text" id="tx" value="Мой дом"></label> <button class="btn" id="pc">Закрыть многоугольник</button> <button class="btn" id="cl">Очистить</button></p>
+  <canvas class="paint" id="cv" width="360" height="220" aria-label="Холст"></canvas></div>
+  <div><h3>Квесты</h3><div id="q2"></div><p class="mute">Многоугольник: щёлкай по холсту, ставя точки, потом нажми «Закрыть многоугольник».</p></div></div>`;
+  const cv=$('cv'),c=cv.getContext('2d',{willReadFrequently:true});c.fillStyle='#cfeaff';c.fillRect(0,0,360,220);
+  const upd=()=>{$('q2').innerHTML=qs(Q,R.f);if(Q.every(q=>R.f[q[0]]))fin(2,40)};upd();
+  const rr=(x,y,w,h,r)=>{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+  const style=()=>{c.lineWidth=R.lw;c.fillStyle=R.fill;c.strokeStyle=R.stroke;c.lineJoin=c.lineCap='round'};
+  const shape=(t,a,b,x,y)=>{style();const X=Math.min(a,x),Y=Math.min(b,y),w=Math.abs(x-a),h=Math.abs(y-b);c.beginPath();
+    if(t==='line'){c.moveTo(a,b);c.lineTo(x,y);c.stroke();return}
+    if(t==='rect')c.rect(X,Y,w,h);else if(t==='rrect')rr(X,Y,w,h,Math.min(16,w/2,h/2));else if(t==='ell')c.ellipse(X+w/2,Y+h/2,w/2,h/2,0,0,7);else{c.moveTo(X+w/2,Y);c.lineTo(X+w,Y+h);c.lineTo(X,Y+h);c.closePath()}
+    if(R.df)c.fill();if(R.ds)c.stroke()};
+  const polyDraw=(close)=>{style();c.beginPath();R.poly.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));if(close){c.closePath();if(R.df)c.fill()}c.stroke();R.poly.forEach(p=>c.fillRect(p[0]-2,p[1]-2,4,4))};
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*220/r.height]};
+  const mark=t=>{const f=R.f;if((t==='rect'||t==='rrect')&&R.df)f.rect=1;if(t==='tri'||t==='poly')f.poly=1;if(t==='ell')f.ell=1;if(t==='line')f.line=1;if(t==='text')f.text=1;if(R.df&&R.ds&&R.fill!==R.stroke&&['rect','rrect','ell','tri','poly'].includes(t))f.col=1;upd()};
+  cv.onpointerdown=e=>{const[x,y]=pt(e),t=R.tool;
+    if(t==='poly'){if(!R.poly.length)R.snap=c.getImageData(0,0,360,220);else c.putImageData(R.snap,0,0);R.poly.push([x,y]);polyDraw(0);return}
+    if(t==='text'){style();c.font='700 28px "Courier New",monospace';c.textBaseline='middle';const s=$('tx').value||'Текст';if(R.df)c.fillText(s,x,y);if(R.ds)c.strokeText(s,x,y);mark('text');return}
+    cv.setPointerCapture(e.pointerId);R.st=[x,y];R.snap=c.getImageData(0,0,360,220);if(t==='pen'){style();c.beginPath();c.moveTo(x,y)}};
+  cv.onpointermove=e=>{if(!R.st)return;const[x,y]=pt(e),t=R.tool;if(t==='pen'){c.strokeStyle=R.fill;c.lineWidth=R.lw;c.lineTo(x,y);c.stroke();return}c.putImageData(R.snap,0,0);shape(t,R.st[0],R.st[1],x,y)};
+  cv.onpointerup=e=>{if(!R.st)return;const t=R.tool;R.st=null;if(t!=='pen')mark(t)};
+  $('pc').onclick=()=>{if(R.poly.length<3){say('Поставь хотя бы 3 точки.',1);return}c.putImageData(R.snap,0,0);polyDraw(1);R.poly=[];mark('poly')};
+  $('cl').onclick=()=>{c.fillStyle='#cfeaff';c.fillRect(0,0,360,220);R.poly=[]};
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{R.tool=b.dataset.t;R.poly=[];document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))});
+  document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{R[b.dataset.sw]=b.dataset.c;b.parentNode.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
+  $('df').onchange=e=>R.df=e.target.checked?1:0;$('ds').onchange=e=>R.ds=e.target.checked?1:0;$('lw').onchange=e=>R.lw=+e.target.value;
+}
+
+/* ===== Уровень 3: векторный редактор ===== */
+function L3(){
+  const V={o:[],sel:null,id:1,f:{},dr:null};
+  const Q=[['n3','Добавь 3 фигуры'],['mv','Передвинь фигуру'],['col','Перекрась фигуру'],['sz','Измени размер фигуры'],['tx','Добавь текст'],['zm','Приблизь картинку в 4 раза: линии остаются гладкими']];
+  const SH=[['rect','▭ Прямоугольник'],['rrect','▢ Скруглённый'],['ell','◯ Эллипс'],['line','╱ Линия'],['star','★ Многоугольник'],['text','T Текст']];
+  $('stage').innerHTML=`<h2>Уровень 3. Вектор-кузня</h2><p>В векторной графике каждая фигура остаётся объектом: её можно двигать, перекрашивать и растягивать без потери качества. Собери логотип!</p>
+  <div class="cols"><div><div>${SH.map(s=>`<button class="btn" data-add="${s[0]}">${s[1]}</button>`).join('')}</div><label>Текст: <input type="text" id="vt" value="Блок"></label>
+  <div class="vwrap" id="vw"><svg id="sv" class="sv" viewBox="0 0 360 220" style="width:100%;background:#cfeaff" role="img" aria-label="Векторный холст"></svg></div>
+  <label>Приближение: <b id="zl">1</b>× <input type="range" id="zm" min="1" max="4" step="0.5" value="1"></label></div>
+  <div><h3>Выбранная фигура</h3><p>Заливка: ${sws('fill')}<br>Контур: ${sws('stroke')}</p><p><label>Размер, % <input type="range" id="vs" min="30" max="300" value="100"></label><br><label>Поворот, ° <input type="range" id="vr" min="0" max="360" value="0"></label></p><button class="btn" id="vd">Удалить</button><h3>Квесты</h3><div id="q3"></div></div></div>`;
+  const svg=$('sv'),sel=()=>V.o.find(o=>o.id===V.sel);
+  const star=(w,h)=>Array.from({length:10},(_,i)=>{const r=i%2?.22:.5,a=-Math.PI/2+i*Math.PI/5;return(Math.cos(a)*r*w).toFixed(1)+','+(Math.sin(a)*r*h).toFixed(1)}).join(' ');
+  const sh=o=>{const w=o.w,h=o.h,a=`fill="${o.fill}" stroke="${o.stroke}" stroke-width="3" vector-effect="non-scaling-stroke"`;
+    if(o.t==='rect')return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" ${a}/>`;
+    if(o.t==='rrect')return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="14" ${a}/>`;
+    if(o.t==='ell')return `<ellipse rx="${w/2}" ry="${h/2}" ${a}/>`;
+    if(o.t==='star')return `<polygon points="${star(w,h)}" ${a}/>`;
+    if(o.t==='line')return `<line x1="${-w/2}" x2="${w/2}" stroke="transparent" stroke-width="18"/><line x1="${-w/2}" x2="${w/2}" stroke="${o.stroke}" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+    return `<text text-anchor="middle" dominant-baseline="middle" font-size="${h*.5}" font-family="Courier New,monospace" font-weight="700" fill="${o.fill}" stroke="${o.stroke}" stroke-width="1" vector-effect="non-scaling-stroke">${esc(o.txt)}</text>`};
+  const draw=()=>{svg.innerHTML=V.o.map(o=>`<g class="vo" data-id="${o.id}" transform="translate(${o.cx} ${o.cy}) rotate(${o.rot}) scale(${o.s/100})">${sh(o)}${o.id===V.sel?`<rect x="${-o.w/2-6}" y="${-o.h/2-6}" width="${o.w+12}" height="${o.h+12}" fill="none" stroke="#e8571a" stroke-dasharray="5 4" stroke-width="2" vector-effect="non-scaling-stroke"/>`:''}</g>`).join('');
+    const o=sel();$('vs').value=o?o.s:100;$('vr').value=o?o.rot:0};
+  const upd=()=>{if(V.o.length>=3)V.f.n3=1;$('q3').innerHTML=qs(Q,V.f);if(Q.every(q=>V.f[q[0]]))fin(3,40)};
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const t=b.dataset.add,o={id:V.id++,t,cx:70+Math.random()*220,cy:50+Math.random()*120,w:t==='line'?100:t==='text'?120:80,h:t==='text'?40:60,rot:0,s:100,fill:t==='text'?'#000000':PAL[V.o.length%PAL.length],stroke:'#000000',txt:$('vt').value||'Текст'};V.o.push(o);V.sel=o.id;if(t==='text')V.f.tx=1;draw();upd()});
+  document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const o=sel();if(!o)return say('Сначала щёлкни по фигуре.',1);o[b.dataset.sw]=b.dataset.c;V.f.col=1;draw();upd()});
+  $('vs').oninput=e=>{const o=sel();if(o){o.s=+e.target.value;V.f.sz=1;draw();upd()}};
+  $('vr').oninput=e=>{const o=sel();if(o){o.rot=+e.target.value;draw()}};
+  $('vd').onclick=()=>{V.o=V.o.filter(o=>o.id!==V.sel);V.sel=null;draw();upd()};
+  $('zm').oninput=e=>{const z=+e.target.value;$('zl').textContent=z;svg.style.width=z*100+'%';if(z>=4){V.f.zm=1;upd()}};
+  const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*220/r.height]};
+  svg.onpointerdown=e=>{const g=e.target.closest('g[data-id]');if(!g){V.sel=null;draw();return}V.sel=+g.dataset.id;const o=sel(),[x,y]=pt(e);V.dr={dx:o.cx-x,dy:o.cy-y,x,y,m:0};svg.setPointerCapture(e.pointerId);draw()};
+  svg.onpointermove=e=>{if(!V.dr)return;const o=sel(),[x,y]=pt(e);if(Math.abs(x-V.dr.x)+Math.abs(y-V.dr.y)>4)V.dr.m=1;o.cx=x+V.dr.dx;o.cy=y+V.dr.dy;draw()};
+  svg.onpointerup=()=>{if(V.dr&&V.dr.m){V.f.mv=1;upd()}V.dr=null};
+  draw();upd();
+}
+
+/* ===== Уровень 4: слои и инструменты ===== */
+const DR={
+  bg:c=>{c.fillStyle='#8ecbff';c.fillRect(0,0,320,200);c.fillStyle='#5da130';c.fillRect(0,150,320,50);c.fillStyle='#8b5a2b';c.fillRect(0,178,320,22)},
+  sun:c=>{c.fillStyle='#ffd23f';c.fillRect(255,25,40,40);c.strokeStyle='#e8a317';c.lineWidth=3;c.strokeRect(255,25,40,40)},
+  cloud:c=>{c.fillStyle='#fff';[[50,40,60,20],[40,52,84,16],[62,30,30,14]].forEach(r=>c.fillRect(...r))},
+  tree:c=>{c.fillStyle='#7a4e2b';c.fillRect(218,100,16,55);c.fillStyle='#2f8f2f';c.fillRect(190,55,72,55);c.fillStyle='#237023';c.fillRect(190,80,72,10)},
+  house:c=>{c.fillStyle='#c9955c';c.fillRect(110,95,110,60);c.fillStyle='#b03a2e';c.beginPath();c.moveTo(100,95);c.lineTo(165,52);c.lineTo(230,95);c.fill();c.fillStyle='#5b3a1c';c.fillRect(158,120,22,35);c.fillStyle='#bfe3ff';c.fillRect(120,108,20,20)}
+};
+function L4(){
+  const LY=[['bg','Фон'],['sun','Солнце'],['cloud','Облако'],['tree','Дерево'],['house','Дом']].map(x=>({id:x[0],n:x[1],dx:0,dy:0,vis:1}));
+  const S={sel:null,mode:'sel',crop:null,app:null,dr:null,f:{}};
+  const Q=[['ord','Поставь дерево ПЕРЕД домом (измени порядок слоёв)'],['hid','Скрой облако (значок глаза)'],['mov','Перенеси солнце в левую часть картинки'],['crp','Кадрируй: оставь дом, обрежь лишнее (меньше 60% картинки)']];
+  $('stage').innerHTML=`<h2>Уровень 4. Слои и инструменты</h2><p>Картинка собрана из слоёв, как из прозрачных листов. Верхний слой закрывает нижние.</p>
+  <div class="cols"><div><div><button class="btn on" data-m="sel">▭ Выделение</button><button class="btn" data-m="move">✥ Перемещение</button><button class="btn" data-m="crop">✂ Кадрирование</button></div>
+  <canvas class="paint" id="c4" width="320" height="200" aria-label="Холст со слоями"></canvas><p class="mute" id="hint">Щёлкни по предмету: он выделится красной рамкой.</p>
+  <div id="cr" hidden><button class="btn g" id="ap">Обрезать по рамке</button> <button class="btn" id="rs">Сбросить кадр</button></div><canvas id="res" class="paint" hidden style="cursor:default"></canvas></div>
+  <div><h3>Слои (сверху вниз)</h3><div id="ly"></div><p><label>Сдвиг по X <input type="range" id="dx" min="-200" max="200" value="0"></label><br><label>Сдвиг по Y <input type="range" id="dy" min="-120" max="120" value="0"></label></p><h3>Квесты</h3><div id="q4"></div></div></div>`;
+  const cv=$('c4'),x=cv.getContext('2d'),off=document.createElement('canvas');off.width=320;off.height=200;const oc=off.getContext('2d',{willReadFrequently:true});
+  const lay=(c,l)=>{c.save();c.translate(l.dx,l.dy);DR[l.id](c);c.restore()};
+  const bbox=l=>{oc.clearRect(0,0,320,200);lay(oc,l);const d=oc.getImageData(0,0,320,200).data;let x0=320,y0=200,x1=-1,y1=-1;for(let y=0;y<200;y++)for(let X=0;X<320;X++)if(d[(y*320+X)*4+3]>20){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}return x1<0?null:{x0,y0,x1,y1}};
+  const L=id=>LY.find(l=>l.id===id);
+  const compose=c=>{c.clearRect(0,0,320,200);LY.forEach(l=>l.vis&&lay(c,l))};
+  const fr=()=>{compose(x);if(S.sel!=null&&LY[S.sel].vis&&S.mode!=='crop'){const b=bbox(LY[S.sel]);if(b){x.setLineDash([5,4]);x.strokeStyle='#ff2d2d';x.lineWidth=2;x.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);x.setLineDash([])}}
+    const k=S.crop;if(k){x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.rect(0,0,320,200);x.rect(k.x,k.y,k.w,k.h);x.fill('evenodd');x.strokeStyle='#fff';x.setLineDash([5,4]);x.lineWidth=2;x.strokeRect(k.x,k.y,k.w,k.h);x.setLineDash([])}};
+  const panel=()=>{$('ly').innerHTML=LY.map((l,i)=>i).reverse().map(i=>{const l=LY[i];return `<div class="lyr${S.sel===i?' on':''}"><button class="btn" data-eye="${i}" aria-label="показать или скрыть">${l.vis?'👁':'—'}</button><span data-pick="${i}" style="cursor:pointer">${l.n}</span><button class="btn" data-up="${i}" aria-label="выше">▲</button><button class="btn" data-dn="${i}" aria-label="ниже">▼</button></div>`}).join('');
+    $('ly').querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{LY[+b.dataset.eye].vis^=1;ref()});
+    $('ly').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.pick;ref()});
+    $('ly').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i<LY.length-1){[LY[i],LY[i+1]]=[LY[i+1],LY[i]];if(S.sel===i)S.sel=i+1;else if(S.sel===i+1)S.sel=i;ref()}});
+    $('ly').querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dn;if(i>0){[LY[i],LY[i-1]]=[LY[i-1],LY[i]];if(S.sel===i)S.sel=i-1;else if(S.sel===i-1)S.sel=i;ref()}});
+    const l=S.sel!=null?LY[S.sel]:null;$('dx').value=l?l.dx:0;$('dy').value=l?l.dy:0};
+  const ref=()=>{const ix=id=>LY.findIndex(l=>l.id===id);S.f.ord=ix('tree')>ix('house');S.f.hid=!L('cloud').vis;const sb=bbox(L('sun'));S.f.mov=!!sb&&(sb.x0+sb.x1)/2<160;
+    const hb=bbox(L('house')),a=S.app;S.f.crp=!!(a&&hb&&a.w*a.h<=.6*64000&&hb.x0>=a.x-4&&hb.x1<=a.x+a.w+4&&hb.y0>=a.y-4&&hb.y1<=a.y+a.h+4);
+    $('q4').innerHTML=qs(Q,S.f);panel();fr();if(Q.every(q=>S.f[q[0]]))fin(4,40)};
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*200/r.height]};
+  const hit=(px,py)=>{for(let i=LY.length-1;i>0;i--){const l=LY[i];if(!l.vis)continue;oc.clearRect(0,0,320,200);lay(oc,l);if(oc.getImageData(Math.round(px),Math.round(py),1,1).data[3]>20)return i}return 0};
+  cv.onpointerdown=e=>{const[px,py]=pt(e);cv.setPointerCapture(e.pointerId);
+    if(S.mode==='crop'){S.dr={cx:px,cy:py};S.crop={x:px,y:py,w:0,h:0};return}
+    S.sel=hit(px,py);S.dr={px,py,mv:S.mode==='move'};$('hint').textContent='Выбран слой «'+LY[S.sel].n+'».';ref()};
+  cv.onpointermove=e=>{if(!S.dr)return;const[px,py]=pt(e);
+    if(S.mode==='crop'){S.crop={x:Math.min(px,S.dr.cx),y:Math.min(py,S.dr.cy),w:Math.abs(px-S.dr.cx),h:Math.abs(py-S.dr.cy)};fr();return}
+    if(S.dr.mv&&S.sel!=null){const l=LY[S.sel];l.dx+=px-S.dr.px;l.dy+=py-S.dr.py;S.dr.px=px;S.dr.py=py;$('dx').value=Math.round(l.dx);$('dy').value=Math.round(l.dy);fr()}};
+  cv.onpointerup=()=>{S.dr=null;if(S.mode==='move')ref()};
+  $('dx').oninput=e=>{if(S.sel!=null){LY[S.sel].dx=+e.target.value;ref()}};$('dy').oninput=e=>{if(S.sel!=null){LY[S.sel].dy=+e.target.value;ref()}};
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(z=>z.classList.toggle('on',z===b));$('cr').hidden=S.mode!=='crop';if(S.mode!=='crop')S.crop=null;$('hint').textContent={sel:'Щёлкни по предмету: он выделится красной рамкой.',move:'Перетаскивай предмет мышкой или пальцем.',crop:'Протяни рамку вокруг нужной части и нажми «Обрезать».'}[S.mode];fr()});
+  $('ap').onclick=()=>{const k=S.crop;if(!k||k.w<10||k.h<10){say('Сначала протяни рамку на картинке.',1);return}S.app={...k};const r=$('res');r.hidden=false;r.width=Math.round(k.w);r.height=Math.round(k.h);compose(oc);oc.clearRect(0,0,0,0);const t=document.createElement('canvas');t.width=320;t.height=200;compose(t.getContext('2d'));r.getContext('2d').drawImage(t,k.x,k.y,k.w,k.h,0,0,k.w,k.h);r.style.maxWidth=Math.min(540,k.w*2)+'px';good('Кадрирование выполнено: лишнее обрезано.');ref()};
+  $('rs').onclick=()=>{S.app=null;S.crop=null;$('res').hidden=true;ref()};
+  ref();
+}
+
+/* ===== Уровень 5: ИИ-художник ===== */
+function L5(){
+  const O={obj:['дом','дерево','башня'],time:['утро','день','закат','ночь'],wx:['ясно','снег','дождь'],col:['красный','синий','зелёный','жёлтый','серый'],n:[1,2,3,4,5]};
+  const LB={obj:'Что нарисовать',time:'Время суток',wx:'Погода',col:'Цвет',n:'Сколько штук'};
+  const CC={красный:'#c0392b',синий:'#2e6fd4',зелёный:'#2f9e44',жёлтый:'#e8c21a',серый:'#8a8f98'};
+  const TM={утро:['#ffd8a8','#a8dcff'],день:['#8ecbff','#cfeaff'],закат:['#ff7e5f','#feb47b'],ночь:['#0b1030','#26306b']};
+  const A={p:{obj:'',time:'',wx:'',col:'',n:''},seed:1,prev:null,vd:0,f:{}};
+  const Q=[['ord','Заказ: «ночная башня, снег, синяя, 3 штуки» — задай и нажми «Нарисовать»'],['vag','Оставь 3 поля «не указано» и нарисуй 2 раза с «🎲 Другой вариант»'],['chg','Поменяй ТОЛЬКО время суток и нарисуй снова'],['ans','Ответь на вопрос внизу']];
+  $('stage').innerHTML=`<h2>Уровень 5. Лаборатория ИИ</h2><p>ИИ рисует по твоему запросу. Что ты ему напишешь, то и получится. Если чего-то не указать, ИИ выберет сам.</p>
+  <div class="cols"><div>${Object.keys(O).map(k=>`<p><label>${LB[k]}: <select data-p="${k}"><option value="">— не указано —</option>${O[k].map(v=>`<option>${v}</option>`).join('')}</select></label></p>`).join('')}
+  <button class="btn g" id="dw">Нарисовать</button> <button class="btn" id="dv">🎲 Другой вариант</button>
+  <canvas class="paint" id="ai" width="360" height="220" style="margin-top:8px;cursor:default" aria-label="Картинка от ИИ"></canvas></div>
+  <div><h3>Что понял ИИ</h3><div id="ex" class="task">Нажми «Нарисовать».</div><h3>Квесты</h3><div id="q5"></div>
+  <div class="q"><p><b>Вопрос.</b> Что изменится, если в запросе заменить «день» на «ночь»?</p>${['Небо станет тёмным, появятся звёзды и луна','Картинка станет векторной','Ничего не изменится'].map((t,i)=>`<label><input type="radio" name="an" value="${i}"> ${t}</label>`).join('')}</div></div></div>`;
+  const c=$('ai').getContext('2d'),upd=()=>{$('q5').innerHTML=qs(Q,A.f);if(Q.every(q=>A.f[q[0]]))fin(5,40)};upd();
+  const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  function paint(){const rnd=mul(A.seed*7919),p={},auto=[];
+    for(const k in O){if(A.p[k]!==''&&A.p[k]!==undefined)p[k]=A.p[k];else{p[k]=O[k][Math.floor(rnd()*O[k].length)];auto.push(k)}}
+    const n=+p.n,tm=TM[p.time],nt=p.time==='ночь';
+    const g=c.createLinearGradient(0,0,0,150);g.addColorStop(0,tm[0]);g.addColorStop(1,tm[1]);c.fillStyle=g;c.fillRect(0,0,360,220);
+    if(nt){c.fillStyle='#fff';for(let i=0;i<28;i++)c.fillRect(rnd()*350,rnd()*120,2,2);c.fillStyle='#f5f2c8';c.fillRect(290,24,28,28)}
+    else{c.fillStyle=p.time==='закат'?'#ff5a1f':'#ffd23f';const sx={утро:40,день:170,закат:300}[p.time];c.fillRect(sx,p.time==='день'?20:55,34,34)}
+    c.fillStyle=nt?'#2b5a1a':'#5da130';c.fillRect(0,150,360,70);c.fillStyle=nt?'#4a3018':'#8b5a2b';c.fillRect(0,185,360,35);
+    const col=CC[p.col];
+    for(let i=0;i<n;i++){const cx=(i+1)*360/(n+1)+(rnd()-.5)*18,s=.8+rnd()*.5;
+      if(p.obj==='дом'){c.fillStyle=col;c.fillRect(cx-28*s,150-38*s,56*s,38*s);c.fillStyle='#4a2c1a';c.beginPath();c.moveTo(cx-34*s,150-38*s);c.lineTo(cx,150-68*s);c.lineTo(cx+34*s,150-38*s);c.fill();c.fillStyle='#3a2410';c.fillRect(cx-6*s,150-22*s,12*s,22*s)}
+      else if(p.obj==='дерево'){c.fillStyle='#7a4e2b';c.fillRect(cx-6*s,150-36*s,12*s,36*s);c.fillStyle=col;c.fillRect(cx-26*s,150-80*s,52*s,50*s)}
+      else{c.fillStyle=col;c.fillRect(cx-16*s,150-90*s,32*s,90*s);for(let j=0;j<3;j++)c.fillRect(cx-16*s+j*12*s,150-100*s,8*s,10*s);c.fillStyle=nt?'#ffe680':'#222';c.fillRect(cx-4*s,150-70*s,8*s,14*s)}}
+    if(p.wx==='снег'){c.fillStyle='#fff';for(let i=0;i<60;i++)c.fillRect(rnd()*358,rnd()*218,3,3)}
+    if(p.wx==='дождь'){c.fillStyle='#4a78d8';for(let i=0;i<50;i++)c.fillRect(rnd()*358,rnd()*200,2,10)}
+    const E={obj:v=>'нарисованы '+v,time:v=>'небо и свет: '+v,wx:v=>'погода: '+v,col:v=>'цвет предметов: '+v,n:v=>'предметов: '+v};
+    $('ex').innerHTML=Object.keys(O).map(k=>auto.includes(k)?`🎲 ${LB[k]}: ты не указал, ИИ выбрал сам → «${p[k]}»`:`✍ ${LB[k]}: «${p[k]}» → ${E[k](p[k])}`).join('<br>');
+    return auto.length}
+  const draw=newSeed=>{if(newSeed)A.seed++;const au=paint(),P={...A.p},pv=A.prev;
+    if(P.obj==='башня'&&P.time==='ночь'&&P.wx==='снег'&&P.col==='синий'&&P.n==='3')A.f.ord=1;
+    if(au>=3){A.vd+=newSeed?1:0;if(A.vd>=1&&newSeed)A.f.vag=1}
+    if(pv){const d=Object.keys(O).filter(k=>pv[k]!==P[k]);if(d.length===1&&d[0]==='time'&&P.time&&pv.time)A.f.chg=1}
+    A.prev=P;upd()};
+  document.querySelectorAll('[data-p]').forEach(s=>s.onchange=()=>{A.p[s.dataset.p]=s.value});
+  $('dw').onclick=()=>draw(0);$('dv').onclick=()=>draw(1);
+  document.querySelectorAll('[name=an]').forEach(r=>r.onchange=()=>{if(r.value==='0'){A.f.ans=1;good('Верно! Входные данные влияют на результат.');upd()}else hurt('Подумай: что мы изменили во входных данных?')});
+}
+
+/* ===== Уровень 6: СОР №2 ===== */
+const QZ=[
+['Фото увеличили в 10 раз и увидели квадратики. Какая это графика?',['Растровая','Векторная','Звуковая'],0,'Квадратики — это пиксели растра.'],
+['Какая графика не теряет качество при увеличении?',['Растровая','Векторная','Обе'],1,'Вектор состоит из фигур и пересчитывается заново.'],
+['Из чего состоит растровое изображение?',['Из фигур','Из слоёв','Из пикселей'],2,'Пиксель — цветная точка-блок.'],
+['Какая цветовая модель нужна для экрана?',['RGB','CMYK','ABC'],0,'Экран светится красным, зелёным и синим.'],
+['Какая модель нужна для печати?',['RGB','CMYK','HTML'],1,'Принтер использует краски CMYK.'],
+['Что означает K в CMYK?',['Красный','Коричневый','Чёрный'],2,'K — чёрная краска (blacK).'],
+['Что показывает порядок слоёв?',['Какой объект виден поверх других','Размер файла','Цвет принтера'],0,'Верхний слой закрывает нижние.'],
+['Что делает инструмент «Кадрирование»?',['Добавляет текст','Обрезает лишнее','Меняет цвет'],1,'Кадрирование оставляет нужную часть картинки.'],
+['ИИ нарисовал зелёного дракона ночью. Что повлияло на результат?',['Слова в запросе','Погода за окном','Размер экрана'],0,'Запрос — это входные данные.'],
+['Запрос «картинка» очень короткий. Что получится?',['Точно то, что ты задумал','Случайный непредсказуемый результат','Ошибка'],1,'Мало данных — ИИ выбирает сам.']
+];
+function L6(){
+  const S={ans:{},done:0};
+  const show=()=>{let sc=0;const h=QZ.map((q,i)=>{const ok=S.ans[i]===q[2];if(ok)sc++;return `<div class="q${S.done?(ok?' good':' bad'):''}"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"${S.ans[i]===j?' checked':''}${S.done?' disabled':''}> ${o}</label>`).join('')}${S.done?`<p class="mute">${ok?'✅':'❌ Верный ответ: '+q[1][q[2]]+'.'} ${q[3]}</p>`:''}</div>`}).join('');
+    let end='';if(S.done){end=`<div class="msg">Результат: <b>${sc} из ${QZ.length}</b>. ${sc>=8?'⛏ Алмазная кирка получена!':'Вернись на уровни 1–5 и попробуй ещё раз.'}</div>`;if(sc>=8)fin(6,50)}
+    $('qz').innerHTML=h+end+`<button class="btn g" id="qc"${S.done?' disabled':''}>Проверить</button> <button class="btn" id="qr">Заново</button>`;
+    document.querySelectorAll('#qz input').forEach(r=>r.onchange=()=>S.ans[+r.name.slice(1)]=+r.value);
+    $('qc').onclick=()=>{S.done=1;show();cert()};$('qr').onclick=()=>{S.ans={};S.done=0;show();cert()}};
+  const cert=()=>{const n=Object.keys(G.done).length;$('ct').innerHTML=n===6?`<div class="task"><h3>🏆 Диплом мастера пикселей</h3><p>Все уровни пройдены! Изумрудов: <b>${G.xp}</b>. Звание: <b>${G.xp>=240?'Архитектор цифрового мира':G.xp>=180?'Мастер-строитель':'Строитель'}</b>.</p></div>`:''};
+  $('stage').innerHTML=`<h2>Уровень 6. Башня знаний (СОР №2)</h2><p>Ответь на 10 вопросов. Для алмазной кирки нужно 8 верных ответов.</p><div id="qz"></div><div id="ct"></div>`;
+  show();cert();
+}
+
+hud();map();
+$('stage').innerHTML=`<h2>Добро пожаловать в ПиксельКрафт!</h2><p>Ты строитель цифрового мира. Проходи уровни, зарабатывай 💎 изумруды и береги ❤️ сердца.</p><ul><li><b>1.</b> Растр и вектор, RGB и CMYK</li><li><b>2.</b> Рисуем фигуры и текст в растровом редакторе</li><li><b>3.</b> Собираем логотип в векторном редакторе</li><li><b>4.</b> Слои, выделение, перемещение и кадрирование</li><li><b>5.</b> ИИ рисует по твоему запросу</li><li><b>6.</b> Итоговый тест СОР №2</li></ul><p class="mute">Игра сделана в блочном стиле. Это учебный проект, он не связан с официальной игрой.</p>`;
+</script>
+</body>
+</html>

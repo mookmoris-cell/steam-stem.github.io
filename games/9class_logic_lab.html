@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Логическая лаборатория — 9 класс</title>
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#151f36;
+  --panel2:#1d2b48;
+  --line:#304363;
+  --text:#f4f7ff;
+  --muted:#aab7d0;
+  --cyan:#54d6d0;
+  --purple:#a99cff;
+  --green:#55d99a;
+  --red:#ff7185;
+  --yellow:#ffd36b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(circle at 80% 0%,#26365c,transparent 35%),var(--bg);
+  color:var(--text);font-family:Segoe UI,Arial,sans-serif;
+}
+header{
+  padding:22px 5%;border-bottom:1px solid #ffffff18;
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+}
+.logo{font-size:19px;font-weight:900}
+.logo span{color:var(--cyan)}
+header small{color:var(--muted)}
+.container{width:min(1100px,92%);margin:auto}
+.hero{padding:38px 0 24px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,48px);margin:10px 0}
+.subtitle{color:var(--muted);line-height:1.7;max-width:760px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:12px}
+.stat b{color:var(--cyan);font-size:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tab{
+  background:var(--panel);color:var(--muted);border:1px solid var(--line);
+  padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:700
+}
+.tab.active{background:#54d6d020;border-color:var(--cyan);color:var(--cyan)}
+.panel{
+  display:none;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:24px;margin-bottom:22px
+}
+.panel.active{display:block}
+h2{margin:0 0 12px;font-size:25px}
+h3{margin:12px 0}
+p{line-height:1.65}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.gate{
+  background:var(--panel2);border:1px solid var(--line);
+  border-radius:15px;padding:18px
+}
+.gate-title{display:flex;justify-content:space-between;align-items:center}
+.gate-title strong{font-size:21px}
+.symbol{font-size:26px;color:var(--cyan);font-weight:900}
+.pill{font-size:11px;color:var(--cyan);background:#54d6d018;padding:6px 9px;border-radius:20px}
+.control-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:16px 0}
+.switch{
+  border:1px solid var(--line);background:#253652;color:white;
+  padding:11px 17px;border-radius:10px;cursor:pointer;font-weight:800
+}
+.switch.on{background:#54d6d022;border-color:var(--green);color:var(--green)}
+.bulb{
+  width:53px;height:53px;border-radius:50%;background:#303c50;
+  border:3px solid #53617a;display:inline-block;vertical-align:middle;
+  box-shadow:inset 0 0 15px #0008;transition:.2s
+}
+.bulb.on{background:#ffe88b;border-color:#fff1a8;box-shadow:0 0 12px #ffe88b,0 0 35px #ffe88b99}
+.result{
+  display:flex;align-items:center;gap:15px;padding:15px;
+  border:1px solid var(--line);border-radius:14px;background:#0d172a;
+  margin-top:15px
+}
+.result strong{font-size:19px}
+.truth{width:100%;border-collapse:collapse;margin-top:15px}
+.truth th,.truth td{padding:12px;text-align:center;border:1px solid var(--line)}
+.truth th{background:#243653;color:var(--cyan)}
+.truth td{background:#101a2d}
+.truth input{
+  width:55px;padding:8px;background:#243653;color:white;
+  border:1px solid #506487;border-radius:7px;text-align:center
+}
+button{font:inherit}
+.action{
+  background:linear-gradient(100deg,var(--cyan),var(--purple));
+  color:#10172b;border:0;padding:12px 18px;border-radius:10px;
+  font-weight:900;cursor:pointer;margin-top:12px
+}
+.action:hover{filter:brightness(1.1)}
+select{
+  background:#243653;color:white;border:1px solid var(--line);
+  padding:11px;border-radius:9px
+}
+.feedback{margin-top:13px;padding:12px;border-radius:10px;display:none;line-height:1.5}
+.feedback.good{display:block;background:#55d99a18;color:var(--green);border:1px solid #55d99a55}
+.feedback.bad{display:block;background:#ff718518;color:var(--red);border:1px solid #ff718555}
+.task{
+  padding:17px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:13px;margin:13px 0
+}
+.task label{display:block;margin:9px 0;color:var(--muted);cursor:pointer}
+.task input{accent-color:var(--cyan);margin-right:8px}
+.progress{height:9px;background:#263650;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.3s}
+footer{text-align:center;color:#8291ad;padding:30px}
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr}
+  header{align-items:flex-start;flex-direction:column}
+  .panel{padding:17px}
+  .truth th,.truth td{padding:8px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ LOGIC <span>LAB</span></div>
+  <small>Информатика · 9 класс · STEM</small>
+</header>
+
+<main class="container">
+<section class="hero">
+  <div class="eyebrow">ИНТЕРАКТИВНАЯ STEM-ЛАБОРАТОРИЯ</div>
+  <h1>Логическая лаборатория</h1>
+  <p class="subtitle">
+    Исследуй логические элементы компьютера, переключай сигналы,
+    собирай схемы, управляй виртуальными лампочками и проверяй
+    свои знания с помощью практических заданий.
+  </p>
+  <div class="stats">
+    <div class="stat"><b id="score">0</b><br><small>Баллов</small></div>
+    <div class="stat"><b id="completed">0</b><br><small>Выполнено миссий</small></div>
+    <div class="stat"><b>4</b><br><small>Логических элемента</small></div>
+  </div>
+</section>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('theory',this)">📘 Теория</button>
+  <button class="tab" onclick="showTab('lab',this)">💡 Лаборатория</button>
+  <button class="tab" onclick="showTab('truth',this)">📊 Таблицы</button>
+  <button class="tab" onclick="showTab('mission',this)">🎮 Миссии</button>
+  <button class="tab" onclick="showTab('exam',this)">🏆 Финал</button>
+</div>
+
+<!-- ТЕОРИЯ -->
+<section class="panel active" id="theory">
+  <h2>Четыре главных логических элемента</h2>
+  <p class="muted">
+    Логические элементы обрабатывают двоичные сигналы.
+    1 означает «истина» или включённый сигнал, 0 — «ложь» или выключенный сигнал.
+  </p>
+
+  <div class="grid">
+    <article class="gate">
+      <div class="gate-title"><strong>И (AND)</strong><span class="symbol">∧</span></div>
+      <p>Результат равен 1, только если оба входа равны 1.</p>
+      <span class="pill">ОБА УСЛОВИЯ ВЫПОЛНЕНЫ</span>
+    </article>
+    <article class="gate">
+      <div class="gate-title"><strong>ИЛИ (OR)</strong><span class="symbol">∨</span></div>
+      <p>Результат равен 1, если хотя бы один вход равен 1.</p>
+      <span class="pill">ХОТЯ БЫ ОДНО УСЛОВИЕ</span>
+    </article>
+    <article class="gate">
+      <div class="gate-title"><strong>НЕ (NOT)</strong><span class="symbol">¬</span></div>
+      <p>Изменяет входной сигнал на противоположный: 1 становится 0, а 0 становится 1.</p>
+      <span class="pill">ИНВЕРСИЯ СИГНАЛА</span>
+    </article>
+    <article class="gate">
+      <div class="gate-title"><strong>ИСКЛЮЧАЮЩЕЕ ИЛИ (XOR)</strong><span class="symbol">⊕</span></div>
+      <p>Результат равен 1, если входы отличаются друг от друга.</p>
+      <span class="pill">ТОЛЬКО ОДИН ВХОД = 1</span>
+    </article>
+  </div>
+
+  <h3>Пример из жизни</h3>
+  <p class="muted">
+    Представь две кнопки и лампочку. Для элемента И лампочка загорится,
+    только если нажаты обе кнопки. Для ИЛИ достаточно нажать хотя бы одну.
+    Для XOR лампочка загорится, если нажата ровно одна кнопка.
+  </p>
+</section>
+
+<!-- ЛАБОРАТОРИЯ -->
+<section class="panel" id="lab">
+  <h2>💡 Виртуальная лаборатория</h2>
+  <p class="muted">Переключай входы и наблюдай за выходным сигналом.</p>
+
+  <div class="control-row">
+    <label>Логический элемент:</label>
+    <select id="operator" onchange="calculate()">
+      <option value="AND">И (AND)</option>
+      <option value="OR">ИЛИ (OR)</option>
+      <option value="NOT">НЕ (NOT)</option>
+      <option value="XOR">XOR</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div class="gate">
+      <h3>Вход A</h3>
+      <div class="control-row">
+        <button class="switch" id="switchA" onclick="toggleInput('A')">ВЫКЛ 0</button>
+        <span class="bulb" id="bulbA"></span>
+      </div>
+    </div>
+    <div class="gate" id="inputBPanel">
+      <h3>Вход B</h3>
+      <div class="control-row">
+        <button class="switch" id="switchB" onclick="toggleInput('B')">ВЫКЛ 0</button>
+        <span class="bulb" id="bulbB"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="result">
+    <span class="bulb" id="outputBulb"></span>
+    <div>
+      <strong id="outputText">Выход: 0 — лампочка выключена</strong>
+      <div class="muted" id="formulaText">0 И 0 = 0</div>
+    </div>
+  </div>
+  <p class="muted" id="explanation"></p>
+</section>
+
+<!-- ТАБЛИЦЫ -->
+<section class="panel" id="truth">
+  <h2>📊 Построй таблицу истинности</h2>
+  <p class="muted">
+    Выбери логический элемент и заполни выходные значения.
+    Вводи только 0 или 1.
+  </p>
+  <div class="control-row">
+    <label>Элемент:</label>
+    <select id="truthOperator" onchange="makeTruthTable()">
+      <option value="AND">И (AND)</option>
+      <option value="OR">ИЛИ (OR)</option>
+      <option value="XOR">XOR</option>
+      <option value="NOT">НЕ (NOT)</option>
+    </select>
+  </div>
+  <div id="truthTable"></div>
+  <button class="action" onclick="checkTruth()">Проверить таблицу</button>
+  <div id="truthFeedback" class="feedback"></div>
+</section>
+
+<!-- МИССИИ -->
+<section class="panel" id="mission">
+  <h2>🎮 Практические миссии</h2>
+  <p class="muted">Выполни задания инженера логических систем.</p>
+  <div id="missionArea"></div>
+  <div class="progress"><div id="missionProgress"></div></div>
+  <div class="muted" id="missionStatus">Выполнено: 0 из 4</div>
+</section>
+
+<!-- ЭКЗАМЕН -->
+<section class="panel" id="exam">
+  <h2>🏆 Финальная проверка</h2>
+  <p class="muted">Ответь на вопросы. За каждый правильный ответ начисляется 10 баллов.</p>
+  <div id="examArea"></div>
+  <button class="action" onclick="checkExam()">Завершить экзамен</button>
+  <div id="examFeedback" class="feedback"></div>
+</section>
+
+</main>
+<footer>LOGIC LAB · STEM / Информатика · 9 класс</footer>
+
+<script>
+let A=false, B=false, points=0, completedMissions=new Set();
+let examFinished=false;
+
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function result(op,a,b){
+  if(op==='AND') return a&&b;
+  if(op==='OR') return a||b;
+  if(op==='XOR') return a!==b;
+  if(op==='NOT') return !a;
+}
+
+function toggleInput(which){
+  if(which==='A') A=!A;
+  else B=!B;
+  calculate();
+}
+
+function calculate(){
+  const op=document.getElementById('operator').value;
+  const output=result(op,A,B);
+  document.getElementById('switchA').textContent=A?'ВКЛ 1':'ВЫКЛ 0';
+  document.getElementById('switchB').textContent=B?'ВКЛ 1':'ВЫКЛ 0';
+  document.getElementById('switchA').classList.toggle('on',A);
+  document.getElementById('switchB').classList.toggle('on',B);
+  document.getElementById('bulbA').classList.toggle('on',A);
+  document.getElementById('bulbB').classList.toggle('on',B);
+  document.getElementById('inputBPanel').style.opacity=op==='NOT'?.35:1;
+  document.getElementById('switchB').disabled=op==='NOT';
+  document.getElementById('outputBulb').classList.toggle('on',output);
+  document.getElementById('outputText').textContent=
+    output?'Выход: 1 — лампочка горит':'Выход: 0 — лампочка выключена';
+  const names={AND:'И',OR:'ИЛИ',XOR:'XOR',NOT:'НЕ'};
+  document.getElementById('formulaText').textContent=
+    op==='NOT'?`НЕ ${A?1:0} = ${output?1:0}`:`${A?1:0} ${names[op]} ${B?1:0} = ${output?1:0}`;
+  const explanations={
+    AND:'Лампочка включается только при двух включённых входах.',
+    OR:'Достаточно одного включённого входа.',
+    NOT:'Выходной сигнал противоположен входному.',
+    XOR:'Лампочка горит, когда входные сигналы различаются.'
+  };
+  document.getElementById('explanation').textContent=explanations[op];
+}
+
+const rows2=[[0,0],[0,1],[1,0],[1,1]];
+function makeTruthTable(){
+  const op=document.getElementById('truthOperator').value;
+  let rows=op==='NOT'?[[0],[1]]:rows2;
+  let html='<table class="truth"><tr><th>A</th>';
+  if(op!=='NOT') html+='<th>B</th>';
+  html+='<th>Результат</th></tr>';
+  rows.forEach((r,i)=>{
+    html+='<tr><td>'+r[0]+'</td>';
+    if(op!=='NOT') html+='<td>'+r[1]+'</td>';
+    html+=`<td><input id="truth${i}" maxlength="1" inputmode="numeric" placeholder="?"></td></tr>`;
+  });
+  html+='</table>';
+  document.getElementById('truthTable').innerHTML=html;
+}
+function checkTruth(){
+  const op=document.getElementById('truthOperator').value;
+  const rows=op==='NOT'?[[0],[1]]:rows2;
+  let correct=0;
+  rows.forEach((r,i)=>{
+    const expected=result(op,!!r[0],!!r[1])?1:0;
+    const field=document.getElementById('truth'+i);
+    if(field.value.trim()===String(expected)){
+      correct++;
+      field.style.borderColor='var(--green)';
+    }else{
+      field.style.borderColor='var(--red)';
+    }
+  });
+  const fb=document.getElementById('truthFeedback');
+  fb.className='feedback '+(correct===rows.length?'good':'bad');
+  fb.textContent=`Правильных ответов: ${correct} из ${rows.length}. `+
+    (correct===rows.length?'Отлично! Таблица заполнена верно.':'Попробуй ещё раз. Проверь каждую комбинацию.');
+  if(correct===rows.length) addPoints(20);
+}
+
+const missions=[
+  {title:'Миссия 1. Две кнопки',q:'Лампочка должна гореть, только если нажаты обе кнопки. Какой элемент нужен?',opts:['ИЛИ','И','НЕ','XOR'],ans:1,why:'Элемент И требует, чтобы оба входа были равны 1.'},
+  {title:'Миссия 2. Аварийная сигнализация',q:'Сигнализация включается при нажатии хотя бы одной из двух кнопок. Какой элемент выбрать?',opts:['И','НЕ','ИЛИ','XOR'],ans:2,why:'ИЛИ выдаёт 1, когда хотя бы один вход равен 1.'},
+  {title:'Миссия 3. Инвертор',q:'На вход подали 0. Какой сигнал будет на выходе элемента НЕ?',opts:['0','1','2','Неизвестно'],ans:1,why:'НЕ меняет сигнал на противоположный: 0 превращается в 1.'},
+  {title:'Миссия 4. Разные сигналы',q:'На входах A=1 и B=0. Какой результат выдаст XOR?',opts:['0','1','2','Ошибка'],ans:1,why:'XOR выдаёт 1, когда входные сигналы отличаются.'}
+];
+function renderMissions(){
+  const area=document.getElementById('missionArea');
+  area.innerHTML='';
+  missions.forEach((m,i)=>{
+    const done=completedMissions.has(i);
+    const div=document.createElement('div');
+    div.className='task';
+    div.innerHTML=`<strong>${m.title}</strong><p>${m.q}</p>`+
+      m.opts.map((o,j)=>`<label><input type="radio" name="mission${i}" value="${j}" ${done?'disabled':''}> ${o}</label>`).join('')+
+      `<button class="action" ${done?'disabled':''} onclick="checkMission(${i})">${done?'Выполнено':'Проверить'}</button>`+
+      `<div id="missionFb${i}" class="feedback"></div>`;
+    area.appendChild(div);
+    if(done){
+      const fb=document.getElementById('missionFb'+i);
+      fb.className='feedback good';fb.textContent='✓ '+m.why;
+    }
+  });
+  document.getElementById('missionStatus').textContent=`Выполнено: ${completedMissions.size} из 4`;
+  document.getElementById('missionProgress').style.width=(completedMissions.size/4*100)+'%';
+}
+function checkMission(i){
+  if(completedMissions.has(i))return;
+  const chosen=document.querySelector(`input[name="mission${i}"]:checked`);
+  const fb=document.getElementById('missionFb'+i);
+  if(!chosen){
+    fb.className='feedback bad';fb.textContent='Сначала выбери ответ.';
+    return;
+  }
+  const m=missions[i];
+  if(Number(chosen.value)===m.ans){
+    completedMissions.add(i);addPoints(15);renderMissions();
+  }else{
+    fb.className='feedback bad';fb.textContent='Пока неверно. Подумай над условием ещё раз.';
+  }
+}
+
+const questions=[
+  {q:'Какой элемент выдаёт 1 только при A=1 и B=1?',o:['ИЛИ','И','НЕ','XOR'],a:1},
+  {q:'Какой элемент меняет входной сигнал на противоположный?',o:['XOR','И','НЕ','ИЛИ'],a:2},
+  {q:'Чему равен результат 1 XOR 1?',o:['0','1','2','Невозможно определить'],a:0},
+  {q:'Чему равно 0 ИЛИ 1?',o:['0','1','2','Ошибка'],a:1},
+  {q:'Сколько строк в таблице истинности элемента с двумя входами?',o:['2','3','4','8'],a:2},
+  {q:'При каких входах элемент XOR выдаёт 1?',o:['Оба входа 0','Оба входа 1','Входы различаются','Всегда'],a:2}
+];
+function renderExam(){
+  document.getElementById('examArea').innerHTML=questions.map((q,i)=>
+    `<div class="task"><strong>${i+1}. ${q.q}</strong>`+
+    q.o.map((o,j)=>`<label><input type="radio" name="exam${i}" value="${j}"> ${o}</label>`).join('')+
+    `</div>`
+  ).join('');
+}
+function checkExam(){
+  if(examFinished)return;
+  let correct=0,answered=0;
+  questions.forEach((q,i)=>{
+    const a=document.querySelector(`input[name="exam${i}"]:checked`);
+    if(a){answered++;if(Number(a.value)===q.a)correct++;}
+  });
+  if(answered<questions.length){
+    const fb=document.getElementById('examFeedback');
+    fb.className='feedback bad';fb.textContent=`Ответь на все вопросы. Сейчас отвечено ${answered} из ${questions.length}.`;
+    return;
+  }
+  examFinished=true;
+  const earned=correct*10;
+  addPoints(earned);
+  const fb=document.getElementById('examFeedback');
+  fb.className='feedback '+(correct>=4?'good':'bad');
+  fb.textContent=`Результат: ${correct} из ${questions.length}. Получено ${earned} баллов. `+
+    (correct===6?'Превосходно! Ты отлично знаешь логические элементы.':
+    correct>=4?'Хорошая работа! Повтори вопросы, где допустил ошибки.':'Повтори теорию и попробуй ещё раз в лаборатории.');
+  document.querySelectorAll('#examArea input').forEach(x=>x.disabled=true);
+}
+function addPoints(n){
+  points+=n;
+  document.getElementById('score').textContent=points;
+  document.getElementById('completed').textContent=completedMissions.size;
+}
+makeTruthTable();
+renderMissions();
+renderExam();
+calculate();
+</script>
+</body>
+</html>

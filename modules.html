@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM & STEAM Информатика — Модули и уроки</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #263349;
+            --primary: #3b82f6;
+            --accent: #8b5cf6;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Навигация */
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background: var(--primary);
+        }
+
+        /* Контейнер */
+        main {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Фильтры по классам */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Сетка карточек */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 22px;
+        }
+
+        .module-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(96, 165, 250, 0.45);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .grade-badge {
+            background: rgba(59, 130, 246, 0.18);
+            color: #60a5fa;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+
+        .type-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .type-steam {
+            background: rgba(244, 114, 182, 0.15);
+            color: #f472b6;
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        .type-stem {
+            background: rgba(52, 211, 153, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .module-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+
+        .module-card p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 18px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            font-size: 0.78rem;
+            background: rgba(15, 23, 42, 0.6);
+            color: #cbd5e1;
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .open-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .open-btn:hover {
+            opacity: 0.92;
+            transform: scale(1.01);
+        }
+
+        /* Универсальная рефлексия */
+        .reflection-box {
+            margin-top: 48px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .reflection-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .reflection-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .reflection-box h2 {
+            font-size: 1.45rem;
+            margin-bottom: 4px;
+        }
+
+        .reflection-box p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .reflection-select {
+            background: #0f172a;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.92rem;
+            min-width: 260px;
+        }
+
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .reflection-card {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .reflection-card h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .reflection-full {
+            grid-column: 1 / -1;
+        }
+
+        .mood-group, .chips-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mood-btn, .chip-btn {
+            background: var(--surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .mood-btn:hover, .chip-btn:hover {
+            color: var(--text);
+            border-color: rgba(96, 165, 250, 0.45);
+        }
+
+        .mood-btn.active {
+            background: rgba(59, 130, 246, 0.25);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .chip-btn.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #a7f3d0;
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+
+        .reflection-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .reflection-input {
+            width: 100%;
+            background: #0f172a;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.92rem;
+        }
+
+        .reflection-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .reflection-save {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        .reflection-save:hover {
+            opacity: 0.92;
+        }
+
+        .reflection-status {
+            font-size: 0.88rem;
+            color: #6ee7b7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">STEM/STEAM • Информатика 5–9</a>
+        <nav>
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="modules.html" class="nav-link active">Модули</a>
+            <a href="minigames.html" class="nav-link active">Мини-игры</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="page-header">
+        <h1>Каталог STEM и STEAM-модулей</h1>
+        <p>Выберите класс и откройте интерактивный урок с теорией, практикумом и игровым тренажёром.</p>
+    </div>
+
+    <!-- Кнопки фильтрации по классам -->
+    <div class="filters">
+        <button class="filter-btn active" data-grade="all">Все классы (10)</button>
+        <button class="filter-btn" data-grade="5">5 класс</button>
+        <button class="filter-btn" data-grade="6">6 класс</button>
+        <button class="filter-btn" data-grade="7">7 класс</button>
+        <button class="filter-btn" data-grade="8">8 класс</button>
+        <button class="filter-btn" data-grade="9">9 класс</button>
+    </div>
+
+    <!-- Карточки модулей со ссылками в папку games/ -->
+    <div class="modules-grid" id="modulesGrid">
+
+        <!-- 5 класс -->
+        <article class="module-card" data-grade="5">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">5 класс</span>
+                    <span class="type-badge type-steam">STEAM • Графика</span>
+                </div>
+                <h3>Растровая графика в Paint</h3>
+                <p>Пиксели, палитра цветов, инструменты рисования и создание цифровых иллюстраций.</p>
+                <div class="tags">
+                    <span class="tag">Art & Design</span>
+                    <span class="tag">Холст</span>
+                    <span class="tag">Практикум</span>
+                </div>
+            </div>
+            <a href="games/5class_paint.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <article class="module-card" data-grade="5">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">5 класс</span>
+                    <span class="type-badge type-steam">STEAM • Python</span>
+                </div>
+                <h3>Программирование на Python: Turtle</h3>
+                <p>Алгоритмы, управление движением черепашки, цвет, цикл for, ветвления if и тренажёр СОР №3.</p>
+                <div class="tags">
+                    <span class="tag">Геометрия</span>
+                    <span class="tag">Код-лаборатория</span>
+                    <span class="tag">СОР №3</span>
+                </div>
+            </div>
+            <a href="games/5class_Turtle.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <!-- 6 класс -->
+        <article class="module-card" data-grade="6">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">6 класс</span>
+                    <span class="type-badge type-steam">STEAM • Вектор</span>
+                </div>
+                <h3>Векторная графика в Inkscape</h3>
+                <p>Кривые Безье, примитивы, операции над контурами и создание масштабируемых логотипов.</p>
+                <div class="tags">
+                    <span class="tag">Геометрия</span>
+                    <span class="tag">Дизайн</span>
+                    <span class="tag">Симулятор</span>
+                </div>
+            </div>
+            <a href="games/6class_inkscape.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <article class="module-card" data-grade="6">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">6 класс</span>
+                    <span class="type-badge type-stem">STEM • Python</span>
+                </div>
+                <h3>Программирование на языке Python</h3>
+                <p>Алфавит и синтаксис, типы данных, запись арифметических выражений, ввод/вывод данных и СОР №3.</p>
+                <div class="tags">
+                    <span class="tag">Математика</span>
+                    <span class="tag">Интерпретатор</span>
+                    <span class="tag">СОР №3</span>
+                </div>
+            </div>
+            <a href="games/6class_python.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <!-- 7 класс -->
+        <article class="module-card" data-grade="7">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">7 класс</span>
+                    <span class="type-badge type-steam">STEAM • 3D</span>
+                </div>
+                <h3>3D-моделирование в SketchUp</h3>
+                <p>Оси координат X/Y/Z, инструменты выдавливания, сборка 3D-макета эко-павильона и расчёт масштаба.</p>
+                <div class="tags">
+                    <span class="tag">Инженерия</span>
+                    <span class="tag">Мини-3D сцена</span>
+                    <span class="tag">Игра-блиц</span>
+                </div>
+            </div>
+            <a href="games/7class_3D.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <article class="module-card" data-grade="7">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">7 класс</span>
+                    <span class="type-badge type-stem">STEM • Python</span>
+                </div>
+                <h3>Программирование алгоритмов на Python</h3>
+                <p>Разветвляющиеся алгоритмы, вложенные условия и решение математических задач на Python.</p>
+                <div class="tags">
+                    <span class="tag">Алгоритмы</span>
+                    <span class="tag">Практика</span>
+                    <span class="tag">Тренажёр</span>
+                </div>
+            </div>
+            <a href="games/7class_python.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <!-- 8 класс -->
+        <article class="module-card" data-grade="8">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">8 класс</span>
+                    <span class="type-badge type-stem">STEM • Данные</span>
+                </div>
+                <h3>Обработка данных в Microsoft Excel</h3>
+                <p>Абсолютные и относительные ссылки, встроенные функции, условное форматирование и диаграммы.</p>
+                <div class="tags">
+                    <span class="tag">Аналитика</span>
+                    <span class="tag">Формулы</span>
+                    <span class="tag">Моделирование</span>
+                </div>
+            </div>
+            <a href="games/8class_excel.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <article class="module-card" data-grade="8">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">8 класс</span>
+                    <span class="type-badge type-stem">STEM • Python</span>
+                </div>
+                <h3>Циклические алгоритмы на Python</h3>
+                <p>Циклы while и for, трассировка алгоритмов, обработка числовых последовательностей.</p>
+                <div class="tags">
+                    <span class="tag">Циклы</span>
+                    <span class="tag">Трассировка</span>
+                    <span class="tag">Задачи</span>
+                </div>
+            </div>
+            <a href="games/8class_python.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <!-- 9 класс -->
+        <article class="module-card" data-grade="9">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">9 класс</span>
+                    <span class="type-badge type-stem">STEM • Логика</span>
+                </div>
+                <h3>Лаборатория математической логики</h3>
+                <p>Логические операции (И, ИЛИ, НЕ), таблицы истинности и построение логических схем процессора.</p>
+                <div class="tags">
+                    <span class="tag">Схемотехника</span>
+                    <span class="tag">Булева алгебра</span>
+                    <span class="tag">Симулятор</span>
+                </div>
+            </div>
+            <a href="games/9class_logic_lab.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+        <article class="module-card" data-grade="9">
+            <div>
+                <div class="card-top">
+                    <span class="grade-badge">9 класс</span>
+                    <span class="type-badge type-stem">STEM • Python</span>
+                </div>
+                <h3>Одномерные и двумерные массивы в Python</h3>
+                <p>Списки (list), сортировка, поиск элементов, обработка матриц и прикладные инженерные задачи.</p>
+                <div class="tags">
+                    <span class="tag">Массивы</span>
+                    <span class="tag">Алгоритмы</span>
+                    <span class="tag">Практикум</span>
+                </div>
+            </div>
+            <a href="games/9class_python.html" class="open-btn">Перейти на урок →</a>
+        </article>
+
+    </div>
+
+    <!-- Универсальная рефлексия внизу раздела Модули -->
+    <section class="reflection-box" id="reflectionSection" aria-labelledby="reflectionTitle">
+        <div class="reflection-head">
+            <div>
+                <span class="reflection-badge">Рефлексия урока • STEM / STEAM</span>
+                <h2 id="reflectionTitle">Подведём итоги занятия</h2>
+                <p id="reflectionSubtitle">Выберите модуль и отметьте, как прошёл урок — это займёт меньше минуты.</p>
+            </div>
+            <select id="reflectionModuleSelect" class="reflection-select" aria-label="Выберите модуль для рефлексии">
+                <option value="5class_paint">5 класс — Растровая графика в Paint</option>
+                <option value="5class_Turtle">5 класс — Python: Turtle</option>
+                <option value="6class_inkscape">6 класс — Векторная графика в Inkscape</option>
+                <option value="6class_python">6 класс — Программирование на Python</option>
+                <option value="7class_3D">7 класс — 3D-моделирование в SketchUp</option>
+                <option value="7class_python">7 класс — Алгоритмы на Python</option>
+                <option value="8class_excel">8 класс — Обработка данных в Excel</option>
+                <option value="8class_python">8 класс — Циклы на Python</option>
+                <option value="9class_logic_lab">9 класс — Лаборатория логики</option>
+                <option value="9class_python">9 класс — Массивы в Python</option>
+            </select>
+        </div>
+
+        <div class="reflection-grid">
+            <div class="reflection-card">
+                <h3>1. Насколько понятна тема?</h3>
+                <div class="mood-group" id="moodGroup">
+                    <button type="button" class="mood-btn" data-mood="easy">🟢 Всё понятно, справился легко</button>
+                    <button type="button" class="mood-btn" data-mood="ok">🟡 В целом понятно, были вопросы</button>
+                    <button type="button" class="mood-btn" data-mood="hard">🔴 Нужно ещё потренироваться</button>
+                </div>
+            </div>
+
+            <div class="reflection-card">
+                <h3>2. Что сегодня получилось лучше всего?</h3>
+                <div class="chips-group" id="winsGroup">
+                    <button type="button" class="chip-btn" data-win="Разобрался в теории">Разобрался в теории</button>
+                    <button type="button" class="chip-btn" data-win="Выполнил практикум">Выполнил практикум</button>
+                    <button type="button" class="chip-btn" data-win="Пройшёл мини-игру">Пройшёл мини-игру</button>
+                    <button type="button" class="chip-btn" data-win="Связал с математикой/дизайном">Связь с математикой / дизайном</button>
+                    <button type="button" class="chip-btn" data-win="Нашёл и исправил ошибку">Нашёл и исправил ошибку</button>
+                </div>
+            </div>
+
+            <div class="reflection-card reflection-full">
+                <label for="reflectionNote" class="reflection-label">3. Один главный вывод или вопрос к учителю:</label>
+                <input
+                    type="text"
+                    id="reflectionNote"
+                    class="reflection-input"
+                    placeholder="Например: понял, как работает цикл / ось Z, но хочу ещё потренировать практику..."
+                >
+                <div class="reflection-actions">
+                    <button type="button" class="reflection-save" id="saveReflectionBtn">Отметить итог</button>
+                    <span id="reflectionStatus" class="reflection-status"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Образовательный проект по информатике • STEM & STEAM-модули (5–9 классы)
+</footer>
+
+<script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.module-card');
+    const reflectionSelect = document.getElementById('reflectionModuleSelect');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const selectedGrade = btn.getAttribute('data-grade');
+
+            cards.forEach(card => {
+                if (selectedGrade === 'all' || card.getAttribute('data-grade') === selectedGrade) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (selectedGrade !== 'all' && reflectionSelect) {
+                const matchingOption = Array.from(reflectionSelect.options)
+                    .find(opt => opt.value.startsWith(selectedGrade + 'class_'));
+                if (matchingOption) {
+                    reflectionSelect.value = matchingOption.value;
+                }
+            }
+        });
+    });
+
+    (function initReflection() {
+        const select = document.getElementById('reflectionModuleSelect');
+        const moodBtns = document.querySelectorAll('.mood-btn');
+        const chipBtns = document.querySelectorAll('.chip-btn');
+        const noteInput = document.getElementById('reflectionNote');
+        const saveBtn = document.getElementById('saveReflectionBtn');
+        const statusEl = document.getElementById('reflectionStatus');
+
+        if (!select || !saveBtn) return;
+
+        moodBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                moodBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        chipBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+            });
+        });
+
+        saveBtn.addEventListener('click', () => {
+            const moduleTitle = select.options[select.selectedIndex]?.textContent || '';
+            const moodText = document.querySelector('.mood-btn.active')?.textContent.trim() || 'не выбрано';
+            const wins = Array.from(document.querySelectorAll('.chip-btn.active')).map(b => b.textContent.trim());
+            const note = noteInput.value.trim();
+
+            const parts = [`Модуль: ${moduleTitle}`, `оценка: ${moodText}`];
+            if (wins.length) parts.push(`успехи: ${wins.join(', ')}`);
+            if (note) parts.push(`вывод/вопрос: «${note}»`);
+
+            statusEl.textContent = `✓ Итог готов — ${parts.join(' • ')}`;
+        });
+    })();
+</script>
+
+</body>
+</html>
